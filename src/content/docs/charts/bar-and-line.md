@@ -63,7 +63,7 @@ The title of the x axis is the name of the column of labels. The title of the y 
 
 ## A NULL value
 
-A column that holds a NULL is not a number. usql does not draw it as a series, and it does not tell you. To draw the column, replace NULL with a number in the query:
+A NULL in a column of numbers is a gap in its series. usql draws no bar for it, and a line has a gap there. To draw a zero in its place, replace NULL with a number in the query:
 
 ```sql
 select month, coffee, coalesce(cocoa, 0) as cocoa

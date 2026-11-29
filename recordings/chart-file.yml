@@ -1,17 +1,9 @@
 # \chart file= writes a chart to an SVG file, on the page charts/save-to-file.
 # The database is a SQLite file that the setup makes. The SVG file goes to
 # public/charts/chart-file/.
-#
-# In usql 0.0.0-85d27b9, \chart stops with "graphics not supported" when the
-# terminal draws no images, even with file=. The recorder sets
-# TERM_GRAPHICS=none, so init.sql turns the kitty graphics on. It turns quiet
-# on first, so that no message of \uset and no logo reaches the recording.
 title: Save a chart to a file
 size: 100x26
 files:
-  .config/usql/init.sql: |
-    \uset quiet on
-    \uset term_graphics kitty
   cafe.sql: |
     create table sales (
       month_no integer primary key,
@@ -37,7 +29,7 @@ steps:
   - type: select month, coffee from sales order by month_no
   - wait: "-> "
   - type: \chart title='Coffee sold' file=coffee.svg
-  - wait: "writing to coffee.svg"
+  - wait: 'Wrote chart to file "coffee.svg".'
   - sleep: 1.5s
   - type: \! wc -c coffee.svg
   - wait: "=> "

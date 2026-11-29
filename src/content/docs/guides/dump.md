@@ -1,6 +1,6 @@
 ---
 title: Dump a database
-description: Write a database as a usql script with \dump, choose what goes into it, and write it for another database.
+description: Write a database as a usql script with \dump or --dump, choose what goes into it, and write it for another database.
 sidebar:
   order: 15
 ---
@@ -24,6 +24,24 @@ To send it to a command, put `|` before the command:
 ```sql
 \dump |gzip > shop.sql.gz
 ```
+
+## Dump from the command line
+
+`-D` (`--dump`) writes the same dump from the shell, then exits. It writes to the standard output, or to the file of `-o`:
+
+```sh
+usql -D shop.db > shop.sql
+usql -D -o shop.sql shop.db
+```
+
+The options of `\dump` are long options of the command line, with two dashes, such as `--schema-only`, `--table` and `--target`:
+
+```sh
+usql -D --schema-only --table 'prod%' shop.db
+usql -D --target duckdb -o shop-duckdb.sql shop.db
+```
+
+`--dump` runs no `init.sql`, as `pg_dump` reads no `.psqlrc`. At a terminal, usql writes no banner into the dump.
 
 ## Load a dump
 
@@ -53,7 +71,7 @@ A pattern is a pattern of SQL `LIKE`: `%` matches any text. You can give `-table
 \dump -data-only -exclude-table 'log%' data.sql
 ```
 
-`\?` shows every option of `\dump`, and the [README of usql](https://github.com/xo/usql#dumping-a-database) describes them.
+`\?` shows every option of `\dump`, and the [options of a dump](/reference/options/#options-of-a-dump) in the reference describe them. `--dump` takes the same options, with two dashes.
 
 ## Dump for another database
 

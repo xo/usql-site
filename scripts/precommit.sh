@@ -20,7 +20,7 @@ step() {
 
 gofmt_clean() {
   local files
-  files=$(gofmt -l cmd internal)
+  files=$(gofmt -l cmd internal test)
   if [ -n "$files" ]; then
     echo "gofmt would change:"
     echo "$files"
@@ -31,6 +31,9 @@ gofmt_clean() {
 step gofmt gofmt_clean
 step "go vet" go vet ./cmd/... ./internal/...
 step "go test" go test ./cmd/... ./internal/...
+# test/ is a module of its own. Its browser test needs Chrome and runs only
+# when USQL_SITE_BROWSER_TEST is set, so the check only vets it here.
+step "go vet test" go -C test vet ./...
 step "node test" node --test "src/lib/*.test.mjs"
 step prettier npx prettier --check .
 step "astro check" npx astro check

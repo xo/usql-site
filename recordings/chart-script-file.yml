@@ -1,7 +1,6 @@
 # The script of chart-script, run with -f, on the page charts/script. usql
-# turns the graphics off for -f, so \chart stops, and -U term_graphics turns
-# them on. The database is a SQLite file that the setup makes. This script has
-# no init.sql, so that the recording shows what usql does.
+# turns the graphics off for -f, and \chart file= writes each file with no
+# graphics. The database is a SQLite file that the setup makes.
 title: Charts in a script with -f
 size: 100x26
 files:
@@ -33,9 +32,6 @@ steps:
   - type: usql -f charts.sql cafe.db
   - wait: "$ "
   - sleep: 2s
-  - type: usql -U term_graphics=kitty -f charts.sql cafe.db
-  - wait: "$ "
-  - sleep: 1.5s
   - type: ls *.svg
   - wait: "$ "
   - sleep: 1.5s

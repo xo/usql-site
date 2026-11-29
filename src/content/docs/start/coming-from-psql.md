@@ -35,7 +35,23 @@ In `psql`, `\set` sets both your own variables and the special variables, such a
 \uset on_error_stop on
 ```
 
-Do not use `\set ON_ERROR_STOP on` in usql. usql accepts it, but it is an ordinary variable and a script does not stop at an error. [Configure usql](/guides/configure/) explains the settings.
+usql refuses the name of a setting of `psql` in `\set`, and names the setting to use:
+
+```txt
+error: ON_ERROR_STOP is a setting of usql, so it is not a variable: use \uset on_error_stop
+```
+
+`-v ON_ERROR_STOP=1` on the command line stops usql with the same error. Use `-U on_error_stop=on` in its place. [Configure usql](/guides/configure/) explains the settings.
+
+## Options of the command line
+
+Most options have the letters of `psql`, such as `-c`, `-f`, `-v`, `-o`, `-1`, `-X`, `-t` and `-A`. These are different:
+
+- `-U` sets a setting of usql, as in `-U on_error_stop=on`. In `psql`, `-U` is the user name. usql reads the user from the URL.
+- usql has no `-h` and no `-p`, the host and the port of `psql`. Give a URL. `-d` takes a URL or the name of a connection, as the argument does.
+- `-D` (`--dump`) writes the database as a usql script. [Dump a database](/guides/dump/#dump-from-the-command-line) shows it.
+
+`usql --help` lists every option.
 
 ## Files that usql reads in place of psql's
 
@@ -55,4 +71,4 @@ Do not use `\set ON_ERROR_STOP on` in usql. usql accepts it, but it is an ordina
 - `\lo_import` and `\lo_export`.
 - `\encoding`. usql reads a script as UTF-8. The setting `encoding` names another encoding for a script.
 
-The [README of usql](https://github.com/xo/usql#readme) lists every meta command that usql has.
+The [meta commands](/reference/commands/) page lists every meta command that usql has.

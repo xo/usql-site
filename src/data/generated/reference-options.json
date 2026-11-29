@@ -1,0 +1,562 @@
+{
+    "usql": "v0.19.13-0.20261129061152-6af6a33d1eb7",
+    "sections": [
+        {
+            "id": "general-options",
+            "title": "General options",
+            "options": [
+                {
+                    "id": "command",
+                    "name": "command",
+                    "short": "c",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "COMMAND",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "run only single command (SQL or internal) and exit"
+                },
+                {
+                    "id": "dbname",
+                    "name": "dbname",
+                    "short": "d",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "DSN",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "database url or connection name to connect to"
+                },
+                {
+                    "id": "file",
+                    "name": "file",
+                    "short": "f",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "FILE",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "execute commands from file, then exit"
+                },
+                {
+                    "id": "list",
+                    "name": "list",
+                    "short": "l",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "list available databases, then exit"
+                },
+                {
+                    "id": "set",
+                    "name": "set",
+                    "short": "v",
+                    "aliases": [
+                        "variable"
+                    ],
+                    "type": "string",
+                    "value": "NAME=VALUE",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set script variable NAME to VALUE (see \\set command)"
+                },
+                {
+                    "id": "option",
+                    "name": "option",
+                    "short": "O",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "NAME=VALUE",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set configuration option NAME (SECTION.NAME) to VALUE (see \\config command)"
+                },
+                {
+                    "id": "uset",
+                    "name": "uset",
+                    "short": "U",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "NAME=VALUE",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set setting NAME of usql to VALUE (see \\uset command)"
+                },
+                {
+                    "id": "cset",
+                    "name": "cset",
+                    "short": "N",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "NAME=DSN",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set named connection NAME to DSN (see \\cset command)"
+                },
+                {
+                    "id": "dump",
+                    "name": "dump",
+                    "short": "D",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "write the database as a usql script to standard output or to the file of -o, then exit"
+                },
+                {
+                    "id": "config",
+                    "name": "config",
+                    "short": "",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "FILE",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "config file"
+                },
+                {
+                    "id": "version",
+                    "name": "version",
+                    "short": "V",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "output version information, then exit"
+                },
+                {
+                    "id": "no-init",
+                    "name": "no-init",
+                    "short": "X",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "do not execute initialization scripts"
+                },
+                {
+                    "id": "single-transaction",
+                    "name": "single-transaction",
+                    "short": "1",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "execute as a single transaction (if non-interactive)"
+                },
+                {
+                    "id": "help",
+                    "name": "help",
+                    "short": "?",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "options",
+                    "optional": true,
+                    "default": "",
+                    "valid": [
+                        {
+                            "name": "options",
+                            "usage": ""
+                        },
+                        {
+                            "name": "commands",
+                            "usage": "list backslash commands, then exit"
+                        },
+                        {
+                            "name": "variables",
+                            "usage": "list variables and settings, then exit"
+                        }
+                    ],
+                    "usage": "show this help, then exit"
+                }
+            ]
+        },
+        {
+            "id": "input-and-output-options",
+            "title": "Input and output options",
+            "options": [
+                {
+                    "id": "echo-hidden",
+                    "name": "echo-hidden",
+                    "short": "E",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "display queries that internal commands generate"
+                },
+                {
+                    "id": "output",
+                    "name": "output",
+                    "short": "o",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "FILE",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "send query results to file"
+                },
+                {
+                    "id": "quiet",
+                    "name": "quiet",
+                    "short": "q",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "run quietly (no messages, only query output)"
+                }
+            ]
+        },
+        {
+            "id": "output-format-options",
+            "title": "Output format options",
+            "options": [
+                {
+                    "id": "no-align",
+                    "name": "no-align",
+                    "short": "A",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "unaligned table output mode"
+                },
+                {
+                    "id": "csv",
+                    "name": "csv",
+                    "short": "C",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "CSV output mode"
+                },
+                {
+                    "id": "field-separator",
+                    "name": "field-separator",
+                    "short": "F",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "STRING",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "field separator for unaligned and CSV output (default \"|\" and \",\")"
+                },
+                {
+                    "id": "vertical",
+                    "name": "vertical",
+                    "short": "G",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "vertical output mode"
+                },
+                {
+                    "id": "html",
+                    "name": "html",
+                    "short": "H",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "HTML table output mode"
+                },
+                {
+                    "id": "json",
+                    "name": "json",
+                    "short": "J",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "JSON output mode"
+                },
+                {
+                    "id": "markdown",
+                    "name": "markdown",
+                    "short": "M",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "markdown output mode"
+                },
+                {
+                    "id": "pset",
+                    "name": "pset",
+                    "short": "P",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "VAR=ARG",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set printing option VAR to ARG (see \\pset command)"
+                },
+                {
+                    "id": "record-separator",
+                    "name": "record-separator",
+                    "short": "R",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "STRING",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "record separator for unaligned and CSV output (default \\n)"
+                },
+                {
+                    "id": "tuples-only",
+                    "name": "tuples-only",
+                    "short": "t",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "print rows only"
+                },
+                {
+                    "id": "table-attr",
+                    "name": "table-attr",
+                    "short": "T",
+                    "aliases": [],
+                    "type": "string",
+                    "value": "TEXT",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set HTML table tag attributes (e.g., width, border)"
+                },
+                {
+                    "id": "expanded",
+                    "name": "expanded",
+                    "short": "x",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "turn on expanded table output"
+                },
+                {
+                    "id": "field-separator-zero",
+                    "name": "field-separator-zero",
+                    "short": "z",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set field separator for unaligned and CSV output to zero byte"
+                },
+                {
+                    "id": "record-separator-zero",
+                    "name": "record-separator-zero",
+                    "short": "0",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "set record separator for unaligned and CSV output to zero byte"
+                }
+            ]
+        },
+        {
+            "id": "connection-options",
+            "title": "Connection options",
+            "options": [
+                {
+                    "id": "no-password",
+                    "name": "no-password",
+                    "short": "w",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "never prompt for password"
+                },
+                {
+                    "id": "password",
+                    "name": "password",
+                    "short": "W",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "force password prompt (should happen automatically)"
+                }
+            ]
+        }
+    ],
+    "dump": [
+        {
+            "id": "target",
+            "name": "target",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "DRIVER",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "write the dump for another database, such as duckdb"
+        },
+        {
+            "id": "schema-only",
+            "name": "schema-only",
+            "short": "",
+            "aliases": [],
+            "type": "bool",
+            "value": "",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "dump the schema and no rows"
+        },
+        {
+            "id": "data-only",
+            "name": "data-only",
+            "short": "",
+            "aliases": [],
+            "type": "bool",
+            "value": "",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "dump the rows and no schema"
+        },
+        {
+            "id": "schema",
+            "name": "schema",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "PATTERN",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "dump the schemas that match PATTERN"
+        },
+        {
+            "id": "exclude-schema",
+            "name": "exclude-schema",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "PATTERN",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "do not dump the schemas that match PATTERN"
+        },
+        {
+            "id": "table",
+            "name": "table",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "PATTERN",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "dump the tables that match PATTERN"
+        },
+        {
+            "id": "exclude-table",
+            "name": "exclude-table",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "PATTERN",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "do not dump the tables that match PATTERN"
+        },
+        {
+            "id": "allow-lossy",
+            "name": "allow-lossy",
+            "short": "",
+            "aliases": [],
+            "type": "bool",
+            "value": "",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "allow a type of the target that holds less than the source type"
+        },
+        {
+            "id": "allow-text",
+            "name": "allow-text",
+            "short": "",
+            "aliases": [],
+            "type": "bool",
+            "value": "",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "allow the string type of the target for a type that it does not have"
+        },
+        {
+            "id": "restrict-key",
+            "name": "restrict-key",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "KEY",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "the key of the \\restrict line of the dump"
+        }
+    ]
+}

@@ -59,9 +59,15 @@ usql -W pg://app@localhost/app
 USQL_DSN=pg://app@localhost/app usql -W
 ```
 
-:::caution
-In this release, `-W` does not work with a named connection. `usql -W app` prints `error: named connection is not a url`. Leave out `-W`, and usql asks for the password when the server refuses the login.
-:::
+`-W` also works with a named connection that holds a URL:
+
+```sh
+usql -W app
+```
+
+A named connection of a driver and its parameters holds no URL. For such a connection, `-W` prints `error: named connection is not a url`.
+
+A URL of a [database in Kubernetes](/guides/kubernetes/) holds no password, because usql reads the password from a Secret. `-W` prints an error for it.
 
 ## Never ask with -w
 

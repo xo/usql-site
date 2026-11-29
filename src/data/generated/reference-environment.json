@@ -1,0 +1,88 @@
+{
+    "usql": "v0.19.13-0.20261129061152-6af6a33d1eb7",
+    "variables": [
+        {
+            "id": "USQL_CONFIG",
+            "names": [
+                "USQL_CONFIG"
+            ],
+            "desc": "config file path (default config.yaml in the configuration directory)"
+        },
+        {
+            "id": "USQL_DSN",
+            "names": [
+                "USQL_DSN"
+            ],
+            "desc": "DSN to open when the command line names none, removed from the environment after it is read"
+        },
+        {
+            "id": "USQL_EDITOR",
+            "names": [
+                "USQL_EDITOR",
+                "EDITOR",
+                "VISUAL"
+            ],
+            "desc": "editor used by the \\e, \\ef, and \\ev commands"
+        },
+        {
+            "id": "USQL_EDITOR_LINENUMBER_ARG",
+            "names": [
+                "USQL_EDITOR_LINENUMBER_ARG"
+            ],
+            "desc": "how to specify a line number when invoking the editor"
+        },
+        {
+            "id": "USQL_HISTORY",
+            "names": [
+                "USQL_HISTORY"
+            ],
+            "desc": "path of the history file (default the history file in the state directory)"
+        },
+        {
+            "id": "USQL_PAGER",
+            "names": [
+                "USQL_PAGER",
+                "PAGER"
+            ],
+            "desc": "name of external pager program"
+        },
+        {
+            "id": "USQL_SHOW_HOST_INFORMATION",
+            "names": [
+                "USQL_SHOW_HOST_INFORMATION"
+            ],
+            "desc": "display host information when connecting to a database"
+        },
+        {
+            "id": "USQLRC",
+            "names": [
+                "USQLRC"
+            ],
+            "desc": "path of the file that runs at start (default init.sql in the config directory)"
+        },
+        {
+            "id": "USQL_SSLMODE",
+            "names": [
+                "USQL_SSLMODE",
+                "SSLMODE"
+            ],
+            "desc": "when set to 'retry', allows connections to attempt to reconnect when no ?sslmode= was specified on the url"
+        },
+        {
+            "id": "USQL_TERM_GRAPHICS",
+            "names": [
+                "USQL_TERM_GRAPHICS",
+                "TERM_GRAPHICS"
+            ],
+            "desc": "use the specified terminal graphics"
+        },
+        {
+            "id": "USQL_SHELL",
+            "names": [
+                "USQL_SHELL",
+                "SHELL"
+            ],
+            "desc": "shell that runs the \\! command, a backtick, \\g |command, \\o |command, the pager and the editor"
+        }
+    ]
+}

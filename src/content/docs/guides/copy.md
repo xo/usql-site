@@ -21,8 +21,8 @@ sidebar:
 
 | Parameter | What it is                                                         |
 | --------- | ------------------------------------------------------------------ |
-| `SRC`     | the URL of the source database, where the query runs               |
-| `DST`     | the URL of the destination database, which holds the table         |
+| `SRC`     | the URL or the name of the source database, where the query runs   |
+| `DST`     | the URL or the name of the destination database, which holds the table |
 | `QUERY`   | the query to run on the source database                            |
 | `TABLE`   | the table to write the rows into, with an optional list of columns |
 
@@ -51,6 +51,18 @@ COPY 3
 
 - Put quotes around the query, and around a table with a list of columns, because they hold spaces.
 - `\copy` does not change the type of a value. If a column of the table needs another type, cast the value in the query, with the functions of the source database.
+
+## Use named connections
+
+`SRC` and `DST` can be the names of [named connections](/guides/named-connections/), from `\cset` or from `config.yaml`:
+
+```sql
+\cset shop sq:shop.db
+\cset warehouse dk:warehouse.duckdb
+\copy shop warehouse 'select id, name, price from products' products
+```
+
+A name can also hold [a driver and its parameters](/guides/named-connections/#a-driver-and-its-parameters).
 
 ## Keep the URLs in variables
 

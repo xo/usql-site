@@ -1,0 +1,68 @@
+---
+// The meta commands. cmd/gen writes the data from usql, so do not change a
+// fact here: change usql, and make the file again (D7).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import data from "../../data/generated/reference-commands.json";
+import { release } from "../../lib/reference.mjs";
+
+const headings = data.sections.map((s) => ({ depth: 2, slug: s.id, text: s.name }));
+
+// anchor is the anchor of each command, by name. A second form of a command,
+// such as \c DRIVER PARAMS, has no id of its own, and links to the first.
+const anchor = new Map<string, string>();
+for (const c of data.sections.flatMap((s) => s.commands)) {
+  if (c.id && !anchor.has(c.name)) {
+    anchor.set(c.name, c.id);
+  }
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Meta commands",
+    description: "Every meta command of usql, with its arguments, as \\? lists it.",
+  }}
+  headings={headings}
+>
+  <p>
+    The meta commands of {release(data.usql)}, in the sections of <code>\?</code>. A meta command
+    starts with a backslash. An argument in brackets, such as <code>[PATTERN]</code>, can be left
+    out.
+  </p>
+  <p>
+    A group of letters in brackets after a name adds each combination of its letters. So
+    <code>\d[Sx+]</code> is <code>\d</code>, <code>\dS</code>, <code>\d+</code>, <code>\dS+</code>{" "}
+    and the rest. <code>S</code> shows the objects of the system, <code>x</code>
+    shows the result in expanded mode, and <code>+</code> shows more columns. <code>\?</code> leaves
+    out the aliases, and <code>\? commands</code> lists them.
+  </p>
+  {data.sections.map((s) => (
+    <>
+      <h2 id={s.id}>{s.name}</h2>
+      {s.note && <p>{s.note}</p>}
+      <table class="usql-reference">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {s.commands.map((c) => (
+            <tr id={c.id || undefined} class={c.alias ? "usql-reference__alias" : undefined}>
+              <td>
+                <a href={`#${anchor.get(c.name)}`}>
+                  <code>{`\\${c.name}${c.params ? " " + c.params : ""}`}</code>
+                </a>
+              </td>
+              <td>
+                {c.desc}
+                {c.deprecated && " Deprecated."}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+</StarlightPage>

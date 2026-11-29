@@ -35,7 +35,7 @@ holds `usql.app`. A maintainer must:
 Open question 1 of [PLAN.md](PLAN.md) asks whether GitHub Pages is the right
 host.
 
-## W2. Generate the reference pages from usql
+## W2. Generate the reference pages from usql: Done
 
 The reference pages list what usql has: the options of the command line, the
 meta commands, the settings, the print options, the variables, the
@@ -48,6 +48,24 @@ and Astro pages under `src/pages/reference/` will draw them with
 dburl. usql must export the lists first. The options are in package main
 (`cmdline.go`), and the names of the settings are unexported in
 `env/list.go`. Open question 4 of [PLAN.md](PLAN.md).
+
+The maintainer decided on 2026-11-29 that usql exports the lists, and that
+the site pins usql in `go.mod` (D7). usql exports them from packages that
+link no driver: `cmdline.Options` for the options of the command line,
+`help.Sections` of `metacmd/help` for the meta commands, and
+`env.HelpSections` and `env.HelpEnviron` for the settings, the print
+options, the variables, the settings of `\chart`, the named connections and
+the environment variables. `cmd/gen` writes `reference-options.json`,
+`reference-commands.json`, `reference-settings.json` and
+`reference-environment.json` to `src/data/generated/`, and
+`TestReferenceIsCurrent` fails when one is out of date. The Astro pages of
+`src/pages/reference/` draw them with `StarlightPage`, and are not in the
+editor. Each item has an anchor, and `src/lib/reference.mjs` makes the link
+check fail on a link to an anchor that does not exist.
+
+When usql pushes the commit that holds the export, move the pin of usql in
+`go.mod` to it, run `go mod tidy` and `go run ./cmd/gen`. Until then, the
+site builds only with a `go.work` that uses a checkout of usql.
 
 ## W3. Sign in to the editor with GitHub
 
@@ -72,7 +90,7 @@ The example URLs of the pages of PostgreSQL, MySQL and SQL Server were run
 against their servers on 2026-11-27. The named instance form of SQL Server,
 and the pages of Oracle and ClickHouse, were not run.
 
-## W5. Show the chart of a recording
+## W5. Show the chart of a recording: Done
 
 The player draws text and no images. A chart page shows the recording of the
 typing, and the chart as the SVG file that the same session writes with
@@ -88,11 +106,20 @@ typing, and the chart as the SVG file that the same session writes with
 2. `cmd/record`: `keep:` copies files from the temporary home to
    `public/charts/<name>/` after the recording. Done.
 
-## W6. Charts from a Vega-Lite file
+usql dbe1cea writes `\chart file=` with no terminal graphics. The chart
+scripts have no `init.sql`, and the chart pages have no note about the
+release.
+
+## W6. Charts from a Vega-Lite file: Done
 
 usql reads the directory `charts.path` at startup, and no command uses it.
 The guide "Charts from a Vega-Lite file" waits for usql to draw a chart from
 a file in that directory, with the result of a query as its data.
+
+On 2026-11-29 usql added `\chart spec=NAME`, which reads `NAME`,
+`NAME.json` or `NAME.vl.json` in `charts.path` and sets its data to the rows
+of the query. The page `charts/vega-lite` shows it, with the recording
+`chart-vega-lite` and two SVG charts.
 
 ## W7. Pin the usql of the recordings: Done
 
@@ -102,7 +129,7 @@ one. Record every script again for each release with
 `go run ./cmd/record -all`. Once W2 pins usql in `go.mod`, take the version
 from there.
 
-## W8. Write the guides of the plan
+## W8. Write the guides of the plan: Done
 
 The pages of [PLAN.md](PLAN.md) that are not written yet. Take each from the
 README of usql, run every command in the release, and add a recording where
@@ -123,6 +150,13 @@ left:
 
 A second round on the same day wrote Passwords, with recordings against
 PostgreSQL and MySQL (W4), and five chart pages with eight SVG charts (W5).
+
+On 2026-11-29 one agent wrote Databases in Kubernetes, which it ran on a
+kind cluster, the four recipes with two recordings, the command line
+options of usql's W83 in the guides, and the parts that W14 hid. The same
+day, the page "Charts from a Vega-Lite file" was written (W6). The
+Kubernetes guide shows no command for a lost forward, for the operators, or
+for `\k --context`, because these were not run.
 
 The recorder types each key on its own, so a script cannot type a key that
 sends more than one byte, such as Up. The line-editing recording uses
@@ -182,7 +216,7 @@ does not exist, or to a heading that a page does not have, stops it. A link
 to a file of `public/` passes. `astro.config.mjs` excludes `/admin/`, which
 `scripts/prepare.mjs` makes.
 
-## W14. Fix the usql bugs found while writing the guides
+## W14. Fix the usql bugs found while writing the guides: Done
 
 The agents that wrote the guides of W8 found these with usql main at
 85d27b9. On 2026-11-27 they were fixed in usql, each with a test, and the
@@ -218,8 +252,35 @@ What is left:
 4. usql: a `\o` in a file of `\i` is lost when the file ends.
 5. usql: `\chart file=` needs a terminal that draws images (W5).
 
+On 2026-11-29 the five items left were checked against usql 0.0.0-dbe1cea,
+and each is fixed. dburl v0.59.0 holds D75, and `go.mod` requires it. The
+agent that wrote the last guides found four more, and usql fixed them the
+same day: `-1` without `on_error_stop`, `-W` at the end of the input, the
+name of a missing file of `-f`, and `\conninfo` after `\c sqlite3 FILE`.
+On DuckDB, `\dt` lists the tables of every schema, not only those of the
+search path. dbmeta confirmed that its DuckDB model does not fill `Visible`
+yet, and the describe page states the behavior as it is.
+
 The missing top border with `\t` and `\pset border 2` is not a bug: psql
 18.7 draws the same, and tblfmt matches it. A SQLite `timestamp` that prints
 in the time zone of the machine is not a bug either: dburl's D67 sets
 `_loc=auto` on purpose, and `?_loc=UTC` in the URL keeps UTC.
 `\uset term_graphics bogus` is accepted on purpose, as none.
+
+## W15. Play the recordings in ghostty-web
+
+The maintainer chose on 2026-11-29 to replace asciinema-player with a player
+of the site's own, `src/scripts/cast.ts`, which draws the terminal with
+ghostty-web (D8). `test/` is a Go module of its own with a browser test,
+`test/recordings_test.go`. It opens each page that has a recording in a
+headless Chrome with chromedp, plays every recording, and reads the screen
+from the buffer of ghostty-web. `.github/workflows/site.yml` runs it. Make
+sure that the step passes on GitHub, then mark this item done.
+
+## W16. Drop the workarounds for ghostty-web 0.4.0
+
+`src/scripts/cast.ts` works around four faults of ghostty-web 0.4.0:
+`reset()` keeps the old rows, `open()` takes the focus, the terminal takes
+every wheel event, and a change of the font size draws the canvas at a pixel
+ratio of 1. When a release of ghostty-web fixes one, remove its workaround
+and run the browser test in `test/`.

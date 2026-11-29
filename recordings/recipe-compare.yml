@@ -1,0 +1,26 @@
+# Two SQLite files compared with diff, by their schema and by their rows, on
+# the page recipes/compare-databases. It needs only usql and diff, because the
+# setup makes both files.
+title: Compare two databases with usql
+size: 100x22
+files:
+  shop.sql: |
+    create table products (id integer primary key, name text not null, price real not null);
+    insert into products values (1, 'Tea', 4.5), (2, 'Coffee', 3.25), (3, 'Cocoa', 5);
+  change.sql: |
+    alter table products add column stock integer not null default 0;
+    update products set price = 3.5 where id = 2;
+    insert into products values (4, 'Chai', 4.75, 10);
+setup:
+  - usql -X -q -f shop.sql sq:old.db
+  - usql -X -q -f shop.sql sq:new.db
+  - usql -X -q -f change.sql new.db
+steps:
+  - type: diff -I restrict <(usql -D --schema-only old.db) <(usql -D --schema-only new.db)
+  - wait: "$ "
+  - sleep: 2.5s
+  - type: q='select id, name, price from products order by id'
+  - wait: "$ "
+  - type: diff <(usql -C -c "$q" old.db) <(usql -C -c "$q" new.db)
+  - wait: "$ "
+  - sleep: 2.5s

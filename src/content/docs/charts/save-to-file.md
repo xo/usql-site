@@ -14,7 +14,7 @@ select month, coffee from sales order by month_no
 \chart title='Coffee sold' file=coffee.svg
 ```
 
-usql prints `writing to coffee.svg`. This is the file:
+usql writes the file, then prints `Wrote chart to file "coffee.svg".` With `-q`, it prints nothing. This is the file:
 
 ![A bar chart titled Coffee sold, with one bar for each month from January to June.](/charts/chart-file/coffee.svg)
 
@@ -30,17 +30,10 @@ In a terminal that draws images, the same `\chart` without `file=` draws the cha
 
 ## In a terminal that draws no images
 
-In the current release of usql, `\chart` needs graphics also for `file=`. In a terminal that draws no images, it stops with an error that ends with this text, even with `file=`:
+`file=` needs no terminal graphics. It works in a terminal that draws no images, in a script of `-f`, and in a pipe. Without `file=`, `\chart` in such a terminal stops with this error:
 
 ```text
-\chart: graphics not supported in terminal
-```
-
-To write the file there, choose a graphics protocol first. With `file=`, usql then writes the file and draws nothing:
-
-```sql
-\uset term_graphics kitty
-\chart title='Coffee sold' file=coffee.svg
+error: \chart: graphics not supported in terminal
 ```
 
 [Terminal graphics](/guides/terminal-graphics/) says how usql chooses the graphics.

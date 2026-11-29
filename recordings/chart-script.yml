@@ -1,17 +1,9 @@
 # A script of two charts, run with \i at the prompt, on the page
 # charts/script. The database is a SQLite file that the setup makes. The SVG
 # files go to public/charts/chart-script/.
-#
-# In usql 0.0.0-85d27b9, \chart stops with "graphics not supported" when the
-# terminal draws no images, even with file=. The recorder sets
-# TERM_GRAPHICS=none, so init.sql turns the kitty graphics on. It turns quiet
-# on first, so that no message of \uset and no logo reaches the recording.
 title: Charts in a script
 size: 100x26
 files:
-  .config/usql/init.sql: |
-    \uset quiet on
-    \uset term_graphics kitty
   cafe.sql: |
     create table sales (
       month_no integer primary key,
@@ -44,7 +36,7 @@ steps:
   - wait: "=> "
   - sleep: 1s
   - type: \i charts.sql
-  - wait: "writing to hours.svg"
+  - wait: 'Wrote chart to file "hours.svg".'
   - sleep: 1.5s
   - type: \q
   - wait: "$ "

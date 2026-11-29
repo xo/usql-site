@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-A named connection is a short name for the URL of a database. You type the name in place of the URL, on the command line and with `\c`. A name set with `\cset` lasts until usql exits. A name in `config.yaml` is there each time that usql starts.
+A named connection is a short name for the URL of a database. You type the name in place of the URL, on the command line, with `\c` and with `\copy`. A name set with `\cset` lasts until usql exits. A name in `config.yaml` is there each time that usql starts.
 
 ::cast[Open a SQLite file by a name from config.yaml, name a DuckDB file with \cset, and change between the two.]{name="named-connections"}
 
@@ -66,8 +66,36 @@ chmod 600 ~/.config/usql/config.yaml
 
 On another system, use the path that `\? variables` prints.
 
+## A driver and its parameters
+
+A name can also hold the name of a driver and its parameters, as [`\c` takes them](/guides/connect/#a-driver-and-its-parameters). `\cset` takes them after the name:
+
+```sql
+\cset ro sqlite3 file:shop.db?mode=ro
+```
+
+In `config.yaml`, write them as a list:
+
+```yaml
+connections:
+  ro: [sqlite3, "file:shop.db?mode=ro"]
+```
+
+Such a name holds no URL, so `-W` does not work with it. [Passwords](/guides/passwords/) explains `-W`.
+
+## Use a name with \copy
+
+`\copy` takes a name in place of each URL:
+
+```sql
+\cset shop sq:shop.db
+\cset warehouse dk:warehouse.duckdb
+\copy shop warehouse 'select id, name, price from products' products
+```
+
+[Copy data between databases](/guides/copy/#use-named-connections) explains `\copy`.
+
 ## When a name is also a file
 
 usql looks for a name before it reads the argument as a path. If a file in the current directory has the same name as a connection, usql opens the connection. To open the file, give a path such as `./books`.
 
-The [README of usql](https://github.com/xo/usql#readme) describes the other forms of a named connection.

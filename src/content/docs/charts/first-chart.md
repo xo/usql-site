@@ -26,7 +26,7 @@ order by sales.month
 | `subtitle` | the subtitle |
 | `type` | `bar` or `line` |
 | `size` | the size in pixels, as `WIDTHxHEIGHT`. The default is `800x600` |
-| `bg` | the color of the background. In the current release of usql, it changes nothing |
+| `bg` | the color of the background, such as `black` or `'#f0f0f0'` |
 | `prec` | the number of decimal places of the values |
 | `file` | write the chart to this SVG file, and draw nothing |
 
@@ -41,4 +41,4 @@ order by sales.month
 
 ## When usql draws nothing
 
-usql asks the terminal at startup which images it draws. If the terminal does not answer, set `USQL_TERM_GRAPHICS` to `kitty`, `iterm` or `sixel`. usql turns the graphics off when it reads a file from `-f`, so run a chart script with `\i` at the prompt.
+usql asks the terminal at startup which images it draws. If the terminal does not answer, set `USQL_TERM_GRAPHICS` to `kitty`, `iterm` or `sixel`. usql turns the graphics off when it reads a file from `-f`, so run a chart script with `\i` at the prompt. `file=` needs no graphics, and works with `-f` too.

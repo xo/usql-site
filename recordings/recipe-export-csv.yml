@@ -1,0 +1,18 @@
+# usql -C writes a query to a CSV file, on the page recipes/export-csv. It
+# needs only usql, because the database is a SQLite file that the setup makes.
+title: Export a query to CSV with usql
+size: 100x14
+files:
+  shop.sql: |
+    create table products (id integer primary key, name text not null, price numeric(8,2) not null);
+    insert into products (id, name, price) values
+      (1, 'Green tea', 3.75), (2, 'Coffee beans', 12.25), (3, 'Cocoa', 5.25);
+setup:
+  - usql -X -q -f shop.sql sq:shop.db
+steps:
+  - type: usql -C -c 'select id, name, price from products order by id' shop.db > products.csv
+  - wait: "$ "
+  - sleep: 1s
+  - type: cat products.csv
+  - wait: "$ "
+  - sleep: 2.5s

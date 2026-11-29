@@ -24,8 +24,36 @@ bash scripts/precommit.sh
 ```
 
 The last line says whether the change passes. The check runs gofmt,
-`go vet`, `go test`, the tests of the plugins of `src/lib/`, prettier,
-`astro check`, the build, and a check of the built pages.
+`go vet`, `go test`, a `go vet` of `test/`, the tests of the plugins of
+`src/lib/`, prettier, `astro check`, the build, and a check of the built
+pages.
+
+## The browser test
+
+The recordings play in a player that draws the terminal with ghostty-web
+(D8). The browser test in `test/` builds the site, serves `dist/`, and opens
+each page that has a recording in a headless Chrome. For each recording, it
+checks the first frame, plays the recording to its end, and seeks with the
+keys of the progress bar. It reads the screen from the buffer of the
+terminal. It also checks that a page loads nothing from another host, logs no
+error, and follows the dark and the light theme.
+
+The local check only vets it, because it needs Chrome. The workflow of
+GitHub runs it. To run it yourself, run this in the repository root:
+
+```bash
+cd test
+USQL_SITE_BROWSER_TEST=1 go test -count=1 .
+```
+
+It skips when `USQL_SITE_BROWSER_TEST` is not set, and when it finds no
+Chrome. These variables change what it does:
+
+| Variable                | What it does                                                     |
+| ----------------------- | ---------------------------------------------------------------- |
+| `USQL_SITE_CHROME`      | the path of Chrome, when it is not on the `PATH` by a usual name |
+| `USQL_SITE_NO_BUILD`    | uses `dist/` as it is, with no `npm run build`                   |
+| `USQL_SITE_SCREENSHOTS` | a folder that gets a picture of the first recording of each page |
 
 ## Rules
 

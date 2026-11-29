@@ -138,7 +138,7 @@ typing, and the chart as an SVG file that the same session writes with
 ```yaml
 steps:
   - type: \chart title='Cups sold' file=sales.svg
-  - wait: "writing to sales.svg"
+  - wait: 'Wrote chart to file "sales.svg".'
 keep:
   - sales.svg
 ```
@@ -149,23 +149,8 @@ The page shows the file as a picture:
 ![A bar chart of the cups of coffee, tea and cocoa sold each month](/charts/chart-bar-line/sales.svg)
 ```
 
-In usql 0.0.0-85d27b9, `\chart` stops with "graphics not supported" when
-the terminal draws no images, even with `file=`. The recorder sets
-`TERM_GRAPHICS=none`, so a chart script writes an `init.sql` that turns the
-graphics on before the first prompt:
-
-```yaml
-files:
-  .config/usql/init.sql: |
-    \uset quiet on
-    \uset term_graphics kitty
-```
-
-`quiet` must come first. Without it, `\uset` prints a message, and usql
-draws its logo with the graphics of kitty. With `file=`, `\chart` writes the
-file and draws nothing, so no image reaches the recording. Do not use this
-`init.sql` in a recording of `-f`, because it turns the graphics on for `-f`
-too. Remove it when usql writes a chart file with no graphics (W5).
+`\chart file=` needs no terminal graphics, so a chart script works with the
+`TERM_GRAPHICS=none` of the recorder, at the prompt and with `-f`.
 
 ## Show a recording
 
@@ -176,3 +161,10 @@ Add the directive to the page, on a line of its own:
 ```
 
 The build stops when the recording does not exist.
+
+`src/scripts/cast.ts` plays the recording in a terminal of ghostty-web (D8).
+The figure shows the last frame until a reader presses play. A directive with
+`poster="0:12"` shows the frame at that time instead. After a new
+recording, or a change to the player, run the browser test that
+[CONTRIBUTING.md](../CONTRIBUTING.md) describes. It plays every recording of
+every page.

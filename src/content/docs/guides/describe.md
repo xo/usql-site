@@ -7,7 +7,7 @@ sidebar:
 
 The describe commands list what a database holds and describe one object, such as a table. They are the meta commands that start with `\d`, and `\l`. They work as they do in psql, on every database that usql has the metadata for. Metadata is the data about the tables, columns and indexes of a database.
 
-::cast[List the objects of a DuckDB file, describe a table, list its views, indexes and functions, and see the error of a command that DuckDB has no metadata for.]{name="describe"}
+::cast[List the objects of a DuckDB file, describe a table and an index, list its views, indexes, schemas and functions, and see the error of a command that DuckDB has no metadata for.]{name="describe"}
 
 ## List the objects
 
@@ -54,7 +54,20 @@ For example, `\dt+` lists the tables with more detail, and `\dfS` lists the buil
 
 A SQLite file has one schema, `main`. `\l` lists `main` as its database. SQLite keeps no functions in a database file, so `\df` lists functions that the SQLite library has, such as those of its extensions.
 
-A DuckDB file can hold more schemas. A table that you make with no schema goes into `main`. `\l` lists the database of the file, by the name of the file. `\df` lists the macros that you made.
+A DuckDB file can hold more schemas. A table that you make with no schema goes into `main`. `\dn` lists the schemas that you made, and `main`. `\dnS` adds the schemas of the system, `information_schema` and `pg_catalog`. On DuckDB, a pattern with no schema matches the objects of every schema, so `\dt` lists the tables of each schema. `\l` lists the database of the file, by the name of the file. `\df` lists the macros that you made.
+
+`\d` with the name of an index prints its columns, their types, the kind of the index and its table:
+
+```txt
+=> \d orders_product
+       Index "main.orders_product"
+   Column   |  Type   | Key? | Definition
+------------+---------+------+------------
+ product_id | INTEGER | yes  | product_id
+art, for table "main.orders"
+```
+
+`art` is the kind of index that DuckDB makes. On SQLite, the kind is `btree`.
 
 ## Where the metadata comes from
 

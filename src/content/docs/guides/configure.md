@@ -19,7 +19,11 @@ usql reads two files when it starts. `config.yaml` holds settings, print options
 
 macOS does not read `XDG_CONFIG_HOME`. `\? variables` prints the path of `config.yaml` on your system.
 
-The `USQL_CONFIG` environment variable names another `config.yaml`, and the `USQLRC` environment variable names another `init.sql`.
+The `USQL_CONFIG` environment variable names another `config.yaml`, and the `USQLRC` environment variable names another `init.sql`. The option `--config` names another `config.yaml` for one run, and wins over `USQL_CONFIG`:
+
+```sh
+usql --config ./ci.yaml books.db
+```
 
 ## config.yaml
 
@@ -40,7 +44,7 @@ connections:
 | `print` | the print options, which change the output | `\pset` |
 | `connections` | the [named connections](/guides/named-connections/) | `\cset` |
 
-The file has other sections too. The [README of usql](https://github.com/xo/usql#readme) describes each of them.
+The file has other sections too. The [keys of config.yaml](/reference/settings/#keys-of-config-yaml) in the reference list each of them.
 
 usql prints nothing when it reads the file. If usql cannot use a value, it prints an error with the file, the line and the name of the setting. Then it reads the other settings.
 
@@ -78,7 +82,33 @@ A setting changes how usql works, such as the pager, the editor or the prompt. `
 
 usql does not save a change that `\uset`, `\pset` or `\config` makes. To keep a change, put it in `config.yaml` or in `init.sql`.
 
-`\? variables` describes each setting. The [README of usql](https://github.com/xo/usql#readme) has the full list.
+`\? variables` describes each setting. The [settings of usql](/reference/settings/#usql) in the reference have the full list.
+
+## Settings on the command line
+
+These options set a value for one run of usql. Each takes `NAME=VALUE`:
+
+| Option | What it sets | The command that sets it in a session |
+| --- | --- | --- |
+| `-U` (`--uset`) | a setting of usql | `\uset` |
+| `-P` (`--pset`) | a print option | `\pset` |
+| `-N` (`--cset`) | a named connection | `\cset` |
+| `-v` (`--set`) | a variable | `\set` |
+| `-O` (`--option`) | any setting, by its full name | `\config` |
+
+```sh
+usql -U pager=off -P null='(null)' books.db
+usql -O print.border=2 books.db
+usql -N books=sq:books.db books
+```
+
+usql applies these options in the order that you give them. If you give the same name twice, the last value wins. If usql cannot set a value, it prints an error that names the option, and stops:
+
+```txt
+error: usql.bogus=1: unknown setting: bogus
+```
+
+`usql --help` lists every option.
 
 ## Which value wins
 

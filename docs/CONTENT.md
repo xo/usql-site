@@ -1,8 +1,9 @@
 # Content
 
-Every page of the site is a Markdown file in `src/content/docs/`. The folder
-of a page is its group in the sidebar, and its file name is its address:
-`src/content/docs/guides/connect.md` is `https://usql.app/guides/connect/`.
+Every page of the site is a Markdown file in `src/content/docs/`, except the
+reference pages (see below). The folder of a page is its group in the
+sidebar, and its file name is its address: `src/content/docs/guides/connect.md`
+is `https://usql.app/guides/connect/`.
 
 ## The groups
 
@@ -11,9 +12,13 @@ of a page is its group in the sidebar, and its file name is its address:
 | `src/content/docs/index.md` | the home page        | `cms/collections/00-home.yml`      |
 | `start/`                    | Get started          | `cms/collections/10-start.yml`     |
 | `guides/`                   | Guides               | `cms/collections/20-guides.yml`    |
+| `recipes/`                  | Recipes              | `cms/collections/25-recipes.yml`   |
 | `charts/`                   | Charts               | `cms/collections/30-charts.yml`    |
 | `databases/`                | Databases            | `cms/collections/40-databases.yml` |
 | `project/`                  | Project              | `cms/collections/90-project.yml`   |
+
+The Reference group of the sidebar has no folder and no editor collection.
+Its pages are in `src/pages/reference/`.
 
 To add a group, add three things in one change: the folder, a group in the
 `sidebar` of `astro.config.mjs`, and a file in `cms/collections/`. A
@@ -135,6 +140,41 @@ Do not copy a scheme, an alias or a driver into a page by hand. `cmd/gen`
 writes `schemes.json` from the release of dburl that `go.mod` pins. When
 `go.mod` moves to another release, run `go run ./cmd/gen`. A test fails until
 the file matches.
+
+## The reference pages
+
+The reference pages list the command line options, the meta commands, the
+settings and variables, and the environment variables of usql. Nobody
+writes them, and the editor does not show them. Each one is an Astro page in
+`src/pages/reference/`, which draws a file that `cmd/gen` writes from the
+release of usql that `go.mod` pins:
+
+| Page                      | File of `src/data/generated/` |
+| ------------------------- | ----------------------------- |
+| `/reference/options/`     | `reference-options.json`      |
+| `/reference/commands/`    | `reference-commands.json`     |
+| `/reference/settings/`    | `reference-settings.json`     |
+| `/reference/environment/` | `reference-environment.json`  |
+
+Do not change a fact in a reference page or in its file. If a fact is wrong,
+usql must change. When `go.mod` moves to another release of usql, run
+`go run ./cmd/gen`. A test fails until the files match.
+
+Each item of a reference page has an anchor, so that a guide can link to
+it, as `[border](/reference/settings/#print-border)`:
+
+| Item                        | Anchor                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| An option                   | its long name, as `#command`                                                              |
+| An option of a dump         | its name, as `#schema-only`                                                               |
+| A meta command              | its name, with `-` for a bracket and `plus` for `+`, as `#copy`, `#d-Sxplus`, `#question` |
+| A setting or a print option | its section and its name, as `#usql-pager` or `#print-border`                             |
+| A section of the settings   | its name in `config.yaml`, as `#print`                                                    |
+| An environment variable     | its name, as `#USQL_PAGER`                                                                |
+
+The link check of the build cannot see an Astro page, so
+`src/lib/reference.mjs` checks a link to a reference page. The build fails
+when the page or the anchor does not exist.
 
 ## Pictures
 

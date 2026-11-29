@@ -1,6 +1,6 @@
 ---
 title: Transactions
-description: Start a transaction with \begin, end it with \commit or \rollback, and what usql does with an open transaction when it exits.
+description: Start a transaction with \begin, end it with \commit or \rollback, run a script in one transaction with -1, and what usql does with an open transaction when it exits.
 sidebar:
   order: 16
 ---
@@ -39,7 +39,21 @@ While a transaction is open, the prompt ends with `=~` in place of `=>`.
 \begin -read-only serializable
 ```
 
-The driver of the database must support it. For example, DuckDB prints an error, because it does not support read-only transactions. SQLite accepts `-read-only`, but a statement in the transaction can still write.
+The driver of the database must support it. If it does not, `\begin -read-only` prints an error and starts no transaction. Neither SQLite nor DuckDB supports it. On SQLite, usql prints `error: sqlite3: read-only transaction not supported by driver`.
+
+## Run a script in one transaction
+
+`-1` (`--single-transaction`) starts a transaction before the first `-c` or `-f`, and commits it after the last one:
+
+```sh
+usql -1 -U on_error_stop=on -f migrate.sql shop.db
+```
+
+Give `-1` together with `-U on_error_stop=on`. Then the first statement that fails stops the script, usql rolls the transaction back, and the database keeps none of the changes. usql exits with the status 3.
+
+Without `on_error_stop`, usql goes on after a statement that fails, as `psql` does. At the end it sends `COMMIT`, and the database can keep the changes of the other statements.
+
+`-1` works only when usql does not read from a terminal. At the prompt, use `\begin`.
 
 ## BEGIN and COMMIT in SQL
 

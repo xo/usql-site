@@ -1,0 +1,9 @@
+# The pages of the group "Recipes" of the sidebar.
+name: recipes
+label: Recipes
+folder: src/content/docs/recipes
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

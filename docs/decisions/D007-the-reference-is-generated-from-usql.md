@@ -1,10 +1,12 @@
 # D7. The reference is generated from usql
 
-Status: Proposed.
+Status: Decided.
 
 Proposed on 2026-11-27. The reference pages, which list the options, the meta
 commands, the settings, the variables and the schemes of usql, are generated
-from usql and dburl. A person does not write them.
+from usql and dburl. A person does not write them. The maintainer decided on
+2026-11-29 that usql exports the lists, and that the site pins usql in its
+`go.mod` and generates the reference pages from them.
 
 ## Why
 
@@ -15,7 +17,10 @@ tables of drivers its `gen.go` makes from dburl.
 
 ## How
 
-A Go program of this repository will write the lists as JSON, and Astro pages
-will draw them (usql-site W2). `go.mod` pins the release of usql that the
-site documents. usql must export some of the lists first, which is open
-question 4 of [PLAN.md](../PLAN.md).
+`cmd/gen` writes the lists as JSON to `src/data/generated/`, and the Astro
+pages of `src/pages/reference/` draw them (usql-site W2). `go.mod` pins the
+release of usql that the site documents. The lists come from packages of usql
+that link no driver: `cmdline` for the options of the command line,
+`metacmd/help` for the meta commands, and `env` for the settings, the
+variables and the environment variables. The site does not read the output
+of `usql --help`, which is text for a person and can change its layout.

@@ -43,4 +43,4 @@ With an empty query buffer, `\chart` draws the last query again, so this line dr
 
 usql chooses the color of each series. No option changes the colors of the series.
 
-The option `bg` takes a color, such as `bg=black` or `bg='#f0f0f0'`. In the current release of usql, `bg` changes nothing: a chart has a white background, in the terminal and in a file.
+The option `bg` sets the color of the background, such as `bg=black` or `bg='#f0f0f0'`. The default is white.

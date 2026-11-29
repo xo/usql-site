@@ -1,6 +1,6 @@
 # D5. A program makes the recordings from scripts
 
-Status: Proposed.
+Status: Proposed. Amended by D8.
 
 Proposed on 2026-11-27. Every terminal recording of the site is made by
 `cmd/record` from a script in `recordings/`, and is never recorded by hand.
@@ -17,9 +17,9 @@ configuration, history or prompt of the person who records it reaches the
 recording. The address of a database comes from a variable of the
 environment, and the program stops when a recording shows its value.
 
-The recordings are asciicast v2 files, which asciinema-player plays as text.
-Text is small, sharp at every size, and can be selected and copied. A video
-or a GIF has none of that.
+The recordings are asciicast v2 files, which the player of the site plays as
+text (D8). Text is small, sharp at every size, and can be selected and
+copied. A video or a GIF has none of that.
 
 ## Costs
 

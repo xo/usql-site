@@ -1,0 +1,1257 @@
+{
+    "usql": "v0.19.13-0.20261129061152-6af6a33d1eb7",
+    "sections": [
+        {
+            "id": "general",
+            "name": "General",
+            "note": "",
+            "commands": [
+                {
+                    "id": "q",
+                    "name": "q",
+                    "params": "",
+                    "desc": "quit usql",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "quit",
+                    "name": "quit",
+                    "params": "",
+                    "desc": "alias for \\q",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "copyright",
+                    "name": "copyright",
+                    "params": "",
+                    "desc": "show usage and distribution terms for usql",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "errverbose",
+                    "name": "errverbose",
+                    "params": "",
+                    "desc": "show most recent error message at maximum verbosity",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "drivers",
+                    "name": "drivers",
+                    "params": "",
+                    "desc": "show database drivers available to usql",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "help",
+            "name": "Help",
+            "note": "",
+            "commands": [
+                {
+                    "id": "question",
+                    "name": "?",
+                    "params": "",
+                    "desc": "show help on usql's meta (backslash) commands",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "?",
+                    "params": "commands",
+                    "desc": "as \\?, but shows all command aliases",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "?",
+                    "params": "options",
+                    "desc": "show help on usql command-line options",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "?",
+                    "params": "variables",
+                    "desc": "show help on special usql variables",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "?",
+                    "params": "styles",
+                    "desc": "show usql syntax highlighting styles",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "connection",
+            "name": "Connection",
+            "note": "",
+            "commands": [
+                {
+                    "id": "c",
+                    "name": "c",
+                    "params": "DSN or \\c NAME",
+                    "desc": "connect to dsn or named database connection",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "c",
+                    "params": "DRIVER PARAMS...",
+                    "desc": "connect to database with driver and parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "connect",
+                    "name": "connect",
+                    "params": "",
+                    "desc": "alias for \\c",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "conninfo",
+                    "name": "conninfo",
+                    "params": "[-password]",
+                    "desc": "display information about the current database connection, with the password when -password is given",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "Z",
+                    "name": "Z",
+                    "params": "",
+                    "desc": "close (disconnect) database connection",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "disconnect",
+                    "name": "disconnect",
+                    "params": "",
+                    "desc": "alias for \\Z",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "password",
+                    "name": "password",
+                    "params": "[USER]",
+                    "desc": "change password for user",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "passwd",
+                    "name": "passwd",
+                    "params": "",
+                    "desc": "alias for \\password",
+                    "alias": true,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "query-execute",
+            "name": "Query Execute",
+            "note": "",
+            "commands": [
+                {
+                    "id": "g",
+                    "name": "g",
+                    "params": "[(OPTIONS)] [FILE] or ;",
+                    "desc": "execute query (and send results to file or |pipe)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "go",
+                    "name": "go",
+                    "params": "",
+                    "desc": "alias for \\g",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "G",
+                    "name": "G",
+                    "params": "[(OPTIONS)] [FILE]",
+                    "desc": "as \\g, but forces vertical output mode",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "ego",
+                    "name": "ego",
+                    "params": "",
+                    "desc": "alias for \\G",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "gx",
+                    "name": "gx",
+                    "params": "[(OPTIONS)] [FILE]",
+                    "desc": "as \\g, but forces expanded output mode",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "gexec",
+                    "name": "gexec",
+                    "params": "",
+                    "desc": "execute query and execute each value of the result",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "gset",
+                    "name": "gset",
+                    "params": "[PREFIX]",
+                    "desc": "execute query and store results in usql variables",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "gdesc",
+                    "name": "gdesc",
+                    "params": "",
+                    "desc": "describe result of query, without executing it",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "bind",
+                    "name": "bind",
+                    "params": "[PARAM]...",
+                    "desc": "set query parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "timing",
+                    "name": "timing",
+                    "params": "[on|off]",
+                    "desc": "toggle timing of commands",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "query-view",
+            "name": "Query View",
+            "note": "",
+            "commands": [
+                {
+                    "id": "crosstab",
+                    "name": "crosstab",
+                    "params": "[(OPTIONS)] [COLUMNS]",
+                    "desc": "execute query and display results in crosstab",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "crosstabview",
+                    "name": "crosstabview",
+                    "params": "",
+                    "desc": "alias for \\crosstab",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "xtab",
+                    "name": "xtab",
+                    "params": "",
+                    "desc": "alias for \\crosstab",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "chart",
+                    "name": "chart",
+                    "params": "CHART [(OPTIONS)]",
+                    "desc": "execute query and display results as a chart",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "watch",
+                    "name": "watch",
+                    "params": "[(OPTIONS)] [INTERVAL]",
+                    "desc": "execute query every specified interval",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "query-buffer",
+            "name": "Query Buffer",
+            "note": "",
+            "commands": [
+                {
+                    "id": "e",
+                    "name": "e",
+                    "params": "[-raw] [FILE] [LINE]",
+                    "desc": "edit the query buffer (or file) with external editor (-raw for the non-interpolated buffer)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "edit",
+                    "name": "edit",
+                    "params": "",
+                    "desc": "alias for \\e",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "ef",
+                    "name": "ef",
+                    "params": "[FUNCNAME [LINE]]",
+                    "desc": "edit function definition with external editor",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "ev",
+                    "name": "ev",
+                    "params": "[VIEWNAME [LINE]]",
+                    "desc": "edit view definition with external editor",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "p",
+                    "name": "p",
+                    "params": "[-raw]",
+                    "desc": "show the contents of the query buffer (-raw for the non-interpolated buffer)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "print",
+                    "name": "print",
+                    "params": "",
+                    "desc": "alias for \\p",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "exec",
+                    "name": "exec",
+                    "params": "",
+                    "desc": "alias for \\p",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "raw",
+                    "name": "raw",
+                    "params": "",
+                    "desc": "as \\p, but forces raw mode",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "w",
+                    "name": "w",
+                    "params": "[-raw] FILE",
+                    "desc": "write the query buffer to file (-raw for the non-interpolated buffer)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "write",
+                    "name": "write",
+                    "params": "",
+                    "desc": "alias for \\w",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "r",
+                    "name": "r",
+                    "params": "",
+                    "desc": "reset (clear) the query buffer",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "reset",
+                    "name": "reset",
+                    "params": "",
+                    "desc": "alias for \\r",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "s",
+                    "name": "s",
+                    "params": "[FILE]",
+                    "desc": "display history or save it to file",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "hist",
+                    "name": "hist",
+                    "params": "[COUNT]",
+                    "desc": "show the history, or its last COUNT entries",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "history",
+                    "name": "history",
+                    "params": "",
+                    "desc": "alias for \\hist",
+                    "alias": true,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "informational",
+            "name": "Informational",
+            "note": "(options: S = show system objects, x = expanded mode, + = additional detail)",
+            "commands": [
+                {
+                    "id": "d-Sxplus",
+                    "name": "d[Sx+]",
+                    "params": "[NAME]",
+                    "desc": "list tables, views, and sequences or describe table, view, sequence, or index",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "d-tvmsEi-Sxplus",
+                    "name": "d[tvmsEi][Sx+]",
+                    "params": "",
+                    "desc": "alias for \\d[Sx+]",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "da-Sxplus",
+                    "name": "da[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list aggregates",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dA-xplus",
+                    "name": "dA[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list access methods",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dAc-xplus",
+                    "name": "dAc[x+]",
+                    "params": "[AMPTRN [PATTERN]]",
+                    "desc": "list operator classes",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dAf-xplus",
+                    "name": "dAf[x+]",
+                    "params": "[AMPTRN [PATTERN]]",
+                    "desc": "list operator families",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dAo-xplus",
+                    "name": "dAo[x+]",
+                    "params": "[AMPTRN [PATTERN]]",
+                    "desc": "list operators of operator families",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dAp-xplus",
+                    "name": "dAp[x+]",
+                    "params": "[AMPTRN [PATTERN]]",
+                    "desc": "list support functions of operator families",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "db-xplus",
+                    "name": "db[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list tablespaces",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dc-Sxplus",
+                    "name": "dc[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list conversions",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dconfig-xplus",
+                    "name": "dconfig[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list configuration parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dC-xplus",
+                    "name": "dC[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list casts",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dd-Sx",
+                    "name": "dd[Sx]",
+                    "params": "[PATTERN]",
+                    "desc": "show object descriptions not displayed elsewhere",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dD-Sxplus",
+                    "name": "dD[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list domains",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "ddp-x",
+                    "name": "ddp[x]",
+                    "params": "[PATTERN]",
+                    "desc": "list default privileges",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dE-Sxplus",
+                    "name": "dE[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list foreign tables",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "des-xplus",
+                    "name": "des[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list foreign servers",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "det-xplus",
+                    "name": "det[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list foreign tables and their servers",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "deu-xplus",
+                    "name": "deu[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list user mappings",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dew-xplus",
+                    "name": "dew[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list foreign-data wrappers",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "df-anptw-Sxplus",
+                    "name": "df[anptw][Sx+]",
+                    "params": "[NAME [TYPES]]",
+                    "desc": "list [only agg/normal/procedure/trigger/window] functions",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dF-xplus",
+                    "name": "dF[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list text search configurations",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dFd-xplus",
+                    "name": "dFd[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list text search dictionaries",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dFp-xplus",
+                    "name": "dFp[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list text search parsers",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dFt-xplus",
+                    "name": "dFt[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list text search templates",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dg-Sxplus",
+                    "name": "dg[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list roles",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "di-Sxplus",
+                    "name": "di[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list indexes",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dl-xplus",
+                    "name": "dl[x+]",
+                    "params": "",
+                    "desc": "list large objects, same as \\lo_list",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dL-Sxplus",
+                    "name": "dL[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list procedural languages",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dm-Sxplus",
+                    "name": "dm[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list materialized views",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dn-Sxplus",
+                    "name": "dn[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list schemas",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "do-Sxplus",
+                    "name": "do[Sx+]",
+                    "params": "[NAME [TYPES]]",
+                    "desc": "list operators",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dO-Sxplus",
+                    "name": "dO[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list collations",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dp-Sx",
+                    "name": "dp[Sx]",
+                    "params": "[PATTERN]",
+                    "desc": "list table, view, and sequence access privileges",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dP-itn-xplus",
+                    "name": "dP[itn][x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list [only index/table] partitioned relations [n=nested]",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "drds-x",
+                    "name": "drds[x]",
+                    "params": "[ROLEPTRN [DBPTRN]]",
+                    "desc": "list per-database role settings",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "drg-Sx",
+                    "name": "drg[Sx]",
+                    "params": "[PATTERN]",
+                    "desc": "list role grants",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dRp-xplus",
+                    "name": "dRp[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list replication publications",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dRs-xplus",
+                    "name": "dRs[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list replication subscriptions",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "ds-Sxplus",
+                    "name": "ds[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list sequences",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dt-Sxplus",
+                    "name": "dt[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list tables",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dT-Sxplus",
+                    "name": "dT[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list data types",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "du-Sxplus",
+                    "name": "du[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list roles",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dv-Sxplus",
+                    "name": "dv[Sx+]",
+                    "params": "[PATTERN]",
+                    "desc": "list views",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dx-xplus",
+                    "name": "dx[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list extensions",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dX-x",
+                    "name": "dX[x]",
+                    "params": "[PATTERN]",
+                    "desc": "list extended statistics",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dy-xplus",
+                    "name": "dy[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list event triggers",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "l-xplus",
+                    "name": "l[x+]",
+                    "params": "[PATTERN]",
+                    "desc": "list databases",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "list-xplus",
+                    "name": "list[x+]",
+                    "params": "",
+                    "desc": "alias for \\l",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "lo_list-xplus",
+                    "name": "lo_list[x+]",
+                    "params": "",
+                    "desc": "alias for \\dl",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "z-Sx",
+                    "name": "z[Sx]",
+                    "params": "[PATTERN]",
+                    "desc": "same as \\dp",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "sf-plus",
+                    "name": "sf[+]",
+                    "params": "FUNCNAME",
+                    "desc": "show a function's definition",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "sv-plus",
+                    "name": "sv[+]",
+                    "params": "VIEWNAME",
+                    "desc": "show a view's definition",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "ss-plus",
+                    "name": "ss[+]",
+                    "params": "TABLE [k]",
+                    "desc": "show stats for the columns of a table",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "k-plus",
+                    "name": "k[+]",
+                    "params": "[OPTIONS] [SCOPE]",
+                    "desc": "list databases in Kubernetes, with the URL for \\c (OPTIONS: -A, -n NAMESPACE, --context NAME)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "kube-plus",
+                    "name": "kube[+]",
+                    "params": "",
+                    "desc": "alias for \\k",
+                    "alias": true,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "settings",
+            "name": "Settings",
+            "note": "",
+            "commands": [
+                {
+                    "id": "config",
+                    "name": "config",
+                    "params": "[OPTIONS] [NAME [VALUE]]",
+                    "desc": "set configuration option NAME (SECTION.NAME), or show the settings of usql and print if no parameters (OPTIONS: -all shows every section, -password shows passwords)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "pset",
+                    "name": "pset",
+                    "params": "[NAME [VALUE]]",
+                    "desc": "set table print formatting option, or show all print formatting options if no parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "a",
+                    "name": "a",
+                    "params": "",
+                    "desc": "toggle between unaligned and aligned output mode",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "C",
+                    "name": "C",
+                    "params": "[TITLE]",
+                    "desc": "set table title, or unset if none",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "f",
+                    "name": "f",
+                    "params": "[SEPARATOR]",
+                    "desc": "show or set field separator for unaligned query output",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "H",
+                    "name": "H",
+                    "params": "",
+                    "desc": "toggle HTML output mode",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "html",
+                    "name": "html",
+                    "params": "",
+                    "desc": "alias for \\H",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "T",
+                    "name": "T",
+                    "params": "[ATTRIBUTES]",
+                    "desc": "set HTML <table> tag attributes, or unset if none",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "t",
+                    "name": "t",
+                    "params": "[on|off]",
+                    "desc": "show only rows",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "x",
+                    "name": "x",
+                    "params": "[on|off|auto]",
+                    "desc": "toggle expanded output",
+                    "alias": false,
+                    "deprecated": true
+                },
+                {
+                    "id": "uset",
+                    "name": "uset",
+                    "params": "[NAME [VALUE]]",
+                    "desc": "set usql configuration option, or show all usql settings if no parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "cset",
+                    "name": "cset",
+                    "params": "[NAME [URL]]",
+                    "desc": "set named connection, or show all named connections if no parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "cset",
+                    "params": "NAME DRIVER PARAMS...",
+                    "desc": "set named connection for driver and parameters",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "input-output",
+            "name": "Input/Output",
+            "note": "",
+            "commands": [
+                {
+                    "id": "echo",
+                    "name": "echo",
+                    "params": "[-n] [MESSAGE]...",
+                    "desc": "write message to standard output (-n for no newline)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "qecho",
+                    "name": "qecho",
+                    "params": "[-n] [MESSAGE]...",
+                    "desc": "write message to \\o output stream (-n for no newline)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "warn",
+                    "name": "warn",
+                    "params": "[-n] [MESSAGE]...",
+                    "desc": "write message to standard error (-n for no newline)",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "o",
+                    "name": "o",
+                    "params": "[FILE]",
+                    "desc": "send all query results to file or |pipe",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "out",
+                    "name": "out",
+                    "params": "",
+                    "desc": "alias for \\o",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "copy",
+                    "name": "copy",
+                    "params": "SRC DST QUERY TABLE",
+                    "desc": "copy results of query from source database into table on destination database",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "",
+                    "name": "copy",
+                    "params": "SRC DST QUERY TABLE(A,...)",
+                    "desc": "copy results of query from source database into table's columns on destination database",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "dump",
+                    "name": "dump",
+                    "params": "[OPTIONS] [FILE]",
+                    "desc": "write the database as a usql script to the output, a file or |pipe (OPTIONS: -target DRIVER, -schema-only, -data-only, -schema PATTERN, -exclude-schema PATTERN, -table PATTERN, -exclude-table PATTERN, -allow-lossy, -allow-text, -restrict-key KEY)",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "control-conditional",
+            "name": "Control/Conditional",
+            "note": "",
+            "commands": [
+                {
+                    "id": "set",
+                    "name": "set",
+                    "params": "[NAME [VALUE]]",
+                    "desc": "set script variable, or show all script variables if no parameters",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "unset",
+                    "name": "unset",
+                    "params": "NAME",
+                    "desc": "unset (delete) script variable",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "prompt",
+                    "name": "prompt",
+                    "params": "[-TYPE] VAR [PROMPT]",
+                    "desc": "prompt user to set script variable",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "i",
+                    "name": "i",
+                    "params": "FILE",
+                    "desc": "execute commands from file",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "include",
+                    "name": "include",
+                    "params": "",
+                    "desc": "alias for \\i",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "ir",
+                    "name": "ir",
+                    "params": "FILE",
+                    "desc": "as \\i, but relative to location of current script",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "include_relative",
+                    "name": "include_relative",
+                    "params": "",
+                    "desc": "alias for \\ir",
+                    "alias": true,
+                    "deprecated": false
+                },
+                {
+                    "id": "if",
+                    "name": "if",
+                    "params": "EXPR",
+                    "desc": "begin conditional block",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "elif",
+                    "name": "elif",
+                    "params": "EXPR",
+                    "desc": "alternative within current conditional block",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "else",
+                    "name": "else",
+                    "params": "",
+                    "desc": "final alternative within current conditional block",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "endif",
+                    "name": "endif",
+                    "params": "",
+                    "desc": "end conditional block",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "restrict",
+                    "name": "restrict",
+                    "params": "RESTRICT_KEY",
+                    "desc": "enter restricted mode with provided key",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "unrestrict",
+                    "name": "unrestrict",
+                    "params": "RESTRICT_KEY",
+                    "desc": "exit restricted mode if key matches",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "transaction",
+            "name": "Transaction",
+            "note": "",
+            "commands": [
+                {
+                    "id": "begin",
+                    "name": "begin",
+                    "params": "[-read-only [ISOLATION]]",
+                    "desc": "begin transaction, with optional isolation level",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "commit",
+                    "name": "commit",
+                    "params": "",
+                    "desc": "commit current transaction",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "rollback",
+                    "name": "rollback",
+                    "params": "",
+                    "desc": "rollback (abort) current transaction",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "abort",
+                    "name": "abort",
+                    "params": "",
+                    "desc": "alias for \\rollback",
+                    "alias": true,
+                    "deprecated": false
+                }
+            ]
+        },
+        {
+            "id": "operating-system-environment",
+            "name": "Operating System/Environment",
+            "note": "",
+            "commands": [
+                {
+                    "id": "bang",
+                    "name": "!",
+                    "params": "[COMMAND]",
+                    "desc": "execute command in shell or start interactive shell",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "cd",
+                    "name": "cd",
+                    "params": "[DIR]",
+                    "desc": "change the current working directory",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "getenv",
+                    "name": "getenv",
+                    "params": "VARNAME ENVVAR",
+                    "desc": "fetch environment variable",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "setenv",
+                    "name": "setenv",
+                    "params": "NAME [VALUE]",
+                    "desc": "set or unset environment variable of the commands that usql runs",
+                    "alias": false,
+                    "deprecated": false
+                }
+            ]
+        }
+    ]
+}

@@ -43,6 +43,30 @@ usql sq:books.db
 
 If a URL has no driver, usql reads it as a path. usql opens a Unix domain socket with the MySQL driver, a directory with the PostgreSQL driver, and a file with the SQLite or DuckDB driver.
 
+A path with no driver must exist. If it does not, usql prints an error that names the driver to use:
+
+```txt
+error: books.db does not exist: to create it, name its driver, as in sq:books.db
+```
+
+To make a new SQLite file, give the driver, as in `sq:books.db`. For a new DuckDB file, give `dk:` or `duckdb:`.
+
+## A driver and its parameters
+
+`\c` also takes the name of a driver, then the parameters of that driver. usql joins the parameters with spaces, and gives them to the driver as its own connection string. The URL rules of usql do not apply to them:
+
+```sql
+\c sqlite3 file:shop.db?mode=ro
+```
+
+This form opens a connection string that has no URL form, such as the `key=value` form of PostgreSQL:
+
+```sql
+\c postgres host=localhost port=5432 user=app dbname=app
+```
+
+The driver is the name of a scheme or one of its aliases, such as `sqlite3`, `sq` or `postgres`. `\cset` takes the same form, as `\cset NAME DRIVER PARAMS`. [Named connections](/guides/named-connections/#a-driver-and-its-parameters) shows it.
+
 ## Defaults
 
 Most parts of a URL are optional. usql fills in what it can. This command connects to PostgreSQL as the local user, through the Unix domain socket of the local server:
@@ -62,3 +86,7 @@ USQL_DSN="pg://app:$PASSWORD@localhost:15432/app" usql
 ```
 
 usql reads `USQL_DSN` only when the command line names no database. It removes the variable from its own environment after it reads it, so the shell of `\!`, the pager and the editor do not get the password. [Passwords](/guides/passwords/) shows the other ways to give a password.
+
+## A database in Kubernetes
+
+A URL with the scheme `k8s`, or its short form `k`, opens a database that runs in Kubernetes, such as `k://pg.prod/app`. [Databases in Kubernetes](/guides/kubernetes/) explains it.

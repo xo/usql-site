@@ -1,0 +1,71 @@
+# \chart spec= draws a Vega-Lite file of charts.path with the rows of a query,
+# on the page charts/vega-lite. The database is a SQLite file that the setup
+# makes, and the two spec files are in the charts directory of the
+# configuration directory. The SVG files go to public/charts/chart-vega-lite/.
+title: Charts from a Vega-Lite file
+size: 100x26
+files:
+  cafe.sql: |
+    create table sales (
+      month_no integer primary key,
+      month text not null,
+      coffee integer not null,
+      tea integer not null,
+      cocoa integer not null
+    );
+    insert into sales values
+      (1, 'Jan', 1240, 860, 610), (2, 'Feb', 1180, 820, 560),
+      (3, 'Mar', 1310, 790, 420), (4, 'Apr', 1360, 740, 280),
+      (5, 'May', 1420, 700, 150), (6, 'Jun', 1490, 680, 90);
+  .config/usql/charts/share.json: |
+    {
+      "title": "Share of the drinks sold",
+      "mark": {"type": "arc", "innerRadius": 60},
+      "encoding": {
+        "theta": {"field": "cups", "type": "quantitative"},
+        "color": {"field": "drink", "type": "nominal"}
+      }
+    }
+  .config/usql/charts/trend.vl.json: |
+    {
+      "title": "Cups sold each month",
+      "width": 520,
+      "height": 260,
+      "mark": {"type": "line", "point": true},
+      "encoding": {
+        "x": {"field": "month", "type": "ordinal", "sort": null},
+        "y": {"field": "cups", "type": "quantitative"},
+        "color": {"field": "drink", "type": "nominal"}
+      }
+    }
+setup:
+  - usql -X -q -f cafe.sql sq:cafe.db
+steps:
+  - type: cat .config/usql/charts/share.json
+  - wait: "$ "
+  - sleep: 1.5s
+  - type: usql cafe.db
+  - wait: "=> "
+  - sleep: 1s
+  - type: select 'coffee' as drink, sum(coffee) as cups from sales
+  - wait: "-> "
+  - type: union all select 'tea', sum(tea) from sales
+  - wait: "-> "
+  - type: union all select 'cocoa', sum(cocoa) from sales
+  - wait: "-> "
+  - type: \chart spec=share file=share.svg
+  - wait: 'Wrote chart to file "share.svg".'
+  - sleep: 1.5s
+  - type: select month, 'coffee' as drink, coffee as cups, month_no from sales
+  - wait: "-> "
+  - type: union all select month, 'tea', tea, month_no from sales
+  - wait: "-> "
+  - type: order by month_no \chart spec=trend file=trend.svg
+  - wait: 'Wrote chart to file "trend.svg".'
+  - sleep: 1.5s
+  - type: \q
+  - wait: "$ "
+  - sleep: 1s
+keep:
+  - share.svg
+  - trend.svg

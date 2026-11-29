@@ -100,6 +100,22 @@ echo 'select count(*) from orders' | usql shop.db
 
 In a script, the last statement runs even when it has no semicolon.
 
+You can give `-c` and `-f` more than once. usql runs them in the order that you give them.
+
+`-v` sets a variable before the script runs, as `\set` does. The script reads it as `:name`:
+
+```sh
+usql -v id=2 -c 'select name from products where id = :id' shop.db
+```
+
+`-o` sends the results to a file in place of the terminal, as `\o` does. `\echo` still writes to the terminal:
+
+```sh
+usql -o names.txt -c 'select name from products' shop.db
+```
+
+`-1` runs all of the `-c` and `-f` in one transaction. [Transactions](/guides/transactions/#run-a-script-in-one-transaction) explains it.
+
 usql runs the startup script `init.sql` before a script, if the file exists. To start usql without it, add `-X`:
 
 ```sh
@@ -114,6 +130,24 @@ If a statement fails, usql prints the error and runs the rest of the script. To 
 \uset on_error_stop on
 ```
 
+Or turn the setting on from the command line with `-U`:
+
+```sh
+usql -U on_error_stop=on -f report.sql shop.db
+```
+
+## The exit status
+
+usql exits with a status that a shell or a CI job can test, as `psql` does:
+
+| Status | When |
+| ------ | ---- |
+| `0` | usql ran everything. A statement that fails in a file of `-f` or in a pipe does not change the status |
+| `1` | a `-c` failed, or usql did not connect or did not read a file |
+| `3` | `on_error_stop` stopped a script at an error |
+
+A `-c` fails when one of its statements or meta commands fails. The next `-c` or `-f` still runs, unless `on_error_stop` is on. To make a script fail on its first error, turn on `on_error_stop`.
+
 ## More commands
 
-`\?` lists every meta command. The [README of usql](https://github.com/xo/usql#readme) describes the command line options.
+`\?` lists every meta command, and so does the [meta commands](/reference/commands/) page. The [command line options](/reference/options/) page lists the options of the command line.

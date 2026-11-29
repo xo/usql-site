@@ -32,6 +32,12 @@ steps:
   - type: \di
   - wait: "=> "
   - sleep: 1s
+  - type: \d orders_product
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: \dn
+  - wait: "=> "
+  - sleep: 1s
   - type: \df
   - wait: "=> "
   - sleep: 1.5s

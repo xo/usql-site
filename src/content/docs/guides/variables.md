@@ -97,4 +97,4 @@ A line in a branch that does not run sends no statement, runs no meta command an
 
 ## More about variables
 
-The [README of usql](https://github.com/xo/usql#variables) describes the other kinds of variables: the named connections of `\cset`, the print options of `\pset` and the settings of `\uset`.
+The [settings and variables](/reference/settings/) page lists the other kinds: the named connections of `\cset`, the print options of `\pset` and the settings of `\uset`.

@@ -29,7 +29,7 @@ These are the formats that you need most:
 | `markdown`  | a table in Markdown                                     |
 | `html`      | a table in HTML                                         |
 
-usql has more formats. `\? variables` lists them with the other print options, and the [README of usql](https://github.com/xo/usql#display-formatting-print-variables) describes the print options.
+usql has more formats. `\? variables` lists them with the other print options, and the [print options](/reference/settings/#print) of the reference describe each one.
 
 `\a` switches between `aligned` and `unaligned`.
 
@@ -103,6 +103,26 @@ The format is a layout of the Go programming language. You write the reference t
 `\pset time` also takes the name of a format of Go, such as `RFC1123` or `Kitchen`. The [README of usql](https://github.com/xo/usql#time-constants) lists the names.
 
 `\pset timezone` sets the time zone that usql prints a time in, such as `UTC` or `Europe/Berlin`.
+
+## Formats on the command line
+
+Options of the command line set the format for one run, as `\pset` does. They help when a script or another program reads the output:
+
+| Option | What it does |
+| --- | --- |
+| `-C` (`--csv`) | prints CSV |
+| `-J` (`--json`) | prints JSON |
+| `-A` (`--no-align`) | prints the `unaligned` format |
+| `-t` (`--tuples-only`) | prints the rows only, as `\t` does |
+| `-x` (`--expanded`) | turns on expanded mode, as `\x` does |
+| `-P NAME=VALUE` | sets any print option, as `\pset` does |
+
+```sh
+usql -C -c 'select item, qty from orders' shop.db
+usql -A -t -c 'select count(*) from orders' shop.db
+```
+
+`usql --help` lists every option. [Export a query to CSV](/recipes/export-csv/) shows a full example.
 
 ## Set the print options at each start
 

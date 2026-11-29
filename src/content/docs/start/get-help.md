@@ -54,4 +54,4 @@ Ask a question in the [discussions of usql on GitHub](https://github.com/xo/usql
 
 If usql does something wrong, open an issue in the [issues of usql](https://github.com/xo/usql/issues). Give the version of usql, the database and its version, the commands that you typed, and what usql printed.
 
-The [README of usql](https://github.com/xo/usql#readme) describes every feature of usql.
+The [README of usql](https://github.com/xo/usql#readme) describes every feature of usql. The reference lists the [command line options](/reference/options/), the [meta commands](/reference/commands/), the [settings and variables](/reference/settings/) and the [environment variables](/reference/environment/).

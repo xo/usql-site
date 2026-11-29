@@ -1,0 +1,92 @@
+---
+// The sections of the configuration, with their settings, print options and
+// variables. cmd/gen writes the data from usql, so do not change a fact here:
+// change usql, and make the file again (D7).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import data from "../../data/generated/reference-settings.json";
+import { configKeysID, release } from "../../lib/reference.mjs";
+
+const headings = [
+  { depth: 2, slug: configKeysID, text: "Keys of config.yaml" },
+  ...data.sections.map((s) => ({ depth: 2, slug: s.id, text: s.title })),
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Settings and variables",
+    description:
+      "The settings of \\uset, the print options of \\pset, the variables, the settings of \\chart, the named connections and the keys of config.yaml.",
+  }}
+  headings={headings}
+>
+  <p>
+    The settings and variables of {release(data.usql)}, as <code>\? variables</code> lists them.
+    Each belongs to a section. The section is a key of <code>config.yaml</code>, and
+    <code>\config</code> and <code>-O</code> name a setting with its section, as
+    <code>print.border</code>.
+  </p>
+  <h2 id={configKeysID}>Keys of config.yaml</h2>
+  <p>
+    <code>config.yaml</code> holds each section as a map of names and values. The
+    <a href="/guides/configure/">Configure usql</a> guide says where the file is.
+  </p>
+  <table class="usql-reference">
+    <thead>
+      <tr>
+        <th>Key</th>
+        <th>What it holds</th>
+      </tr>
+    </thead>
+    <tbody>
+      {data.sections.map((s) => (
+        <tr>
+          <td>
+            <a href={`#${s.id}`}>
+              <code>{s.name}:</code>
+            </a>
+          </td>
+          <td>{s.title}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {data.sections.map((s) => (
+    <>
+      <h2 id={s.id}>{s.title}</h2>
+      <p>
+        The section <code>{s.name}</code>. Set a name of it with:
+      </p>
+      <pre><code>{s.usage.join("\n")}</code></pre>
+      {s.name === "vars" && (
+        <p>A script variable can have any name. usql sets the variables of this table itself.</p>
+      )}
+      {s.entries.length > 0 ? (
+        <table class="usql-reference">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.entries.map((e) => (
+              <tr id={e.id}>
+                <td>
+                  <a href={`#${e.id}`}>
+                    <code>{e.names[0]}</code>
+                  </a>
+                  <br />
+                  <code class="usql-reference__key">{e.key}</code>
+                </td>
+                <td>{e.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p>The names of this section are the ones that you pick.</p>
+      )}
+    </>
+  ))}
+</StarlightPage>

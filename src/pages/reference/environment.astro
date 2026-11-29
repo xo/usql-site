@@ -1,0 +1,51 @@
+---
+// The variables of the environment that usql reads. cmd/gen writes the data
+// from usql, so do not change a fact here: change usql, and make the file
+// again (D7).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import data from "../../data/generated/reference-environment.json";
+import { release } from "../../lib/reference.mjs";
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Environment variables",
+    description: "The environment variables that usql reads.",
+  }}
+>
+  <p>
+    The environment variables that {release(data.usql)} reads, as <code>\? variables</code> lists
+    them. Set one before the command, as <code>USQL_PAGER=less usql</code>. A row that names more
+    than one variable gives them in the order that usql reads them: the first one that is set wins.
+  </p>
+  <p>
+    The environment of the programs that usql runs, such as the pager and the editor, is a section
+    of the configuration. See <a href="/reference/settings/#env">the section env</a>.
+  </p>
+  <table class="usql-reference">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {data.variables.map((v) => (
+        <tr id={v.id}>
+          <td>
+            <a href={`#${v.id}`}>
+              <code>{v.names[0]}</code>
+            </a>
+            {v.names.slice(1).map((n) => (
+              <>
+                <br />
+                <code>{n}</code>
+              </>
+            ))}
+          </td>
+          <td>{v.desc}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</StarlightPage>

@@ -1,0 +1,439 @@
+{
+    "usql": "v0.19.13-0.20261129061152-6af6a33d1eb7",
+    "sections": [
+        {
+            "id": "vars",
+            "name": "vars",
+            "title": "usql script variables",
+            "usage": [
+                "usql --set=NAME=VALUE",
+                "\\set NAME VALUE inside usql"
+            ],
+            "entries": [
+                {
+                    "id": "vars-ROW_COUNT",
+                    "names": [
+                        "ROW_COUNT"
+                    ],
+                    "key": "vars.ROW_COUNT",
+                    "desc": "number of rows returned or affected by the last query, or 0 if it failed"
+                }
+            ]
+        },
+        {
+            "id": "usql",
+            "name": "usql",
+            "title": "Settings of usql",
+            "usage": [
+                "usql --uset=NAME=VALUE",
+                "\\uset NAME VALUE inside usql"
+            ],
+            "entries": [
+                {
+                    "id": "usql-echo_hidden",
+                    "names": [
+                        "echo_hidden"
+                    ],
+                    "key": "usql.echo_hidden",
+                    "desc": "if set, display internal queries executed by backslash commands; if set to \"noexec\", shows queries without execution"
+                },
+                {
+                    "id": "usql-editor",
+                    "names": [
+                        "editor"
+                    ],
+                    "key": "usql.editor",
+                    "desc": "editor used by the \\e, \\ef, and \\ev commands"
+                },
+                {
+                    "id": "usql-fetch_count",
+                    "names": [
+                        "fetch_count"
+                    ],
+                    "key": "usql.fetch_count",
+                    "desc": "the number of result rows to read and show at a time, 0 for all of them at once, as psql's FETCH_COUNT (default 0)"
+                },
+                {
+                    "id": "usql-on_error_stop",
+                    "names": [
+                        "on_error_stop"
+                    ],
+                    "key": "usql.on_error_stop",
+                    "desc": "stop batch execution after error"
+                },
+                {
+                    "id": "usql-pager",
+                    "names": [
+                        "pager"
+                    ],
+                    "key": "usql.pager",
+                    "desc": "name of external pager program"
+                },
+                {
+                    "id": "usql-prompt1",
+                    "names": [
+                        "prompt1"
+                    ],
+                    "key": "usql.prompt1",
+                    "desc": "specifies the standard usql prompt"
+                },
+                {
+                    "id": "usql-prompt2",
+                    "names": [
+                        "prompt2"
+                    ],
+                    "key": "usql.prompt2",
+                    "desc": "specifies the prompt used when a statement continues on another row"
+                },
+                {
+                    "id": "usql-quiet",
+                    "names": [
+                        "quiet"
+                    ],
+                    "key": "usql.quiet",
+                    "desc": "run quietly (same as -q option)"
+                },
+                {
+                    "id": "usql-show_host_information",
+                    "names": [
+                        "show_host_information"
+                    ],
+                    "key": "usql.show_host_information",
+                    "desc": "display host information when connecting to a database"
+                },
+                {
+                    "id": "usql-encoding",
+                    "names": [
+                        "encoding"
+                    ],
+                    "key": "usql.encoding",
+                    "desc": "encoding of a script read with -f, \\i or from a pipe, such as windows-1252 or shift_jis (default utf-8)"
+                },
+                {
+                    "id": "usql-sslmode",
+                    "names": [
+                        "sslmode"
+                    ],
+                    "key": "usql.sslmode",
+                    "desc": "when set to 'retry', allows connections to attempt to reconnect when no ?sslmode= was specified on the url"
+                },
+                {
+                    "id": "usql-syntax_hl",
+                    "names": [
+                        "syntax_hl"
+                    ],
+                    "key": "usql.syntax_hl",
+                    "desc": "enable syntax highlighting of the input"
+                },
+                {
+                    "id": "usql-syntax_hl_format",
+                    "names": [
+                        "syntax_hl_format"
+                    ],
+                    "key": "usql.syntax_hl_format",
+                    "desc": "color depth of the highlighting [noop, terminal, terminal256, terminal16m]"
+                },
+                {
+                    "id": "usql-syntax_hl_override_bg",
+                    "names": [
+                        "syntax_hl_override_bg"
+                    ],
+                    "key": "usql.syntax_hl_override_bg",
+                    "desc": "keep the background of the terminal, and not the background of the highlighting style"
+                },
+                {
+                    "id": "usql-syntax_hl_style",
+                    "names": [
+                        "syntax_hl_style"
+                    ],
+                    "key": "usql.syntax_hl_style",
+                    "desc": "syntax highlighting style name"
+                },
+                {
+                    "id": "usql-term_graphics",
+                    "names": [
+                        "term_graphics"
+                    ],
+                    "key": "usql.term_graphics",
+                    "desc": "use the specified terminal graphics"
+                }
+            ]
+        },
+        {
+            "id": "print",
+            "name": "print",
+            "title": "Display settings",
+            "usage": [
+                "usql --pset=NAME[=VALUE]",
+                "\\pset NAME [VALUE] inside usql"
+            ],
+            "entries": [
+                {
+                    "id": "print-border",
+                    "names": [
+                        "border"
+                    ],
+                    "key": "print.border",
+                    "desc": "border style (number)"
+                },
+                {
+                    "id": "print-columns",
+                    "names": [
+                        "columns"
+                    ],
+                    "key": "print.columns",
+                    "desc": "target width for the wrapped format"
+                },
+                {
+                    "id": "print-csv_fieldsep",
+                    "names": [
+                        "csv_fieldsep"
+                    ],
+                    "key": "print.csv_fieldsep",
+                    "desc": "field separator for CSV output (default \",\")"
+                },
+                {
+                    "id": "print-expanded",
+                    "names": [
+                        "expanded"
+                    ],
+                    "key": "print.expanded",
+                    "desc": "expanded output [on, off, auto]"
+                },
+                {
+                    "id": "print-fieldsep",
+                    "names": [
+                        "fieldsep"
+                    ],
+                    "key": "print.fieldsep",
+                    "desc": "field separator for unaligned output (default \"|\")"
+                },
+                {
+                    "id": "print-fieldsep_zero",
+                    "names": [
+                        "fieldsep_zero"
+                    ],
+                    "key": "print.fieldsep_zero",
+                    "desc": "set field separator for unaligned output to a zero byte"
+                },
+                {
+                    "id": "print-footer",
+                    "names": [
+                        "footer"
+                    ],
+                    "key": "print.footer",
+                    "desc": "enable or disable display of the table footer [on, off]"
+                },
+                {
+                    "id": "print-format",
+                    "names": [
+                        "format"
+                    ],
+                    "key": "print.format",
+                    "desc": "set output format [unaligned, aligned, wrapped, vertical, html, asciidoc, csv, json, markdown, ...]"
+                },
+                {
+                    "id": "print-header_align",
+                    "names": [
+                        "header_align"
+                    ],
+                    "key": "print.header_align",
+                    "desc": "alignment of the column names in aligned, wrapped and markdown output [center, left, right, column] (default center)"
+                },
+                {
+                    "id": "print-linestyle",
+                    "names": [
+                        "linestyle"
+                    ],
+                    "key": "print.linestyle",
+                    "desc": "set the border line drawing style [ascii, old-ascii, unicode]"
+                },
+                {
+                    "id": "print-json_indent",
+                    "names": [
+                        "json_indent"
+                    ],
+                    "key": "print.json_indent",
+                    "desc": "number of spaces to indent JSON output, 0 for compact output [N, on, off] (default 0)"
+                },
+                {
+                    "id": "print-locale",
+                    "names": [
+                        "locale"
+                    ],
+                    "key": "print.locale",
+                    "desc": "the locale whose digit group separator numericlocale uses, such as en-US (default the locale of the system)"
+                },
+                {
+                    "id": "print-null",
+                    "names": [
+                        "null"
+                    ],
+                    "key": "print.null",
+                    "desc": "set the string to be printed in place of a null value"
+                },
+                {
+                    "id": "print-numericlocale",
+                    "names": [
+                        "numericlocale"
+                    ],
+                    "key": "print.numericlocale",
+                    "desc": "enable display of a locale-specific character to separate groups of digits"
+                },
+                {
+                    "id": "print-pager_min_lines",
+                    "names": [
+                        "pager_min_lines"
+                    ],
+                    "key": "print.pager_min_lines",
+                    "desc": "number of lines the output must have before the pager starts, 0 for no minimum (default 0)"
+                },
+                {
+                    "id": "print-pager",
+                    "names": [
+                        "pager"
+                    ],
+                    "key": "print.pager",
+                    "desc": "control when an external pager is used [on, off, always]"
+                },
+                {
+                    "id": "print-recordsep",
+                    "names": [
+                        "recordsep"
+                    ],
+                    "key": "print.recordsep",
+                    "desc": "record (line) separator for unaligned output"
+                },
+                {
+                    "id": "print-recordsep_zero",
+                    "names": [
+                        "recordsep_zero"
+                    ],
+                    "key": "print.recordsep_zero",
+                    "desc": "set record separator for unaligned output to a zero byte"
+                },
+                {
+                    "id": "print-tableattr",
+                    "names": [
+                        "tableattr"
+                    ],
+                    "key": "print.tableattr",
+                    "desc": "specify attributes for table tag in html format, or proportional column widths for left-aligned data types in latex-longtable format"
+                },
+                {
+                    "id": "print-time",
+                    "names": [
+                        "time"
+                    ],
+                    "key": "print.time",
+                    "desc": "format used to display time/date column values (default RFC3339Nano)"
+                },
+                {
+                    "id": "print-timezone",
+                    "names": [
+                        "timezone"
+                    ],
+                    "key": "print.timezone",
+                    "desc": "the time zone to display a timestamp with a time zone in (default \"\")"
+                },
+                {
+                    "id": "print-title",
+                    "names": [
+                        "title"
+                    ],
+                    "key": "print.title",
+                    "desc": "set the table title for subsequently printed tables"
+                },
+                {
+                    "id": "print-tuples_only",
+                    "names": [
+                        "tuples_only"
+                    ],
+                    "key": "print.tuples_only",
+                    "desc": "if set, only actual table data is shown"
+                },
+                {
+                    "id": "print-unicode_border_linestyle",
+                    "names": [
+                        "unicode_border_linestyle"
+                    ],
+                    "key": "print.unicode_border_linestyle",
+                    "desc": "set the style of Unicode line drawing [single, double]"
+                },
+                {
+                    "id": "print-unicode_column_linestyle",
+                    "names": [
+                        "unicode_column_linestyle"
+                    ],
+                    "key": "print.unicode_column_linestyle",
+                    "desc": "set the style of Unicode line drawing [single, double]"
+                },
+                {
+                    "id": "print-unicode_header_linestyle",
+                    "names": [
+                        "unicode_header_linestyle"
+                    ],
+                    "key": "print.unicode_header_linestyle",
+                    "desc": "set the style of Unicode line drawing [single, double]"
+                },
+                {
+                    "id": "print-xheader_width",
+                    "names": [
+                        "xheader_width"
+                    ],
+                    "key": "print.xheader_width",
+                    "desc": "maximum width of the header of a record in expanded output [full, column, page, N] (default full)"
+                }
+            ]
+        },
+        {
+            "id": "charts",
+            "name": "charts",
+            "title": "Chart settings",
+            "usage": [
+                "usql --option=charts.NAME=VALUE",
+                "\\config charts.NAME VALUE inside usql"
+            ],
+            "entries": [
+                {
+                    "id": "charts-path",
+                    "names": [
+                        "path"
+                    ],
+                    "key": "charts.path",
+                    "desc": "directory of the chart files, relative to the directory of the configuration file (default \"charts\")"
+                }
+            ]
+        },
+        {
+            "id": "env",
+            "name": "env",
+            "title": "Environment of the commands that usql runs, such as \\!, the pager and the editor",
+            "usage": [
+                "usql --option=env.NAME=VALUE",
+                "\\setenv NAME [VALUE] inside usql"
+            ],
+            "entries": []
+        },
+        {
+            "id": "connections",
+            "name": "connections",
+            "title": "Named connections",
+            "usage": [
+                "usql --cset=NAME=DSN",
+                "\\cset NAME [DSN] inside usql",
+                "\\cset NAME DRIVER PARAMS... inside usql"
+            ],
+            "entries": []
+        },
+        {
+            "id": "aliases",
+            "name": "aliases",
+            "title": "Aliases, the meta commands of the user",
+            "usage": [
+                "NAME: TEXT under aliases: in config.yaml, which \\NAME runs"
+            ],
+            "entries": []
+        }
+    ]
+}

@@ -47,15 +47,16 @@ The tools that the models named, and what the site does with them:
 - Starlight (`withastro/starlight`) is the theme of the site.
 - Expressive Code is part of Starlight. It draws the code blocks, with the
   frame of a terminal and a copy button.
-- asciinema-player (`asciinema/asciinema-player`) plays the recordings. It is
-  served from this site.
+- ghostty-web (`coder/ghostty-web`) draws the terminal of the player of the
+  recordings, which is served from this site (D8). The recordings are
+  asciicast v2 files, which `cmd/record` writes.
 - Pagefind is part of Starlight. It is the search.
 - starlight-versions (`HiDeoo/starlight-versions`) can keep the pages of older
   releases. The site documents only the latest release for now.
 
 ## The pages
 
-The site has six groups. A page marked "generated" comes from usql or dburl,
+The site has seven groups. A page marked "generated" comes from usql or dburl,
 and a person does not write it. A page marked "recording" has at least one.
 A page marked "Written" is on the site. The rest are W8.
 
@@ -70,39 +71,39 @@ A page marked "Written" is on the site. The rest are W8.
 
 ### Guides
 
-| Page                        | Notes                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------- |
-| Connect to a database       | Written. The URLs, the short names, the paths on disk and `USQL_DSN`                         |
-| Named connections           | Written. `\cset`, the `connections:` of `config.yaml`, recording                             |
-| Passwords                   | Written. `-W`, `-w`, `USQL_DSN`, and why there is no password file                           |
-| Databases in Kubernetes     | The `k8s` URLs of dbfwd                                                                      |
-| Run queries and scripts     | Written. The query buffer, `\g`, `\gx`, `\gset`, `\watch`, `\e`, `-c`, `-f`, `\i`, recording |
-| Variables and conditionals  | Written. `\set`, interpolation, backticks, `\if`, recording                                  |
-| Format the output           | Written. `\pset`, the formats, `\x`, the pager, the time formats, recording                  |
-| Describe a database         | Written. The `\d` commands, which read dbmeta, recording                                     |
-| Copy data between databases | Written. `\copy` between two URLs, and the import of a CSV file, recording                   |
-| Dump a database             | Written. `\dump`, `--dump`, and a dump for another database, recording                       |
-| Transactions                | Written. `\begin`, `\commit`, `-1`                                                           |
-| Configure usql              | Written. `config.yaml`, `init.sql`, `\uset`, `-U`, the prompt, the history, recording        |
-| Line editing and completion | Written. The keys, the `inputrc` file, the completion of names, recording                    |
-| Syntax highlighting         | Written. The styles, recording                                                               |
-| Terminal graphics           | Written. The detection, the variables, and the terminals that draw images                    |
+| Page                        | Notes                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------ |
+| Connect to a database       | Written. The URLs, the short names, the paths on disk, `\c DRIVER PARAMS` and `USQL_DSN`         |
+| Named connections           | Written. `\cset`, the `connections:` of `config.yaml`, recording                                 |
+| Passwords                   | Written. `-W`, `-w`, `USQL_DSN`, and why there is no password file                               |
+| Databases in Kubernetes     | Written. The `k8s` URLs of dbfwd, the Secret, `\conninfo` and `\k`                               |
+| Run queries and scripts     | Written. The query buffer, `\g`, `\gset`, `\watch`, `-c`, `-f`, `-o`, the exit status, recording |
+| Variables and conditionals  | Written. `\set`, interpolation, backticks, `\if`, recording                                      |
+| Format the output           | Written. `\pset`, the formats, `\x`, the pager, the time formats, recording                      |
+| Describe a database         | Written. The `\d` commands, which read dbmeta, recording                                         |
+| Copy data between databases | Written. `\copy` between two URLs, and the import of a CSV file, recording                       |
+| Dump a database             | Written. `\dump`, `--dump`, and a dump for another database, recording                           |
+| Transactions                | Written. `\begin`, `\commit`, `-1`                                                               |
+| Configure usql              | Written. `config.yaml`, `init.sql`, `\uset`, `-U`, the prompt, the history, recording            |
+| Line editing and completion | Written. The keys, the `inputrc` file, the completion of names, recording                        |
+| Syntax highlighting         | Written. The styles, recording                                                                   |
+| Terminal graphics           | Written. The detection, the variables, and the terminals that draw images                        |
 
 ### Charts
 
-| Page                         | Notes                                                                         |
-| ---------------------------- | ----------------------------------------------------------------------------- |
-| Your first chart             | Written. The shape of the result and the options                              |
-| Bar and line charts          | Written. The series, the labels and the precision, with the chart images (W5) |
-| Size, colors and titles      | Written. The options, each with an image                                      |
-| Save a chart to a file       | Written. `file=`. Needs the change to usql of W5                              |
-| Charts in a script           | Written. `\i`, and why `-f` draws no chart                                    |
-| Charts from a Vega-Lite file | Needs the feature of usql of W6                                               |
-| Gallery                      | Written. Every chart of the pages above, each with the query that makes it    |
+| Page                         | Notes                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| Your first chart             | Written. The shape of the result and the options                           |
+| Bar and line charts          | Written. The series, the labels and the precision, with the chart images   |
+| Size, colors and titles      | Written. The options, each with an image                                   |
+| Save a chart to a file       | Written. `file=`, which needs no terminal graphics                         |
+| Charts in a script           | Written. `\i`, `-f`, and why `-f` draws no chart in the terminal           |
+| Charts from a Vega-Lite file | Written. `spec=`, the charts directory and the data, with two charts (W6)  |
+| Gallery                      | Written. Every chart of the pages above, each with the query that makes it |
 
 The player of the recordings draws text and no images, so a chart page shows
 two things: the recording of the typing, and the chart as an SVG file that
-the same session writes with `\chart file=`. W5 holds the steps.
+the same session writes with `\chart file=`.
 
 ### Databases
 
@@ -115,22 +116,35 @@ support, and adds a page for another database.
 
 ### Reference
 
-All generated (W2):
+All generated (W2). Each page is an Astro page in `src/pages/reference/`,
+which draws a file that `cmd/gen` writes from usql. The editor does not show
+them.
 
-- The command line options.
-- The meta commands, with their arguments.
-- The settings of `\uset`, the print options of `\pset`, the variables, the
-  connection variables, and the settings of `\chart`.
-- The environment variables.
-- The keys of `config.yaml`.
-- The URL schemes and their aliases.
+| Page                   | Notes                                                                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Command line options   | Written. The options of `usql --help`, and the options of `--dump`                                                                                                                             |
+| Meta commands          | Written. Each meta command with its arguments, in the sections of `\?`                                                                                                                         |
+| Settings and variables | Written. The keys of `config.yaml`, the settings of `\uset`, the print options of `\pset`, the variables, the settings of `\chart`, the environment of the commands, and the named connections |
+| Environment variables  | Written                                                                                                                                                                                        |
 
-### Recipes and project
+The URL schemes and their aliases are in the Databases group, through
+`::databases` and `::schemes` (W9).
 
-Recipes are short pages for one task each, such as "Export a query to CSV",
-"Import a CSV file", "Compare two databases" and "Run usql in CI". The
-project group has "Edit this site" (written), the release notes (written, W12), and
-how to contribute to usql.
+### Recipes
+
+Short pages for one task each. Every command runs on SQLite or DuckDB.
+
+| Page                  | Notes                                                                   |
+| --------------------- | ----------------------------------------------------------------------- |
+| Export a query to CSV | Written. `-C`, `-o`, `\g (format=csv)`, recording                       |
+| Import a CSV file     | Written. DuckDB's `read_csv`, `\copy`, and the csvq driver              |
+| Compare two databases | Written. `--dump --schema-only` and `diff`, CSV and `except`, recording |
+| Run usql in CI        | Written. `-X -w -1`, `on_error_stop`, `USQL_DSN`, the exit status       |
+
+### Project
+
+The project group has "Edit this site" (written), the release notes (written,
+W12), and how to contribute to usql.
 
 ## Recordings
 
@@ -163,13 +177,9 @@ and writes an asciicast v2 file. A page shows it with
 3. The README of usql. Once the site holds the guides, the README of usql can
    shrink to an introduction, the install commands and a link to the site.
    Should it? (W11)
-4. The reference needs lists that usql does not export: the options of the
-   command line are in package main, and the names of the settings and
-   variables are not exported from `env`. Should usql export them, or should
-   the generator read `usql --help` and `\set` output? (W2)
-5. `\chart file=` stops with "graphics not supported" when the terminal draws
-   no images, though it only writes a file. A recording cannot write a chart
-   until usql allows it. (W5)
-6. `charts.path` names a directory of chart files, and usql reads it at
-   startup, but no command uses it yet. Complex charts from a Vega-Lite file
-   need that feature in usql. (W6)
+4. Answered. The maintainer decided on 2026-11-29 that usql exports the
+   lists of the reference, and that the site pins usql in `go.mod` and
+   generates the reference pages from them (D7, W2).
+5. Answered. usql draws a chart from a Vega-Lite file of `charts.path` with
+   `\chart spec=NAME`, which the page "Charts from a Vega-Lite file" shows
+   (W6).

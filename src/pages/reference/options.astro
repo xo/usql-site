@@ -1,0 +1,123 @@
+---
+// The options of the command line. cmd/gen writes the data from usql, so do
+// not change a fact here: change usql, and make the file again (D7).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import data from "../../data/generated/reference-options.json";
+import { dumpOptionsID, release } from "../../lib/reference.mjs";
+
+/** Option holds the fields of an option of the file that the page writes out. */
+interface Option {
+  name: string;
+  short: string;
+  aliases: string[];
+  value: string;
+  optional: boolean;
+}
+
+/** spec returns the option as the help of usql writes it, as -c, --command=COMMAND. */
+function spec(o: Option): string {
+  let s = (o.short ? `-${o.short}, ` : "") + `--${o.name}`;
+  if (o.value) {
+    s += o.optional ? `[=${o.value}]` : `=${o.value}`;
+  }
+  return s;
+}
+
+/** also returns the sentence that names the other long names of the option. */
+function also(o: Option): string {
+  return `Also ${o.aliases.map((a) => `--${a}`).join(", ")}.`;
+}
+
+const headings = [
+  ...data.sections.map((s) => ({ depth: 2, slug: s.id, text: s.title })),
+  { depth: 2, slug: dumpOptionsID, text: "Options of a dump" },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Command line options",
+    description: "Every option of the usql command line, as usql --help lists it.",
+  }}
+  headings={headings}
+>
+  <p>
+    The options of the command line of {release(data.usql)}, as <code>usql --help</code> lists them.
+    A command line has the options, then a URL or the name of a connection:
+  </p>
+  <pre><code>usql [OPTION]... [DSN]</code></pre>
+  <p>
+    An option that takes a value takes it after a space or after <code>=</code>, as
+    <code>-c 'select 1'</code> or <code>--command='select 1'</code>.
+  </p>
+  {data.sections.map((s) => (
+    <>
+      <h2 id={s.id}>{s.title}</h2>
+      <table class="usql-reference">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {s.options.map((o) => (
+            <tr id={o.id}>
+              <td>
+                <a href={`#${o.id}`}>
+                  <code>{spec(o)}</code>
+                </a>
+              </td>
+              <td>
+                {o.usage}
+                {o.aliases.length > 0 && <> {also(o)}</>}
+                {o.default && (
+                  <>
+                    {" "}
+                    The default is <code>{o.default}</code>.
+                  </>
+                )}
+                {o.valid.length > 0 && (
+                  <ul>
+                    {o.valid.map((v) => (
+                      <li>
+                        <code>{`--${o.name}=${v.name}`}</code>
+                        {v.usage && <>: {v.usage}</>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+  <h2 id={dumpOptionsID}>Options of a dump</h2>
+  <p>
+    These options change what <code>--dump</code> writes. They are long options only, and
+    <code>usql --help</code> does not list them. The meta command <code>\dump</code> takes the same
+    options, as <code>-schema-only</code>.
+  </p>
+  <table class="usql-reference">
+    <thead>
+      <tr>
+        <th>Option</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {data.dump.map((o) => (
+        <tr id={o.id}>
+          <td>
+            <a href={`#${o.id}`}>
+              <code>{spec(o)}</code>
+            </a>
+          </td>
+          <td>{o.usage}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</StarlightPage>

@@ -41,11 +41,14 @@ add a row for it or delete it.
 1. Do not edit generated files. `public/admin/` is made by
    `scripts/prepare.mjs` from `cms/`. A file of `public/casts/` is made by
    `cmd/record` from the script of the same name in `recordings/`, and so is
-   a folder of `public/charts/`. `src/data/generated/schemes.json` is made by
-   `cmd/gen` from the Go modules that `go.mod` pins.
-   `src/data/generated/releases.json` is made by `go run ./cmd/gen -releases`
-   from the releases of usql on GitHub. Change the source, then make the file
-   again.
+   a folder of `public/charts/`. `src/data/generated/schemes.json` and the
+   four files `src/data/generated/reference-options.json`,
+   `reference-commands.json`, `reference-settings.json` and
+   `reference-environment.json` are made by `cmd/gen` from the Go modules
+   that `go.mod` pins. `src/data/generated/releases.json` is made by
+   `go run ./cmd/gen -releases` from the releases of usql on GitHub. Change
+   the source, then make the file again. For a fact of a reference page, the
+   source is usql.
 
 2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.
    A page imports no component. Anything that is more than Markdown is a
@@ -67,9 +70,12 @@ add a row for it or delete it.
 5. Facts about usql come from usql. Do not copy a list of options, commands,
    settings, schemes or drivers into a page by hand. Such a list goes stale
    the day usql changes. The schemes of the databases come from dburl,
-   through `::schemes` and `::databases`. The reference pages will be
-   generated from usql (W2). Until then, a page links to the README of usql
-   for the full list.
+   through `::schemes` and `::databases`. The options, the meta commands, the
+   settings, the variables and the environment variables come from usql,
+   through the reference pages of `src/pages/reference/` (W2). For the full
+   list, a page links to a reference page, such as
+   `/reference/settings/#print-border`. The build fails when the page or the
+   anchor does not exist.
 
 6. Every command that a page shows must work in the usql release that the
    site documents. Run it before you write it. A recording is the best proof.
@@ -115,20 +121,25 @@ for a rule or for something still to decide.
 bash scripts/precommit.sh
 ```
 
-It runs gofmt, `go vet`, `go test`, the tests of the plugins of `src/lib/`,
-prettier, `astro check`, the build, and a check of the built pages, and
-prints one verdict on its last line.
+It runs gofmt, `go vet`, `go test`, a `go vet` of `test/`, the tests of the
+plugins of `src/lib/`, prettier, `astro check`, the build, and a check of the
+built pages, and prints one verdict on its last line.
 
 `go.mod` sits next to `node_modules`, which can hold Go files. Name the Go
 packages, `./cmd/...` and `./internal/...`, and never `./...`.
 
+`test/` is a Go module of its own, with its own `go.mod`, so that chromedp
+stays out of the root `go.mod`. It holds the browser test of the recordings,
+which the local check vets and does not run. Run `go` commands for it in
+`test/`. CONTRIBUTING.md says how to run it.
+
 ## Sibling repositories
 
-| Repository  | What it holds                                                                                                |
-| ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `xo/usql`   | The program that the site documents. Its README is the source of most pages until the reference is generated |
-| `xo/dburl`  | The connection URL schemes, which `cmd/gen` reads for the pages of the databases                             |
-| `xo/dbmeta` | Database metadata, and `dbrun`, which starts the databases of the recordings                                 |
+| Repository  | What it holds                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `xo/usql`   | The program that the site documents. `go.mod` pins its release, and `cmd/gen` reads the lists of the reference from it |
+| `xo/dburl`  | The connection URL schemes, which `cmd/gen` reads for the pages of the databases                                       |
+| `xo/dbmeta` | Database metadata, and `dbrun`, which starts the databases of the recordings                                           |
 
 Do not change a sibling repository from here. If usql must change for a page,
 for example to export a list that a reference page needs, add an item to

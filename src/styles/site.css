@@ -11,44 +11,144 @@
   --sl-color-accent-high: #5c1d23;
 }
 
-/* A recording, and its caption. */
+/* A recording, and its caption. src/scripts/cast.ts draws the terminal in
+   .usql-cast__screen and adds the controls below it. The terminal has the
+   colors of a dark terminal in both themes of the site, so that a recording
+   looks as it did in the terminal. cast.ts reads the colors from the
+   variables --usql-cast-*. The controls take the colors of the theme. */
 .usql-cast {
+  --usql-cast-foreground: #e6e6e6;
+  --usql-cast-background: #1b1d23;
+  --usql-cast-color-0: #282c34;
+  --usql-cast-color-1: #e06c75;
+  --usql-cast-color-2: #98c379;
+  --usql-cast-color-3: #e5c07b;
+  --usql-cast-color-4: #61afef;
+  --usql-cast-color-5: #c678dd;
+  --usql-cast-color-6: #56b6c2;
+  --usql-cast-color-7: #dcdfe4;
+  --usql-cast-color-8: #5c6370;
+  --usql-cast-color-9: #e06c75;
+  --usql-cast-color-10: #98c379;
+  --usql-cast-color-11: #e5c07b;
+  --usql-cast-color-12: #61afef;
+  --usql-cast-color-13: #c678dd;
+  --usql-cast-color-14: #56b6c2;
+  --usql-cast-color-15: #ffffff;
   margin: 1.5rem 0;
 }
 
 .usql-cast__player {
   min-height: 4rem;
+  border: 1px solid var(--sl-color-gray-5);
   border-radius: 0.5rem;
   overflow: hidden;
+  background: var(--usql-cast-background);
+}
+
+.usql-cast__player > a {
+  display: block;
+  padding: 1rem;
+  color: var(--usql-cast-foreground);
+}
+
+.usql-cast__screen {
+  position: relative;
+  padding: 0.75rem;
+  background: var(--usql-cast-background);
+}
+
+.usql-cast__screen [role="img"] {
+  outline: none;
+}
+
+/* ghostty-web gives the canvas a width and a height in pixels. On a column
+   that is narrower than the terminal at its smallest font, the canvas
+   scales down to the width of the column. */
+.usql-cast__screen canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* The large button over the first frame, before the recording plays. */
+.usql-cast__start {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 4rem;
+  height: 4rem;
+  border: none;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.usql-cast__start svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.usql-cast__start:hover,
+.usql-cast__start:focus-visible {
+  background: var(--sl-color-accent);
+}
+
+.usql-cast:not([data-state="poster"]) .usql-cast__start {
+  display: none;
+}
+
+.usql-cast__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-text);
+  font-size: var(--sl-text-sm);
+}
+
+.usql-cast__controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.usql-cast__controls button:hover {
+  background: var(--sl-color-gray-5);
+}
+
+.usql-cast__controls svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.usql-cast__progress {
+  flex: 1;
+  min-width: 4rem;
+  margin: 0;
+  accent-color: var(--sl-color-accent);
+}
+
+.usql-cast__time {
+  font-family: var(--sl-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .usql-cast figcaption {
   margin-top: 0.5rem;
   font-size: var(--sl-text-sm);
   color: var(--sl-color-gray-3);
-}
-
-/* The theme of the player: the colors of a dark terminal, in both themes of
-   the site, so that a recording looks as it did in the terminal. */
-.asciinema-player-theme-usql {
-  --term-color-foreground: #e6e6e6;
-  --term-color-background: #1b1d23;
-  --term-color-0: #282c34;
-  --term-color-1: #e06c75;
-  --term-color-2: #98c379;
-  --term-color-3: #e5c07b;
-  --term-color-4: #61afef;
-  --term-color-5: #c678dd;
-  --term-color-6: #56b6c2;
-  --term-color-7: #dcdfe4;
-  --term-color-8: #5c6370;
-  --term-color-9: #e06c75;
-  --term-color-10: #98c379;
-  --term-color-11: #e5c07b;
-  --term-color-12: #61afef;
-  --term-color-13: #c678dd;
-  --term-color-14: #56b6c2;
-  --term-color-15: #ffffff;
 }
 
 /* The tabs of src/lib/tabs.mjs, with the look of Starlight's Tabs
@@ -96,4 +196,28 @@ usql-tabs .tab [role="tab"][aria-selected="true"] {
 
 usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
   margin-top: 1rem;
+}
+
+/* The tables of the reference pages of src/pages/reference/. The first
+   column holds a name, which does not break, and the row that a link names
+   stands out. */
+.usql-reference td:first-child {
+  white-space: nowrap;
+}
+
+.usql-reference td ul {
+  margin-top: 0.5rem;
+}
+
+.usql-reference tr:target {
+  background-color: var(--sl-color-accent-low);
+}
+
+.usql-reference__alias {
+  color: var(--sl-color-gray-3);
+}
+
+.usql-reference__key {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
 }
