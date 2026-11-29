@@ -267,15 +267,15 @@ in the time zone of the machine is not a bug either: dburl's D67 sets
 `_loc=auto` on purpose, and `?_loc=UTC` in the URL keeps UTC.
 `\uset term_graphics bogus` is accepted on purpose, as none.
 
-## W15. Play the recordings in ghostty-web
+## W15. Play the recordings in ghostty-web: Done
 
 The maintainer chose on 2026-11-29 to replace asciinema-player with a player
 of the site's own, `src/scripts/cast.ts`, which draws the terminal with
 ghostty-web (D8). `test/` is a Go module of its own with a browser test,
 `test/recordings_test.go`. It opens each page that has a recording in a
 headless Chrome with chromedp, plays every recording, and reads the screen
-from the buffer of ghostty-web. `.github/workflows/site.yml` runs it. Make
-sure that the step passes on GitHub, then mark this item done.
+from the buffer of ghostty-web. `.github/workflows/site.yml` runs it. The
+step passed on GitHub on 2026-11-29, in 57 s for every recording.
 
 ## W16. Drop the workarounds for ghostty-web 0.4.0
 

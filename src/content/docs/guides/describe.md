@@ -54,7 +54,9 @@ For example, `\dt+` lists the tables with more detail, and `\dfS` lists the buil
 
 A SQLite file has one schema, `main`. `\l` lists `main` as its database. SQLite keeps no functions in a database file, so `\df` lists functions that the SQLite library has, such as those of its extensions.
 
-A DuckDB file can hold more schemas. A table that you make with no schema goes into `main`. `\dn` lists the schemas that you made, and `main`. `\dnS` adds the schemas of the system, `information_schema` and `pg_catalog`. On DuckDB, a pattern with no schema matches the objects of every schema, so `\dt` lists the tables of each schema. `\l` lists the database of the file, by the name of the file. `\df` lists the macros that you made.
+A DuckDB file can hold more schemas. A table that you make with no schema goes into `main`. `\dn` lists the schemas that you made, and `main`. `\dnS` adds the schemas of the system, `information_schema` and `pg_catalog`. `\l` lists the database of the file, by the name of the file. `\df` lists the macros that you made.
+
+On DuckDB, as on PostgreSQL, a pattern with no schema matches only the objects that the search path makes visible. The search path is `main` unless you change it. So if the file also has a schema `other`, `\dt` lists the tables of `main` only. `\dt other.*` lists the tables of `other`, and `\dt *.*` lists the tables of every schema.
 
 `\d` with the name of an index prints its columns, their types, the kind of the index and its table:
 
