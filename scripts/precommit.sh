@@ -35,9 +35,9 @@ step "go test" go test ./cmd/... ./internal/...
 # when USQL_SITE_BROWSER_TEST is set, so the check only vets it here.
 step "go vet test" go -C test vet ./...
 step "node test" node --test "src/lib/*.test.mjs"
-step prettier npx prettier --check .
-step "astro check" npx astro check
-step build npm run build --silent
+step prettier pnpm exec prettier --check .
+step "astro check" pnpm exec astro check
+step build pnpm --silent run build
 step "third-party loads" node scripts/check-dist.mjs
 
 echo

@@ -101,8 +101,10 @@ add a row for it or delete it.
 11. Backlog identifiers are append only. Never reuse a `W` number and never
     renumber one. See the rules at the top of `docs/BACKLOG.md`.
 
-12. npm versions are exact (`.npmrc`), and the lockfile is committed. Update
-    a package with `npx npm-check-updates`, then run the local check.
+12. The site uses pnpm only. Never run npm or npx in it, and never commit
+    `package-lock.json`. Versions are exact (`saveExact` in
+    `pnpm-workspace.yaml`), and `pnpm-lock.yaml` is committed. Update a
+    package with `pnpm dlx npm-check-updates`, then run the local check.
 
 ## Writing
 

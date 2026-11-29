@@ -7,14 +7,17 @@
 # generated types
 /.astro/
 
-# dependencies
+# dependencies. The site uses pnpm only, so a lock file of npm or yarn is a
+# mistake.
 /node_modules/
+/package-lock.json
+/yarn.lock
 
 # the recorder, when it is built with go build
 /record
 
 # logs and environment
-npm-debug.log*
+pnpm-debug.log*
 .env
 .env.*
 

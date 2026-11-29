@@ -350,13 +350,13 @@ func squash(s string) string {
 	}, s)
 }
 
-// buildSite builds the site with npm run build, and returns the folder of
+// buildSite builds the site with pnpm run build, and returns the folder of
 // the build. When USQL_SITE_NO_BUILD is set, it uses dist/ as it is.
 func buildSite(t *testing.T) string {
 	t.Helper()
 	dist := filepath.Join("..", "dist")
 	if os.Getenv("USQL_SITE_NO_BUILD") == "" {
-		cmd := exec.CommandContext(t.Context(), "npm", "run", "build", "--silent")
+		cmd := exec.CommandContext(t.Context(), "pnpm", "--silent", "run", "build")
 		cmd.Dir = ".."
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("building the site: %v\n%s", err, out)

@@ -1,16 +1,16 @@
 # Deploy
 
-The site is the folder `dist/` that `npm run build` makes. It is plain files,
+The site is the folder `dist/` that `pnpm run build` makes. It is plain files,
 and any static host serves it.
 
 ## The build
 
 ```bash
-npm ci
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build
 ```
 
-`npm run build` runs `scripts/prepare.mjs`, which makes `public/admin/`, then
+`pnpm run build` runs `scripts/prepare.mjs`, which makes `public/admin/`, then
 `astro build`. These variables change it:
 
 | Variable       | What it sets                                           | Default                                  |

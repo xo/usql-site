@@ -2,13 +2,17 @@
 
 ## Setup
 
-You need Node.js 22.23.4 or later, and Go for the local check, the
-recordings and `cmd/gen`.
+You need Node.js 22.23.4 or later, pnpm 12.23.0, and Go for the local
+check, the recordings and `cmd/gen`.
 
 ```bash
-npm ci
-npm run dev
+pnpm install
+pnpm run dev
 ```
+
+The site uses pnpm only. `package.json` names pnpm in `devEngines`, so npm
+refuses to install the packages or to run a script. `pnpm-lock.yaml` is the
+only lock file, and `pnpm-workspace.yaml` holds the settings of pnpm.
 
 ## Change a page
 
@@ -52,7 +56,7 @@ Chrome. These variables change what it does:
 | Variable                | What it does                                                     |
 | ----------------------- | ---------------------------------------------------------------- |
 | `USQL_SITE_CHROME`      | the path of Chrome, when it is not on the `PATH` by a usual name |
-| `USQL_SITE_NO_BUILD`    | uses `dist/` as it is, with no `npm run build`                   |
+| `USQL_SITE_NO_BUILD`    | uses `dist/` as it is, with no `pnpm run build`                  |
 | `USQL_SITE_SCREENSHOTS` | a folder that gets a picture of the first recording of each page |
 
 ## Rules
@@ -69,19 +73,19 @@ a coding agent loads for a task. `simple-english` sets how prose is written,
 and `go-pedantry` sets how Go is written. The standing rules in
 [AGENTS.md](AGENTS.md) say when to load each.
 
-`skills-lock.json` names the source of each skill. The `skills` command from
-npm writes that file, and version 1.7.0 is the one used here. It writes each
+`skills-lock.json` names the source of each skill. The `skills` command, a
+package of the npm registry, writes that file, and version 1.7.0 is the one used here. It writes each
 skill into two folders. Codex and the other agents read
 `.agents/skills/<name>`, and Claude Code reads `.claude/skills/<name>`.
 
 To add a skill or to update one, run this in the repository root:
 
 ```bash
-npx skills@1.7.0 add AminBlg/SimpleEnglish --skill simple-english --agent codex claude-code --copy -y
+pnpm dlx skills@1.7.0 add AminBlg/SimpleEnglish --skill simple-english --agent codex claude-code --copy -y
 ```
 
 ```bash
-npx skills@1.7.0 add oborchers/fractional-cto --skill go-pedantry --agent codex claude-code --copy -y
+pnpm dlx skills@1.7.0 add oborchers/fractional-cto --skill go-pedantry --agent codex claude-code --copy -y
 ```
 
 Keep `--copy`. Without it, the command writes `.claude/skills/<name>` as a

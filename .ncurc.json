@@ -4,6 +4,6 @@
     "root": true,
     "deep": false,
     "install": "always",
-    "packageManager": "npm",
+    "packageManager": "pnpm",
     "reject": ["typescript"]
 }

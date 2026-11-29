@@ -9,16 +9,17 @@ browser at `https://usql.app/admin/`, which is
 
 ## Run it
 
-You need Node.js 22.23.4 or later. Go is needed only to make recordings.
+You need Node.js 22.23.4 or later and pnpm 12.23.0. Go is needed only to
+make recordings. The site uses pnpm only, and npm refuses to install it.
 
 ```bash
-npm ci
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 The site is at `http://localhost:4321/`, and the editor is at
 `http://localhost:4321/admin/`. Choose "Work with Local Repository" in the
-editor to edit the files of your checkout. `npm run build` writes the site to
+editor to edit the files of your checkout. `pnpm run build` writes the site to
 `dist/`.
 
 ## Check a change
