@@ -1,0 +1,28 @@
+# The logo and a chart, drawn as Kitty images, on the page
+# guides/terminal-graphics. The database is a SQLite file that the setup makes.
+title: Terminal graphics
+size: 100x30
+files:
+  cafe.sql: |
+    create table hours (hour integer primary key, cups integer not null);
+    insert into hours values
+      (7, 38), (8, 92), (9, 71), (10, 54), (11, 47), (12, 66),
+      (13, 58), (14, 41), (15, 49), (16, 35), (17, 22);
+setup:
+  - usql -X -q -f cafe.sql sq:cafe.db
+steps:
+  - type: usql cafe.db
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: select hour, cups from hours order by hour
+  - wait: "-> "
+  - type: \chart title='Cups by hour' size=640x320
+  - wait: "=> "
+  - sleep: 3s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db

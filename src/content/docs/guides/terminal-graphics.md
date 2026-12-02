@@ -7,6 +7,8 @@ sidebar:
 
 usql draws images in a terminal that can show them. `\chart` draws a chart, and usql shows its logo when an interactive session starts. usql draws images only in an interactive session at a terminal. The [README of usql](https://github.com/xo/usql#readme) says how to draw them from a script.
 
+::cast[Start usql, which shows its logo, and draw a chart of a query.]{name="terminal-graphics"}
+
 A terminal draws images with a graphics protocol. A graphics protocol is a set of escape codes that carry an image to the terminal. usql knows three of them:
 
 | Protocol | The name in usql |

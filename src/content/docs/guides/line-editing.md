@@ -75,3 +75,23 @@ $endif
 ```
 
 The new lines apply the next time that you start usql.
+
+## The editor section of config.yaml
+
+The `editor` section of `config.yaml` sets the line editor too. Its keys win over the inputrc file:
+
+```yaml
+editor:
+  vi: true
+  bindings:
+    - 'set completion-ignore-case on'
+    - '"\C-o": "\\x on\n"'
+```
+
+| Key | What it does |
+| --- | --- |
+| `editor.vi` | edit with the keys of vi |
+| `editor.bindings` | key bindings, as the lines of an inputrc file. They apply after the inputrc file |
+| `editor.color`, `editor.style`, `editor.styles` | the colors of the input, as [Syntax highlighting](/guides/syntax-highlighting/) shows |
+
+`\config editor.vi on` and `\config editor.bindings LINE` apply at once, in the session. The shell [hail](https://github.com/xo/hail) reads the same keys.

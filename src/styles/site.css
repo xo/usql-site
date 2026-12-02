@@ -384,18 +384,19 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
   width: min(75%, 15rem);
 }
 
-/* On a wider screen, the logo is in the column at the right, and its top is
-   at the top of the title. */
+/* On a wider screen, the logo stays above the text, in one column, and lines
+   up with the text at the left. */
 @media (min-width: 50rem) {
   .hero {
-    align-items: start;
+    grid-template-columns: 100%;
+    gap: 1.5rem;
     padding-block: 2rem 1.5rem;
   }
 
   .hero > img {
+    order: 0;
     width: min(100%, 18rem);
-    margin-inline: auto 0;
-    margin-top: 1rem;
+    margin-inline: 0 auto;
   }
 }
 

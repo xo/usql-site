@@ -17,17 +17,17 @@ steps:
   - type: select title, published from books where title like 'S%' and published < 1970;
   - wait: "=> "
   - sleep: 1.5s
-  - type: \uset syntax_hl_style dracula
+  - type: \config editor.style dracula
   - wait: "=> "
   - type: select title, published from books where title like 'S%' and published < 1970;
   - wait: "=> "
   - sleep: 1.5s
-  - type: \uset syntax_hl_style catppuccin-mocha
+  - type: \config editor.style catppuccin-mocha
   - wait: "=> "
   - type: select title, published from books where title like 'S%' and published < 1970;
   - wait: "=> "
   - sleep: 1.5s
-  - type: \uset syntax_hl off
+  - type: \config editor.color off
   - wait: "=> "
   - type: select title, published from books where title like 'S%' and published < 1970;
   - wait: "=> "

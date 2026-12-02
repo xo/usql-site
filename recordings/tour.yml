@@ -35,6 +35,11 @@ steps:
   - type: select title, published from books where published < 1970;
   - wait: "=> "
   - sleep: 2s
+  - type: select a.name, count(*) as books from authors a join books b on b.author_id = a.id group by a.name
+  - wait: "-> "
+  - type: \chart title='Books by author' size=640x320
+  - wait: "=> "
+  - sleep: 3s
   - type: \q
   - wait: "$ "
   - sleep: 500ms

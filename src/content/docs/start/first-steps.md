@@ -1,13 +1,13 @@
 ---
 title: First steps
-description: Open a database, list its tables, run a query and change the output format.
+description: Open a database, list its tables, run a query, change the output format and draw a chart.
 sidebar:
   order: 2
 ---
 
 This page follows the recording below. It uses a SQLite file, so you need no database server.
 
-::cast[Open a SQLite file, list its tables, run a query, and print the result as CSV.]{name="tour"}
+::cast[Open a SQLite file, list its tables, run a query, print the result as CSV, and draw a chart.]{name="tour"}
 
 ## Open a database
 
@@ -44,6 +44,19 @@ A statement can span lines. The prompt changes to `->` until the statement ends.
 ```sql
 \pset format csv
 ```
+
+## Draw a chart
+
+`\chart` draws the result of a query as a chart, in a terminal that can show images. Type the query without a semicolon, then `\chart` in its place:
+
+```sql
+select a.name, count(*) as books
+from authors a join books b on b.author_id = a.id
+group by a.name
+\chart title='Books by author' size=640x320
+```
+
+[Your first chart](/charts/first-chart/) explains the options. [Terminal graphics](/guides/terminal-graphics/) lists the terminals that draw images.
 
 ## Leave
 

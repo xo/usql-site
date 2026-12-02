@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261202015153-a21d3d6479ba",
+    "usql": "v0.19.13-0.20261202224252-f9322f0aac61",
     "sections": [
         {
             "id": "vars",
@@ -260,38 +260,6 @@
                     ],
                     "key": "usql.sslmode",
                     "desc": "when set to 'retry', allows connections to attempt to reconnect when no ?sslmode= was specified on the url"
-                },
-                {
-                    "id": "usql-syntax_hl",
-                    "names": [
-                        "syntax_hl"
-                    ],
-                    "key": "usql.syntax_hl",
-                    "desc": "enable syntax highlighting of the input"
-                },
-                {
-                    "id": "usql-syntax_hl_format",
-                    "names": [
-                        "syntax_hl_format"
-                    ],
-                    "key": "usql.syntax_hl_format",
-                    "desc": "color depth of the highlighting [noop, terminal, terminal256, terminal16m]"
-                },
-                {
-                    "id": "usql-syntax_hl_override_bg",
-                    "names": [
-                        "syntax_hl_override_bg"
-                    ],
-                    "key": "usql.syntax_hl_override_bg",
-                    "desc": "keep the background of the terminal, and not the background of the highlighting style"
-                },
-                {
-                    "id": "usql-syntax_hl_style",
-                    "names": [
-                        "syntax_hl_style"
-                    ],
-                    "key": "usql.syntax_hl_style",
-                    "desc": "syntax highlighting style name"
                 },
                 {
                     "id": "usql-term_graphics",
@@ -569,6 +537,116 @@
                 "\\cset NAME DRIVER PARAMS... inside usql"
             ],
             "entries": []
+        },
+        {
+            "id": "history",
+            "name": "history",
+            "title": "History of the input",
+            "usage": [
+                "usql --option=history.NAME=VALUE",
+                "NAME: VALUE under history: in config.yaml"
+            ],
+            "entries": [
+                {
+                    "id": "history-file",
+                    "names": [
+                        "file"
+                    ],
+                    "key": "history.file",
+                    "desc": "the history file, as HISTFILE. A path that starts with ~/ is in the home directory, and the variable USQL_HISTORY wins over it"
+                },
+                {
+                    "id": "history-size",
+                    "names": [
+                        "size"
+                    ],
+                    "key": "history.size",
+                    "desc": "the lines that the history holds, as HISTSIZE. A negative number holds all of them, and 0 holds none"
+                },
+                {
+                    "id": "history-file_size",
+                    "names": [
+                        "file_size"
+                    ],
+                    "key": "history.file_size",
+                    "desc": "the lines that the history file holds, as HISTFILESIZE, with the same meanings as size"
+                },
+                {
+                    "id": "history-control",
+                    "names": [
+                        "control"
+                    ],
+                    "key": "history.control",
+                    "desc": "a list of ignorespace, ignoredups, ignoreboth and erasedups, as HISTCONTROL. With none, every line goes into the history"
+                },
+                {
+                    "id": "history-ignore",
+                    "names": [
+                        "ignore"
+                    ],
+                    "key": "history.ignore",
+                    "desc": "a list of patterns, as HISTIGNORE. A line that one of them matches stays out of the history"
+                },
+                {
+                    "id": "history-extglob",
+                    "names": [
+                        "extglob"
+                    ],
+                    "key": "history.extglob",
+                    "desc": "read the forms of extglob in history.ignore, such as @(a|b)"
+                }
+            ]
+        },
+        {
+            "id": "editor",
+            "name": "editor",
+            "title": "Line editor",
+            "usage": [
+                "usql --option=editor.NAME=VALUE",
+                "\\config editor.NAME VALUE inside usql"
+            ],
+            "entries": [
+                {
+                    "id": "editor-vi",
+                    "names": [
+                        "vi"
+                    ],
+                    "key": "editor.vi",
+                    "desc": "edit in vi mode"
+                },
+                {
+                    "id": "editor-color",
+                    "names": [
+                        "color"
+                    ],
+                    "key": "editor.color",
+                    "desc": "color the input as it is typed, and the text of \\p, \\sv and \\sf"
+                },
+                {
+                    "id": "editor-style",
+                    "names": [
+                        "style"
+                    ],
+                    "key": "editor.style",
+                    "desc": "the style of the colors: the name of a style, as \\? styles lists them, or the path of a style file of transit. A relative path is relative to the directory of the configuration file"
+                },
+                {
+                    "id": "editor-styles",
+                    "names": [
+                        "styles"
+                    ],
+                    "key": "editor.styles",
+                    "desc": "the style of one kind of word, by the capture name of the grammar, over editor.style. Set one with editor.styles.NAME"
+                },
+                {
+                    "id": "editor-bindings",
+                    "names": [
+                        "bindings"
+                    ],
+                    "key": "editor.bindings",
+                    "desc": "key bindings, as the lines of an inputrc file, read after the inputrc file of the user"
+                }
+            ]
         },
         {
             "id": "aliases",
