@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261129074835-be3acfadfc0c",
+    "usql": "v0.19.13-0.20261202015153-a21d3d6479ba",
     "sections": [
         {
             "id": "vars",
@@ -11,12 +11,132 @@
             ],
             "entries": [
                 {
+                    "id": "vars-DBNAME",
+                    "names": [
+                        "DBNAME"
+                    ],
+                    "key": "vars.DBNAME",
+                    "desc": "name of the database of the connection, set at each connection"
+                },
+                {
+                    "id": "vars-ERROR",
+                    "names": [
+                        "ERROR"
+                    ],
+                    "key": "vars.ERROR",
+                    "desc": "true if the last query failed, false if it succeeded"
+                },
+                {
+                    "id": "vars-HOST",
+                    "names": [
+                        "HOST"
+                    ],
+                    "key": "vars.HOST",
+                    "desc": "host of the database server of the connection, set at each connection"
+                },
+                {
+                    "id": "vars-LAST_ERROR_MESSAGE",
+                    "names": [
+                        "LAST_ERROR_MESSAGE"
+                    ],
+                    "key": "vars.LAST_ERROR_MESSAGE",
+                    "desc": "message of the error of the last query that failed, or empty if none failed"
+                },
+                {
+                    "id": "vars-LAST_ERROR_SQLSTATE",
+                    "names": [
+                        "LAST_ERROR_SQLSTATE"
+                    ],
+                    "key": "vars.LAST_ERROR_SQLSTATE",
+                    "desc": "SQLSTATE of the error of the last query that failed, empty if the driver gives none, or 00000 if none failed"
+                },
+                {
+                    "id": "vars-PORT",
+                    "names": [
+                        "PORT"
+                    ],
+                    "key": "vars.PORT",
+                    "desc": "port of the database server of the connection, set at each connection"
+                },
+                {
                     "id": "vars-ROW_COUNT",
                     "names": [
                         "ROW_COUNT"
                     ],
                     "key": "vars.ROW_COUNT",
                     "desc": "number of rows returned or affected by the last query, or 0 if it failed"
+                },
+                {
+                    "id": "vars-SERVER_VERSION_NAME",
+                    "names": [
+                        "SERVER_VERSION_NAME"
+                    ],
+                    "key": "vars.SERVER_VERSION_NAME",
+                    "desc": "version of the database server, such as 16.2, set at each connection"
+                },
+                {
+                    "id": "vars-SERVER_VERSION_NUM",
+                    "names": [
+                        "SERVER_VERSION_NUM"
+                    ],
+                    "key": "vars.SERVER_VERSION_NUM",
+                    "desc": "version of the database server as a number, such as 180006 for 18.6, set at each connection to a database that has one"
+                },
+                {
+                    "id": "vars-SHELL_ERROR",
+                    "names": [
+                        "SHELL_ERROR"
+                    ],
+                    "key": "vars.SHELL_ERROR",
+                    "desc": "true if the last command of \\! or of a backtick failed, false if it succeeded"
+                },
+                {
+                    "id": "vars-SHELL_EXIT_CODE",
+                    "names": [
+                        "SHELL_EXIT_CODE"
+                    ],
+                    "key": "vars.SHELL_EXIT_CODE",
+                    "desc": "exit status of the last command of \\! or of a backtick, 128 plus the signal that ended it, or -1 if it did not start"
+                },
+                {
+                    "id": "vars-SQLSTATE",
+                    "names": [
+                        "SQLSTATE"
+                    ],
+                    "key": "vars.SQLSTATE",
+                    "desc": "SQLSTATE of the error of the last query, empty if the driver gives none, or 00000 if it succeeded"
+                },
+                {
+                    "id": "vars-USER",
+                    "names": [
+                        "USER"
+                    ],
+                    "key": "vars.USER",
+                    "desc": "user of the connection, set at each connection"
+                },
+                {
+                    "id": "vars-VERSION",
+                    "names": [
+                        "VERSION"
+                    ],
+                    "key": "vars.VERSION",
+                    "desc": "version of usql, with the system and the version of Go that built it"
+                },
+                {
+                    "id": "vars-VERSION_NAME",
+                    "names": [
+                        "VERSION_NAME"
+                    ],
+                    "key": "vars.VERSION_NAME",
+                    "desc": "version of usql, such as 0.21.3"
+                },
+                {
+                    "id": "vars-VERSION_NUM",
+                    "names": [
+                        "VERSION_NUM"
+                    ],
+                    "key": "vars.VERSION_NUM",
+                    "desc": "version of usql as a number, such as 2103 for 0.21.3"
                 }
             ]
         },
@@ -29,6 +149,14 @@
                 "\\uset NAME VALUE inside usql"
             ],
             "entries": [
+                {
+                    "id": "usql-echo",
+                    "names": [
+                        "echo"
+                    ],
+                    "key": "usql.echo",
+                    "desc": "what to echo, as psql's ECHO: none, errors (a query that fails, to standard error), queries (each query sent to the database) or all (each line of a script) (default none)"
+                },
                 {
                     "id": "usql-echo_hidden",
                     "names": [
@@ -70,6 +198,14 @@
                     "desc": "name of external pager program"
                 },
                 {
+                    "id": "usql-password_command",
+                    "names": [
+                        "password_command"
+                    ],
+                    "key": "usql.password_command",
+                    "desc": "command whose first line of output is the password of a connection that has none"
+                },
+                {
                     "id": "usql-prompt1",
                     "names": [
                         "prompt1"
@@ -84,6 +220,14 @@
                     ],
                     "key": "usql.prompt2",
                     "desc": "specifies the prompt used when a statement continues on another row"
+                },
+                {
+                    "id": "usql-prompt3",
+                    "names": [
+                        "prompt3"
+                    ],
+                    "key": "usql.prompt3",
+                    "desc": "specifies the prompt for each row of COPY ... FROM STDIN typed at a terminal (default \">> \")"
                 },
                 {
                     "id": "usql-quiet",
@@ -326,7 +470,7 @@
                         "time"
                     ],
                     "key": "print.time",
-                    "desc": "format used to display time/date column values (default RFC3339Nano)"
+                    "desc": "the Go time layout, or the name of a Go time constant, for every time/date column value (default \"\": each type as psql prints it)"
                 },
                 {
                     "id": "print-timezone",

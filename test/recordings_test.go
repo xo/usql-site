@@ -215,6 +215,7 @@ func (p *tab) checkPlay(i int, name, poster string) {
 	if got := p.screen(i); got != poster {
 		p.t.Errorf("%s: the last frame after play differs from the poster:\n%s\nwant:\n%s", name, got, poster)
 	}
+	p.checkImages(i, name)
 
 	progress := fmt.Sprintf(`document.querySelectorAll("figure.usql-cast")[%d].querySelector(".usql-cast__progress")`, i)
 	if err := chromedp.Do(p.ctx, chromedp.Focus(chromedp.JSPath(progress)), chromedp.KeyEvent(kb.Home)); err != nil {
@@ -309,6 +310,35 @@ func outsideCode(b []byte) []byte {
 		}
 	}
 	return out
+}
+
+// imageSeq starts the sequence that stands for an image in a recording, which
+// cmd/record writes and the player draws (docs/RECORDING.md).
+const imageSeq = "\x1b]5379;image;"
+
+// checkImages checks that the player shows each image of recording i, the
+// logo and the charts of usql, decoded, inside the screen.
+func (p *tab) checkImages(i int, name string) {
+	p.t.Helper()
+	b, err := os.ReadFile(filepath.Join("..", "public", "casts", name+".cast"))
+	if err != nil {
+		p.t.Fatalf("reading the recording: %v", err)
+	}
+	// the recording is JSON, which writes ESC as \u001b
+	want := strings.Count(strings.ReplaceAll(string(b), `\u001b`, "\x1b"), imageSeq)
+	js := fmt.Sprintf(`(async () => {
+		const f = document.querySelectorAll("figure.usql-cast")[%d];
+		const imgs = [...f.querySelectorAll(".usql-cast__images img")];
+		await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+		return imgs.filter((img) => img.naturalWidth > 0 && img.getBoundingClientRect().width > 0).length;
+	})()`, i)
+	got, err := chromedp.Run(p.ctx, chromedp.Evaluate[int](js, chromedp.EvalAwaitPromise))
+	if err != nil {
+		p.t.Fatalf("counting the images: %v", err)
+	}
+	if got != want {
+		p.t.Errorf("%s: the player shows %d images, and the recording has %d", name, got, want)
+	}
 }
 
 var typeRE = regexp.MustCompile(`(?m)^\s*- type: (.*)$`)

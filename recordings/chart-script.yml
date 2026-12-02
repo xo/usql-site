@@ -46,3 +46,8 @@ steps:
 keep:
   - sales.svg
   - hours.svg
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db
+  - charts.sql

@@ -33,7 +33,16 @@ separate `.wasm` file. A page loads the bundle only when it has a recording,
 and nothing comes from another host (D6).
 
 `src/styles/site.css` holds the colors of the terminal, the same dark colors
-in both themes of the site. The controls take the colors of the theme.
+in both themes of the site. The controls take the colors of the theme. The
+player has the look of the player of chromedp.dev: a window with three dots
+above the terminal, a button "Play the recording" over the first frame, and
+round icon buttons under it, with the position, the time and the speed.
+The bar of the window shows the title that the output sets.
+
+ghostty-web draws no Kitty images. The recorder writes each image of the
+output as a sequence of its own, and the player draws it over the terminal,
+at the cursor (docs/RECORDING.md). The recorder makes the recording with a
+terminal of libghostty-vt, so usql draws its images as it does in Ghostty.
 
 ## Costs
 

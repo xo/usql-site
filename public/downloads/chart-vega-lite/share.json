@@ -1,0 +1,8 @@
+{
+    "title": "Share of the drinks sold",
+    "mark": { "type": "arc", "innerRadius": 60 },
+    "encoding": {
+        "theta": { "field": "cups", "type": "quantitative" },
+        "color": { "field": "drink", "type": "nominal" }
+    }
+}

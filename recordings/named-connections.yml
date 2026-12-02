@@ -42,3 +42,10 @@ steps:
   - type: \q
   - wait: "$ "
   - sleep: 500ms
+# The files of the example, which a reader can download from the page.
+downloads:
+  - books.sql
+  - books.db
+  - shelf.sql
+  - shelf.duckdb
+  - .config/usql/config.yaml

@@ -1,0 +1,57 @@
+// Tests of src/lib/highlight.mjs. They run highlight/, so they need Go. Run
+// them with:
+//
+//   node --test "src/lib/*.test.mjs"
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { codeHTML, collect, key, write } from "./highlight.mjs";
+
+/** text returns the text of a block of HTML, as the copy button copies it. */
+function text(html) {
+  const code = /<code>([\s\S]*)<\/code>/.exec(html)?.[1] ?? "";
+  return code
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&#34;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&amp;", "&");
+}
+
+test("the key of a block is the key of highlight/main.go", () => {
+  // TestKey of highlight/main_test.go checks the same key.
+  assert.equal(
+    key("sql", "select 1;"),
+    "sql:354b7196c9ba5fb4b21cf615bb6ec4cd5c07503c34229feef033fc081a8c03f4"
+  );
+  assert.equal(key("sql", "select 1;\n\n"), key("sql", "select 1;"));
+  assert.notEqual(key("sh", "select 1;"), key("sql", "select 1;"));
+});
+
+test("every block of sql, sh and json is colored, and keeps its text", () => {
+  write();
+  for (const language of ["sql", "sh", "json"]) {
+    assert.ok(
+      collect().some((b) => b.language === language),
+      `the pages have a block of ${language}`
+    );
+  }
+  const blocks = collect().filter((b) => ["sql", "sh", "json"].includes(b.language));
+  for (const b of blocks) {
+    const html = codeHTML(b.language, b.text);
+    assert.ok(html, `highlight.json holds the block ${JSON.stringify(b.text)}`);
+    assert.equal(text(html), b.text);
+  }
+});
+
+test("a block of yaml stays with Expressive Code", () => {
+  write();
+  const blocks = collect().filter((b) => b.language === "yaml");
+  assert.ok(blocks.length > 0);
+  for (const b of blocks) assert.equal(codeHTML(b.language, b.text), undefined);
+});
+
+test("a block that highlight.json does not hold has no HTML", () => {
+  assert.equal(codeHTML("sql", "select " + Math.random()), undefined);
+});

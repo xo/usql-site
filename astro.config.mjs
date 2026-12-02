@@ -4,6 +4,7 @@ import { satteri } from "@astrojs/markdown-satteri";
 import starlight from "@astrojs/starlight";
 import starlightLinksValidator from "starlight-links-validator";
 import { cast } from "./src/lib/cast.mjs";
+import { highlight } from "./src/lib/highlight.mjs";
 import { anchors, isReferenceLink } from "./src/lib/reference.mjs";
 import { releases } from "./src/lib/releases.mjs";
 import { schemes } from "./src/lib/schemes.mjs";
@@ -20,7 +21,9 @@ export default defineConfig({
   trailingSlash: "ignore",
   output: "static",
   build: { format: "directory" },
-  markdown: { processor: satteri({ mdastPlugins: [cast(), schemes(), tabs(), releases()] }) },
+  markdown: {
+    processor: satteri({ mdastPlugins: [cast(), schemes(), tabs(), releases(), highlight()] }),
+  },
   // The bundle of ghostty-web, which plays the recordings, holds its
   // WebAssembly module and is larger than the 500 kB at which Vite warns. A
   // page loads it only when it has a recording (D8).
@@ -29,11 +32,19 @@ export default defineConfig({
     starlight({
       title: "usql",
       description: "A universal command line interface for SQL databases.",
-      logo: { src: "./src/assets/logo.svg" },
+      // The full logo of usql, from xo/usql-logo, takes the place of the
+      // title in the bar at the top.
+      logo: { src: "./src/assets/logo.svg", replacesTitle: true },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/usql" }],
       editLink: { baseUrl: "https://github.com/xo/usql-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
+      // The code blocks have the colors of onedark, the default style of the
+      // syntax highlighting of usql, and of the terminal of the recordings.
+      // transit colors the blocks of the languages that it has a grammar for,
+      // with src/lib/highlight.mjs (D9). Expressive Code colors the others
+      // with the same theme of Shiki, so that every code block looks the same.
+      expressiveCode: { themes: ["one-dark-pro"] },
       components: { Head: "./src/components/Head.astro" },
       // A link to a page that does not exist stops the build. A link to a file
       // of public/ passes. The editor at /admin/ is a directory of public/

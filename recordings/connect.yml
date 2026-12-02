@@ -11,16 +11,16 @@ files:
       my: ${USQL_SITE_MY}
 steps:
   - type: usql pg
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 1s
   - type: select current_database(), current_user;
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 1.5s
   - type: \c my
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 1s
   - type: select database(), current_user();
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 1.5s
   - type: \q
   - wait: "$ "

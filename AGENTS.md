@@ -41,14 +41,15 @@ add a row for it or delete it.
 1. Do not edit generated files. `public/admin/` is made by
    `scripts/prepare.mjs` from `cms/`. A file of `public/casts/` is made by
    `cmd/record` from the script of the same name in `recordings/`, and so is
-   a folder of `public/charts/`. `src/data/generated/schemes.json` and the
+   a folder of `public/charts/` and of `public/downloads/`. `src/data/generated/schemes.json` and the
    four files `src/data/generated/reference-options.json`,
    `reference-commands.json`, `reference-settings.json` and
    `reference-environment.json` are made by `cmd/gen` from the Go modules
    that `go.mod` pins. `src/data/generated/releases.json` is made by
-   `go run ./cmd/gen -releases` from the releases of usql on GitHub. Change
-   the source, then make the file again. For a fact of a reference page, the
-   source is usql.
+   `go run ./cmd/gen -releases` from the releases of usql on GitHub.
+   `src/data/generated/highlight.json` is made by each build from the code
+   blocks of the pages (D9), and is not committed. Change the source, then
+   make the file again. For a fact of a reference page, the source is usql.
 
 2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.
    A page imports no component. Anything that is more than Markdown is a
@@ -123,9 +124,10 @@ for a rule or for something still to decide.
 bash scripts/precommit.sh
 ```
 
-It runs gofmt, `go vet`, `go test`, a `go vet` of `test/`, the tests of the
-plugins of `src/lib/`, prettier, `astro check`, the build, and a check of the
-built pages, and prints one verdict on its last line.
+It runs gofmt, `go vet`, `go test`, a `go vet` of `test/`, a `go vet` and a
+`go test` of `highlight/`, the tests of the plugins of `src/lib/`, prettier,
+`astro check`, the build, and a check of the built pages, and prints one
+verdict on its last line.
 
 `go.mod` sits next to `node_modules`, which can hold Go files. Name the Go
 packages, `./cmd/...` and `./internal/...`, and never `./...`.
@@ -135,13 +137,18 @@ stays out of the root `go.mod`. It holds the browser test of the recordings,
 which the local check vets and does not run. Run `go` commands for it in
 `test/`. CONTRIBUTING.md says how to run it.
 
+`highlight/` is a Go module of its own too, so that transit stays out of the
+root `go.mod`, where usql pins an older transit. It colors the code blocks of
+the pages (D9). Run `go` commands for it with `go -C highlight`.
+
 ## Sibling repositories
 
-| Repository  | What it holds                                                                                                          |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `xo/usql`   | The program that the site documents. `go.mod` pins its release, and `cmd/gen` reads the lists of the reference from it |
-| `xo/dburl`  | The connection URL schemes, which `cmd/gen` reads for the pages of the databases                                       |
-| `xo/dbmeta` | Database metadata, and `dbrun`, which starts the databases of the recordings                                           |
+| Repository   | What it holds                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `xo/usql`    | The program that the site documents. `go.mod` pins its release, and `cmd/gen` reads the lists of the reference from it |
+| `xo/dburl`   | The connection URL schemes, which `cmd/gen` reads for the pages of the databases                                       |
+| `xo/dbmeta`  | Database metadata, and `dbrun`, which starts the databases of the recordings                                           |
+| `xo/transit` | The grammars and the style `onedark` that color the code blocks, which `highlight/go.mod` pins (D9)                    |
 
 Do not change a sibling repository from here. If usql must change for a page,
 for example to export a list that a reference page needs, add an item to

@@ -35,3 +35,8 @@ steps:
   - type: ls *.svg
   - wait: "$ "
   - sleep: 1.5s
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db
+  - charts.sql

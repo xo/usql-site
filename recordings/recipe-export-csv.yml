@@ -16,3 +16,7 @@ steps:
   - type: cat products.csv
   - wait: "$ "
   - sleep: 2.5s
+# The files of the example, which a reader can download from the page.
+downloads:
+  - shop.sql
+  - shop.db

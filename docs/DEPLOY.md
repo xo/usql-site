@@ -10,8 +10,9 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
-`pnpm run build` runs `scripts/prepare.mjs`, which makes `public/admin/`, then
-`astro build`. These variables change it:
+`pnpm run build` runs `scripts/prepare.mjs`, which makes `public/admin/` and
+the colors of the code blocks (D9), then `astro build`. The colors come from
+the Go module `highlight/`, so the build needs Go. These variables change it:
 
 | Variable       | What it sets                                           | Default                                  |
 | -------------- | ------------------------------------------------------ | ---------------------------------------- |

@@ -3,11 +3,17 @@
 A recording is an asciicast v2 file in `public/casts/`. `cmd/record` makes it
 from the script of the same name in `recordings/`. Never edit a recording by
 hand, and never record one with another program (D5). A file of
-`public/charts/` is also made by `cmd/record`, from the `keep` of a script.
+`public/charts/` is also made by `cmd/record`, from the `keep` of a script,
+and so is a file of `public/downloads/`, from its `downloads`.
 
 ## Make a recording
 
-You need Go, and the release of usql that the site documents on your `PATH`.
+You need Go, CMake, Zig and a C compiler, and the release of usql that the
+site documents on your `PATH`. The recorder writes the output to a terminal
+of libghostty-vt, the terminal of Ghostty as a library, through the Go
+module `go.mitchellh.com/libghostty`. `scripts/record.sh` builds
+libghostty-vt the first time, from the version that `go.mod` pins, into
+`~/.cache/usql-site/libghostty/`, and then runs the recorder.
 `recordings/usql-version` holds the version of that release, as
 `usql --version` prints it after `usql `. The recorder runs
 `usql --version` before it records. If the version is not the one in the
@@ -16,15 +22,17 @@ file, the recorder stops and names both versions.
 Run the script, by its name, in the repository root:
 
 ```bash
-go run ./cmd/record tour
+bash scripts/record.sh tour
 ```
 
-`go run ./cmd/record -all` makes every recording again. For a new release of
+`bash scripts/record.sh -all` makes every recording again. `go run
+./cmd/record` alone stops with an error, because the terminal of
+libghostty-vt is only in a build with the build tag `ghostty`. For a new release of
 usql, do these steps:
 
 1. Put the new release first on your `PATH`.
 2. Write its version to `recordings/usql-version`.
-3. Run `go run ./cmd/record -all`.
+3. Run `bash scripts/record.sh -all`.
 4. Review the changes to the recordings and to `public/charts/` before you
    stage them.
 
@@ -49,15 +57,16 @@ steps:
   - wait: "$ "
 ```
 
-| Key     | What it does                                                                                                          |
-| ------- | --------------------------------------------------------------------------------------------------------------------- |
-| `title` | the title of the recording                                                                                            |
-| `size`  | the size of the terminal, as `COLSxROWS`. The default is `100x26`                                                     |
-| `needs` | the variables of the environment that the script needs                                                                |
-| `files` | files to write into the home directory before the recording. `${NAME}` is the value of the variable `NAME` of `needs` |
-| `setup` | commands to run with `sh -c` before the recording. They are not recorded                                              |
-| `steps` | what to type, in order                                                                                                |
-| `keep`  | files of the home directory to copy to `public/charts/<name>/` after the recording, such as the SVG file of a chart   |
+| Key         | What it does                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`     | the title of the recording                                                                                                                                                |
+| `size`      | the size of the terminal, as `COLSxROWS`. The default is `100x26`                                                                                                         |
+| `needs`     | the variables of the environment that the script needs                                                                                                                    |
+| `files`     | files to write into the home directory before the recording. `${NAME}` is the value of the variable `NAME` of `needs`                                                     |
+| `setup`     | commands to run with `sh -c` before the recording. They are not recorded                                                                                                  |
+| `steps`     | what to type, in order                                                                                                                                                    |
+| `keep`      | files of the home directory to copy to `public/charts/<name>/` after the recording, such as the SVG file of a chart                                                       |
+| `downloads` | files of the home directory to copy to `public/downloads/<name>/` after `setup`, such as the database and the SQL of the example. The page of the recording links to them |
 
 Each step has one key:
 
@@ -78,15 +87,37 @@ and end the script at the shell prompt.
    the working directory. No configuration, history or `init.sql` of yours
    reaches the recording.
 2. It writes `files`, and runs `setup`.
-3. It starts `bash` in a pseudo-terminal of `size`, with the prompt `$ `,
-   `TERM=xterm-256color`, and `TERM_GRAPHICS=none`, so that usql asks the
-   terminal no questions. Only `PATH` comes from your environment.
-4. It types each step at a fixed speed, and records what the terminal shows.
-5. It stops when the recording shows the value of a variable of `needs`, and
+3. It copies each file of `downloads` out of the home directory, before the
+   recording changes it.
+4. It starts `bash` in a pseudo-terminal of `size`, with the prompt `$ ` and
+   `TERM=xterm-256color`. Only `PATH` comes from your environment. bash sets
+   the title of the window to the command that runs, and to `bash` at the
+   prompt.
+5. It writes the output to a terminal of libghostty-vt, which answers the
+   questions of the programs as Ghostty does. A cell of the terminal is 9 by
+   19 pixels. So usql finds that the terminal draws Kitty images, and draws
+   its logo and its charts.
+6. It types each step at a fixed speed, and records what the terminal shows.
+   A Kitty image becomes an image sequence in the recording (see below).
+7. It stops when the recording shows the value of a variable of `needs`, and
    writes `public/casts/<name>.cast` when it does not.
-6. It removes `public/charts/<name>/`, and copies each file of `keep` into
-   it. It stops when a file of `keep` is missing, or holds the value of a
-   variable of `needs`.
+8. It removes `public/charts/<name>/`, and copies each file of `keep` into
+   it. It does the same with `public/downloads/<name>/` and `downloads`. It
+   stops when a file is missing, or holds the value of a variable of
+   `needs`.
+
+## Images
+
+No terminal of a browser draws Kitty images, ghostty-web included. So the
+recorder puts each image that the output shows in a sequence of its own:
+`ESC ] 5379 ; image ; WIDTH ; HEIGHT ; PNG BEL`, where `PNG` is the image as
+base64. After it come the line feeds and the move of the cursor that
+libghostty-vt made for the image. The header of the recording holds the size
+of a cell, in `cell`. The player cuts the sequence out of the output, and
+draws the image over the terminal at the cursor, at the size in cells that
+it had in the terminal of the recorder. The image moves up with the lines as
+the output scrolls. The other sequences of the Kitty graphics protocol, such
+as the queries, are not in the recording.
 
 The player shortens every pause to 2 seconds at most.
 
@@ -131,12 +162,18 @@ server into a script or a page.
 
 ## A chart
 
-The player draws text and no images. A chart page shows the recording of the
-typing, and the chart as an SVG file that the same session writes with
-`\chart ... file=NAME.svg`. Name the file in `keep`:
+A chart page shows the recording, where usql draws each chart in the
+terminal, and the chart as an SVG file that the same session writes with
+`\chart ... file=NAME.svg`. A chart is 800 by 600 pixels unless `size` says
+otherwise, which is 32 rows of the terminal, so a script that draws one uses
+the size `100x40`. Name the file in `keep`:
 
 ```yaml
+size: 100x40
 steps:
+  - type: \chart title='Cups sold'
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart title='Cups sold' file=sales.svg
   - wait: 'Wrote chart to file "sales.svg".'
 keep:
@@ -149,8 +186,8 @@ The page shows the file as a picture:
 ![A bar chart of the cups of coffee, tea and cocoa sold each month](/charts/chart-bar-line/sales.svg)
 ```
 
-`\chart file=` needs no terminal graphics, so a chart script works with the
-`TERM_GRAPHICS=none` of the recorder, at the prompt and with `-f`.
+`\chart file=` needs no terminal graphics, so it works with `-f` too,
+where usql turns the terminal graphics off.
 
 ## Show a recording
 
@@ -163,8 +200,12 @@ Add the directive to the page, on a line of its own:
 The build stops when the recording does not exist.
 
 `src/scripts/cast.ts` plays the recording in a terminal of ghostty-web (D8).
-The figure shows the last frame until a reader presses play. A directive with
-`poster="0:12"` shows the frame at that time instead. After a new
+The terminal is in a window, whose bar shows the title that the output sets.
+The figure shows the last frame, dimmed, until a reader presses play. A
+directive with `poster="0:12"` shows the frame at that time instead. The
+controls play from the start, play and pause, move to a position, and set
+the speed from 0.5× to 2×. When the script names `downloads`, the figure
+links to each file under the caption. After a new
 recording, or a change to the player, run the browser test that
 [CONTRIBUTING.md](../CONTRIBUTING.md) describes. It plays every recording of
 every page.

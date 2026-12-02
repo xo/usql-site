@@ -2,8 +2,12 @@
 
 ## Setup
 
-You need Node.js 22.23.4 or later, pnpm 12.23.0, and Go for the local
-check, the recordings and `cmd/gen`.
+You need Node.js 22.23.4 or later, pnpm 12.23.0, and Go for the build, the
+local check, the recordings and `cmd/gen`. The Go version is the one that
+`go.mod` names. The build runs the Go module `highlight/`, which colors the
+code blocks with transit (D9). The recordings also need CMake, Zig and a C
+compiler, because `scripts/record.sh` builds libghostty-vt for the recorder
+(docs/RECORDING.md).
 
 ```bash
 pnpm install
@@ -28,9 +32,9 @@ bash scripts/precommit.sh
 ```
 
 The last line says whether the change passes. The check runs gofmt,
-`go vet`, `go test`, a `go vet` of `test/`, the tests of the plugins of
-`src/lib/`, prettier, `astro check`, the build, and a check of the built
-pages.
+`go vet`, `go test`, a `go vet` of `test/`, a `go vet` and a `go test` of
+`highlight/`, the tests of the plugins of `src/lib/`, prettier,
+`astro check`, the build, and a check of the built pages.
 
 ## The browser test
 

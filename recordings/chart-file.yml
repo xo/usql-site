@@ -41,3 +41,7 @@ steps:
   - sleep: 2s
 keep:
   - coffee.svg
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db

@@ -1,0 +1,11 @@
+{
+    "title": "Cups sold each month",
+    "width": 520,
+    "height": 260,
+    "mark": { "type": "line", "point": true },
+    "encoding": {
+        "x": { "field": "month", "type": "ordinal", "sort": null },
+        "y": { "field": "cups", "type": "quantitative" },
+        "color": { "field": "drink", "type": "nominal" }
+    }
+}

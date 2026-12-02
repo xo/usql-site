@@ -22,10 +22,13 @@
 //     heading, under the level 3 heading of its release. The table of
 //     contents lists only the years and the releases.
 //   - Directives, footnotes and frontmatter are not read.
+//   - A code block has the colors of transit when src/lib/highlight.mjs
+//     colored it, as a code block of a page does (D9).
 
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { markdownToMdast } from "satteri";
+import { codeHTML } from "./highlight.mjs";
 
 const releasesFile = new URL("../data/generated/releases.json", import.meta.url);
 const limitRE = /^[1-9][0-9]*$/;
@@ -101,6 +104,12 @@ function clean(nodes, defs, inPhrasing, inLink) {
         } else {
           out.push(link(url, children));
         }
+        break;
+      }
+      case "code": {
+        // The HTML of codeHTML escapes the text of the notes.
+        const html = node.lang && !node.meta ? codeHTML(node.lang, node.value) : undefined;
+        out.push(html ? { type: "html", value: html } : node);
         break;
       }
       case "definition":

@@ -9,7 +9,7 @@ The options of `\chart` set the title, the subtitle and the size of a chart. The
 
 ::cast[Name the series with as, give a chart a title and a subtitle, and draw it again in a smaller size.]{name="chart-options"}
 
-The recording writes each chart to an SVG file with `file=`, because the player of the recordings draws no images. In a terminal that draws images, the same `\chart` without `file=` draws the chart in place. The examples use the tables of the [gallery](/charts/gallery/#the-data).
+The recording draws each chart in the terminal, as usql does in a terminal that draws images, such as Ghostty or kitty. Then it writes the same chart to an SVG file with `file=`, which this page shows. The examples use the tables of the [gallery](/charts/gallery/#the-data).
 
 ## A title and a subtitle
 

@@ -29,3 +29,4 @@ D6".
 | [D6](D006-the-pages-load-nothing-from-another-host.md)                     | The pages load nothing from another host                     | Proposed                |
 | [D7](D007-the-reference-is-generated-from-usql.md)                         | The reference is generated from usql                         | Decided                 |
 | [D8](D008-the-recordings-play-in-ghostty-web.md)                           | The recordings play in ghostty-web                           | Proposed. Amends D5     |
+| [D9](D009-the-code-has-the-colors-of-transit.md)                           | The code has the colors of transit                           | Decided                 |

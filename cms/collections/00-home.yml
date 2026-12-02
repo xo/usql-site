@@ -1,4 +1,6 @@
-# The home page. Its template and its image are not in the editor.
+# The home page. Its image, the logo of usql, is not in the editor. It has the
+# sidebar of the other pages, and its "Next" link goes to the first page of the
+# sidebar.
 name: home
 label: Home page
 files:
@@ -8,7 +10,14 @@ files:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Description, widget: text }
-      - { name: template, label: Template, widget: hidden, default: splash }
+      - { name: tableOfContents, label: Table of contents, widget: hidden, default: false }
+      - { name: prev, label: Previous, widget: hidden, default: false }
+      - name: next
+        label: The link "Next" at the bottom
+        widget: object
+        fields:
+          - { name: link, label: Link, widget: string }
+          - { name: label, label: Label, widget: string }
       - name: hero
         label: Hero
         widget: object

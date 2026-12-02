@@ -1,16 +1,33 @@
-# usql-site
+<div align="center">
+  <img src="https://raw.githubusercontent.com/xo/usql-logo/main/usql.png" alt="usql logo" height="120">
+</div>
+
+<div align="center">
+  <a href="https://usql.app" title="usql.app">usql.app</a> |
+  <a href="#run-it" title="Run it">Run it</a> |
+  <a href="#check-a-change" title="Check a change">Check a change</a> |
+  <a href="#layout" title="Layout">Layout</a>
+</div>
+
+<br/>
 
 The documentation site of [usql](https://github.com/xo/usql), at
-`https://usql.app`. It is a static site built with
-[Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
+[usql.app](https://usql.app).
+
+[![Site Build][site-ci-status]][site-ci]
+[![Discord Discussion][discord-status]][discord]
+
+The site is static. [Astro](https://astro.build) and
+[Starlight](https://starlight.astro.build) build it.
 The pages are Markdown files in this repository. People edit them in the
 browser at `https://usql.app/admin/`, which is
 [Sveltia CMS](https://sveltiacms.app), or with a pull request.
 
 ## Run it
 
-You need Node.js 22.23.4 or later and pnpm 12.23.0. Go is needed only to
-make recordings. The site uses pnpm only, and npm refuses to install it.
+You need Node.js 22.23.4 or later, pnpm 12.23.0 and Go. The build runs Go to
+color the code blocks with transit. The recordings also need CMake, Zig and
+a C compiler. The site uses pnpm only, and npm refuses to install it.
 
 ```bash
 pnpm install
@@ -40,7 +57,13 @@ Read the last line for the verdict.
 | `cms/`                                           | the web editor. `scripts/prepare.mjs` makes `/admin/` from it              |
 | `recordings/`                                    | the scripts of the terminal recordings                                     |
 | `public/casts/`                                  | the recordings, which `cmd/record` makes from the scripts                  |
+| `public/downloads/`                              | the files of the examples of the recordings, which `cmd/record` copies     |
 | `cmd/record/`                                    | the Go program that makes the recordings                                   |
 | `docs/`                                          | the plan, the backlog, the decisions, and how to write, record and publish |
 
 Read `AGENTS.md` and `CONTRIBUTING.md` before you change anything.
+
+[site-ci]: https://github.com/xo/usql-site/actions/workflows/site.yml "Site Build"
+[site-ci-status]: https://github.com/xo/usql-site/actions/workflows/site.yml/badge.svg "Site Build"
+[discord]: https://discord.gg/WDWAgXwJqN "Discord Discussion"
+[discord-status]: https://img.shields.io/discord/829150509658013727.svg?label=Discord&logo=Discord&colorB=7289da&style=flat-square "Discord Discussion"

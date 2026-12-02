@@ -10,17 +10,17 @@ files:
       my: ${USQL_SITE_MY}
 steps:
   - type: usql my
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 1s
   - type: \dt northwind.*
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 2s
   - type: select c.company_name, count(*) as orders
-  - wait: "-> "
+  - wait: "-# "
   - type: from orders o join customers c using (customer_id)
-  - wait: "-> "
+  - wait: "-# "
   - type: group by c.company_name order by orders desc limit 5;
-  - wait: "=> "
+  - wait: "=# "
   - sleep: 2s
   - type: \q
   - wait: "$ "

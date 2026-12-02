@@ -49,3 +49,7 @@ steps:
   - type: usql -c 'select sum(qty) from orders' shop.db
   - wait: "$ "
   - sleep: 2s
+# The files of the example, which a reader can download from the page.
+downloads:
+  - shop.sql
+  - shop.db

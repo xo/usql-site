@@ -1,5 +1,5 @@
 {
-    "dburl": "v0.59.0",
+    "dburl": "v0.59.2",
     "schemes": [
         {
             "name": "arangodb",
@@ -550,8 +550,8 @@
             "dialect": "",
             "aliases": [
                 "k",
-                "kc",
                 "k8",
+                "kc",
                 "kube",
                 "kubernetes"
             ],

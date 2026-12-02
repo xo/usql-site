@@ -9,7 +9,7 @@ sidebar:
 
 ::cast[Draw the sales of each month as bars and as lines, and the cups of each hour as a line, and write each chart to an SVG file.]{name="chart-bar-line"}
 
-The recording writes each chart to an SVG file with `file=`, because the player of the recordings draws no images. In a terminal that draws images, the same `\chart` without `file=` draws the chart in place. The examples use the tables of a small cafe. The [gallery](/charts/gallery/#the-data) has the SQL that makes them.
+The recording draws each chart in the terminal, as usql does in a terminal that draws images, such as Ghostty or kitty. Then it writes the same chart to an SVG file with `file=`, which this page shows. The examples use the tables of a small cafe. The [gallery](/charts/gallery/#the-data) has the SQL that makes them.
 
 ## The columns of the result
 

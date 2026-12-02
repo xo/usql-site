@@ -1,7 +1,11 @@
 ---
 title: usql
 description: A universal command line interface for SQL databases, modeled on psql.
-template: splash
+tableOfContents: false
+prev: false
+next:
+  link: /start/install/
+  label: Install usql
 hero:
   tagline: One command line for PostgreSQL, MySQL, SQLite, SQL Server, Oracle, DuckDB and many other databases. It works like psql.
   image:
@@ -9,12 +13,25 @@ hero:
   actions:
     - text: Install usql
       link: /start/install/
-      icon: right-arrow
+      variant: secondary
     - text: Take the tour
       link: /start/first-steps/
+      icon: right-arrow
+      variant: primary
+    - text: usql on GitHub
+      link: https://github.com/xo/usql
+      icon: external
       variant: minimal
 ---
 
 ::cast[A first session: open a SQLite file, list its tables, and run a query.]{name="tour"}
 
 usql opens a database from a URL, such as `pg://user@host/db` or `my://localhost/db`, or from a file on disk. The prompt takes SQL and psql's backslash commands, such as `\d`, `\copy`, `\set` and `\pset`. It also has commands that psql does not have: `\copy` between two databases, `\dump`, and `\chart`, which draws a chart in the terminal.
+
+## Learn usql
+
+1. [Install usql](/start/install/).
+2. Take the [first steps](/start/first-steps/).
+3. If you know psql, read [Coming from psql](/start/coming-from-psql/).
+4. Read a guide, such as [Connect to a database](/guides/connect/) or [Copy data between databases](/guides/copy/), or a recipe, such as [Export a query to CSV](/recipes/export-csv/).
+5. Look up an [option](/reference/options/), a [meta command](/reference/commands/) or a [setting](/reference/settings/).

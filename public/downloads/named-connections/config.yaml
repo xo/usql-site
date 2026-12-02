@@ -1,0 +1,2 @@
+connections:
+  books: sq:books.db

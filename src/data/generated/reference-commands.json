@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261129074835-be3acfadfc0c",
+    "usql": "v0.19.13-0.20261202015153-a21d3d6479ba",
     "sections": [
         {
             "id": "general",
@@ -467,7 +467,7 @@
                 {
                     "id": "dAc-xplus",
                     "name": "dAc[x+]",
-                    "params": "[AMPTRN [PATTERN]]",
+                    "params": "[AMPTRN [TYPEPTRN]]",
                     "desc": "list operator classes",
                     "alias": false,
                     "deprecated": false
@@ -475,7 +475,7 @@
                 {
                     "id": "dAf-xplus",
                     "name": "dAf[x+]",
-                    "params": "[AMPTRN [PATTERN]]",
+                    "params": "[AMPTRN [TYPEPTRN]]",
                     "desc": "list operator families",
                     "alias": false,
                     "deprecated": false
@@ -1058,7 +1058,7 @@
                     "id": "dump",
                     "name": "dump",
                     "params": "[OPTIONS] [FILE]",
-                    "desc": "write the database as a usql script to the output, a file or |pipe (OPTIONS: -target DRIVER, -schema-only, -data-only, -schema PATTERN, -exclude-schema PATTERN, -table PATTERN, -exclude-table PATTERN, -allow-lossy, -allow-text, -restrict-key KEY)",
+                    "desc": "write the database as a usql script, or its schema as json or yaml, to the output, a file or |pipe (OPTIONS: -format FORMAT, -target DRIVER, -schema-only, -data-only, -schema PATTERN, -exclude-schema PATTERN, -table PATTERN, -exclude-table PATTERN, -allow-lossy, -allow-text, -restrict-key KEY)",
                     "alias": false,
                     "deprecated": false
                 }

@@ -20,6 +20,10 @@ is `https://usql.app/guides/connect/`.
 The Reference group of the sidebar has no folder and no editor collection.
 Its pages are in `src/pages/reference/`.
 
+The home page has the sidebar of the other pages and no table of contents.
+`src/styles/site.css` keeps its columns the same as on the other pages, so
+that nothing moves when a reader goes from page to page.
+
 To add a group, add three things in one change: the folder, a group in the
 `sidebar` of `astro.config.mjs`, and a file in `cms/collections/`. A
 collection with no `fields` gets the fields of `cms/fields/page.yml`.
@@ -57,6 +61,33 @@ previews show. `sidebar.order` sets the place of the page in its group, from
   as `/casts/tour.cast`, passes.
 - Do not copy a list of usql's options, commands or settings into a page.
   See rule 5 of `AGENTS.md`.
+
+## Code blocks
+
+A code block of `sql`, `sh` or `json` has the colors of the style `onedark`
+of transit, the default style of the syntax highlighting of usql (D9). The
+build colors it with a grammar of transit:
+
+| Language       | Grammar of transit                                                                     |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `sql`          | `usql`, which reads meta commands, variables and SQL. It colors the SQL as PostgreSQL  |
+| `sh` or `bash` | `bash`. The block has the frame of a terminal window, as Expressive Code draws a shell |
+| `json`         | `json`                                                                                 |
+
+Write the block with the language and nothing after it:
+
+````md
+```sql
+\set id 7
+select * from orders where id = :id;
+```
+````
+
+A block with more after the language, such as `title="query.sql"`, stays
+with Expressive Code, which reads the rest of the line. The other languages,
+such as `yaml`, `md` and `txt`, also stay with Expressive Code, because
+transit has no grammar for them. Expressive Code uses the theme `one-dark-pro`, so that
+every code block looks the same.
 
 ## Directives
 

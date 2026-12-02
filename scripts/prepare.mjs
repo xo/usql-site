@@ -1,6 +1,6 @@
 // Runs before `astro dev` and `astro build`. It makes public/admin/, the web
 // editor of the site, from cms/ and from the Sveltia CMS package of
-// package.json:
+// package.json, and the colors of the code blocks of the pages:
 //
 // 1. Removes public/admin/, which an earlier run made.
 // 2. Writes public/admin/config.yml: cms/config.yml, with one collection for
@@ -11,12 +11,16 @@
 // 3. Copies cms/admin.html, cms/editor.js, the script of Sveltia CMS and its
 //    chunks. The script loads its fonts from cdn.jsdelivr.net. They are
 //    copied from their npm packages, and the script points at the copies.
+// 4. Writes src/data/generated/highlight.json: the code blocks of the pages,
+//    colored by the program highlight/ with transit (D9). See
+//    src/lib/highlight.mjs.
 //
 //   node scripts/prepare.mjs
 
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
+import { write as writeHighlight } from "../src/lib/highlight.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const adminDir = join(root, "public", "admin");
@@ -86,6 +90,11 @@ await cp(join(sveltiaDir, "chunks"), join(adminDir, "chunks"), {
   recursive: true,
   filter: (src) => !src.endsWith(".map"),
 });
+
+// The colors of the code blocks of the pages, from the program highlight/
+// (D9).
+const colored = writeHighlight();
+console.log(`highlight: colored ${colored} code blocks with transit`);
 
 console.log(
   `cms: wrote public/admin/ with ${config.collections.length} collections` +

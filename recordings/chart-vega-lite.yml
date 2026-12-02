@@ -3,7 +3,7 @@
 # makes, and the two spec files are in the charts directory of the
 # configuration directory. The SVG files go to public/charts/chart-vega-lite/.
 title: Charts from a Vega-Lite file
-size: 100x26
+size: 100x40
 files:
   cafe.sql: |
     create table sales (
@@ -53,6 +53,9 @@ steps:
   - wait: "-> "
   - type: union all select 'cocoa', sum(cocoa) from sales
   - wait: "-> "
+  - type: \chart spec=share
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart spec=share file=share.svg
   - wait: 'Wrote chart to file "share.svg".'
   - sleep: 1.5s
@@ -60,7 +63,10 @@ steps:
   - wait: "-> "
   - type: union all select month, 'tea', tea, month_no from sales
   - wait: "-> "
-  - type: order by month_no \chart spec=trend file=trend.svg
+  - type: order by month_no \chart spec=trend
+  - wait: "=> "
+  - sleep: 2.5s
+  - type: \chart spec=trend file=trend.svg
   - wait: 'Wrote chart to file "trend.svg".'
   - sleep: 1.5s
   - type: \q
@@ -69,3 +75,9 @@ steps:
 keep:
   - share.svg
   - trend.svg
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db
+  - .config/usql/charts/share.json
+  - .config/usql/charts/trend.vl.json

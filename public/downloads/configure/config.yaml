@@ -1,0 +1,6 @@
+usql:
+  prompt1: "%033[1;32m%/%033[0m%R%# "
+print:
+  null: (none)
+connections:
+  books: sq:books.db

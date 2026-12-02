@@ -3,10 +3,17 @@
 // step of the script into it, and writes what the terminal showed to
 // public/casts/<name>.cast in the asciicast v2 format, which the player of the
 // site reads. The files that the script names in keep, such as the SVG file of
-// a chart, are copied to public/charts/<name>/.
+// a chart, are copied to public/charts/<name>/, and the files that it names in
+// downloads, such as the database of the example, to public/downloads/<name>/.
 //
-//	go run ./cmd/record tour
-//	go run ./cmd/record -all
+// The output of the shell goes through a terminal of libghostty-vt, the
+// terminal of Ghostty, which answers the queries of the programs. So usql
+// draws its images with the Kitty graphics protocol, as in Ghostty, and the
+// recording holds each image (see kitty.go). The build needs libghostty-vt and
+// the build tag ghostty, which scripts/record.sh gives:
+//
+//	bash scripts/record.sh tour
+//	bash scripts/record.sh -all
 //
 // A script runs in a new temporary directory, which is also the home
 // directory of the shell, so that no configuration of the person who records
@@ -42,6 +49,7 @@ func main() {
 	dir := flag.String("dir", "recordings", "the directory of the scripts")
 	out := flag.String("out", filepath.Join("public", "casts"), "the directory of the recordings")
 	charts := flag.String("charts", filepath.Join("public", "charts"), "the directory of the files that the scripts keep")
+	downloads := flag.String("downloads", filepath.Join("public", "downloads"), "the directory of the files that a reader can download")
 	flag.Parse()
 	names := flag.Args()
 	if *all {
@@ -62,7 +70,8 @@ func main() {
 	}
 	failed := false
 	for _, name := range names {
-		err := record(ctx, filepath.Join(*dir, name+".yml"), filepath.Join(*out, name+".cast"), filepath.Join(*charts, name))
+		err := record(ctx, filepath.Join(*dir, name+".yml"), filepath.Join(*out, name+".cast"),
+			filepath.Join(*charts, name), filepath.Join(*downloads, name))
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "error: %s: %v\n", name, err)
 			failed = true
@@ -151,6 +160,11 @@ type Script struct {
 	// Keep names files of the home directory, such as the SVG file of a
 	// chart, that are copied out of it after the recording.
 	Keep []string `yaml:"keep"`
+	// Downloads names files of the home directory, such as the database and
+	// the SQL of the example, that a reader can download from the page of the
+	// recording. They are copied out of it after the setup, before the
+	// recording changes them.
+	Downloads []string `yaml:"downloads"`
 }
 
 // Step is one step of a script. Exactly one of its fields is set.
@@ -182,8 +196,9 @@ const (
 )
 
 // record runs the script in file, writes the recording to out, and copies
-// the files of Keep to the directory keep.
-func record(ctx context.Context, file, out, keep string) error {
+// the files of Keep to the directory keep and the files of Downloads to the
+// directory downloads.
+func record(ctx context.Context, file, out, keep, downloads string) error {
 	buf, err := os.ReadFile(file)
 	if err != nil {
 		return fmt.Errorf("reading script: %w", err)
@@ -215,6 +230,10 @@ func record(ctx context.Context, file, out, keep string) error {
 			return err
 		}
 	}
+	// the startup file names variables of bash, which writeFile would expand
+	if err := os.WriteFile(filepath.Join(home, bashrc), []byte(bashrcText), 0o600); err != nil {
+		return fmt.Errorf("writing %s: %w", bashrc, err)
+	}
 	for _, command := range s.Setup {
 		cmd := exec.CommandContext(ctx, "sh", "-c", command)
 		cmd.Dir, cmd.Env = home, env
@@ -223,6 +242,10 @@ func record(ctx context.Context, file, out, keep string) error {
 		}
 	}
 	secrets := slices.Collect(maps.Values(vars))
+	offered, err := readDownloads(home, s.Downloads, secrets)
+	if err != nil {
+		return err
+	}
 	events, err := run(ctx, home, env, cols, rows, s.Steps, vars)
 	if err != nil {
 		return err
@@ -234,8 +257,24 @@ func record(ctx context.Context, file, out, keep string) error {
 	if err := writeCast(out, s.Title, cols, rows, events); err != nil {
 		return err
 	}
-	return writeKept(keep, kept)
+	if err := writeKept(keep, kept); err != nil {
+		return err
+	}
+	return writeKept(downloads, offered)
 }
+
+// bashrc is the startup file of the shell, in the home directory, and
+// bashrcText is its text. The prompt is "$ ". As in a terminal that shows
+// what runs, the title of the window is the command while it runs, and bash
+// at the prompt. The player of the site shows the title in the bar of the
+// window.
+const (
+	bashrc     = ".bashrc"
+	bashrcText = `PS1='$ '
+PROMPT_COMMAND='printf "\033]0;bash\007"'
+trap '[[ $BASH_COMMAND == "$PROMPT_COMMAND" ]] || printf "\033]0;%s\007" "$BASH_COMMAND"' DEBUG
+`
+)
 
 // readKept reads the files of names from home. It fails when a file is
 // missing, is outside home, or holds the value of one of secrets.
@@ -258,6 +297,25 @@ func readKept(home string, names, secrets []string) (map[string][]byte, error) {
 		kept[filepath.FromSlash(name)] = buf
 	}
 	return kept, nil
+}
+
+// readDownloads reads the files of names from home, as readKept does, by
+// their base names, so that a reader downloads config.yaml and not
+// .config/usql/config.yaml. It fails when two files have one base name.
+func readDownloads(home string, names, secrets []string) (map[string][]byte, error) {
+	kept, err := readKept(home, names, secrets)
+	if err != nil {
+		return nil, err
+	}
+	files := make(map[string][]byte, len(kept))
+	for name, buf := range kept {
+		base := filepath.Base(name)
+		if _, ok := files[base]; ok {
+			return nil, fmt.Errorf("two downloads have the name %s", base)
+		}
+		files[base] = buf
+	}
+	return files, nil
 }
 
 // writeKept replaces the directory dir with the files of kept. A script that
@@ -305,9 +363,6 @@ func environ(home string) []string {
 		"TERM=xterm-256color",
 		"COLORTERM=truecolor",
 		"LANG=C.UTF-8",
-		"PS1=$ ",
-		// the player draws no images, so usql asks the terminal nothing
-		"TERM_GRAPHICS=none",
 	}
 }
 
@@ -347,6 +402,10 @@ type event struct {
 // terminal is the output of the shell, as it arrives.
 type terminal struct {
 	start time.Time
+	// rewriter writes the output to the terminal of libghostty-vt, and
+	// returns it for the recording.
+	rewriter *rewriter
+	err      error
 
 	mu     sync.Mutex
 	events []event
@@ -363,8 +422,14 @@ func (t *terminal) read(r io.Reader) {
 		n, err := r.Read(buf)
 		if n > 0 {
 			t.mu.Lock()
-			t.events = append(t.events, event{time.Since(t.start).Seconds(), string(buf[:n])})
-			t.seen.WriteString(stripEscapes(string(buf[:n])))
+			data, rerr := t.rewriter.write(buf[:n])
+			if rerr != nil && t.err == nil {
+				t.err = rerr
+			}
+			if data != "" {
+				t.events = append(t.events, event{time.Since(t.start).Seconds(), data})
+			}
+			t.seen.WriteString(stripEscapes(data))
 			close(t.changed)
 			t.changed = make(chan struct{})
 			t.mu.Unlock()
@@ -402,14 +467,24 @@ func (t *terminal) wait(ctx context.Context, s string) error {
 // run runs the steps in a shell, and returns the events of the recording.
 // It fails when the recording shows the value of one of vars.
 func run(ctx context.Context, home string, env []string, cols, rows int, steps []Step, vars map[string]string) ([]event, error) {
-	cmd := exec.CommandContext(ctx, "bash", "--noprofile", "--norc")
+	cmd := exec.CommandContext(ctx, "bash", "--noprofile", "--rcfile", filepath.Join(home, bashrc))
 	cmd.Dir, cmd.Env = home, env
-	f, err := pty.StartWithSize(cmd, &pty.Winsize{Cols: uint16(cols), Rows: uint16(rows)})
+	f, err := pty.StartWithSize(cmd, &pty.Winsize{
+		Cols: uint16(cols),
+		Rows: uint16(rows),
+		X:    uint16(cols * cellWidth),
+		Y:    uint16(rows * cellHeight),
+	})
 	if err != nil {
 		return nil, fmt.Errorf("starting the shell: %w", err)
 	}
 	defer f.Close()
-	t := &terminal{start: time.Now(), changed: make(chan struct{})}
+	scr, closeScreen, err := newScreen(cols, rows, f)
+	if err != nil {
+		return nil, err
+	}
+	defer closeScreen()
+	t := &terminal{start: time.Now(), changed: make(chan struct{}), rewriter: &rewriter{screen: scr}}
 	done := make(chan struct{})
 	go func() {
 		t.read(f)
@@ -438,6 +513,9 @@ func run(ctx context.Context, home string, env []string, cols, rows int, steps [
 	_ = cmd.Wait()
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	if t.err != nil {
+		return nil, t.err
+	}
 	events := t.events[:end]
 	for _, e := range events {
 		for _, secret := range slices.Collect(maps.Values(vars)) {
@@ -512,6 +590,8 @@ func writeCast(out, title string, cols, rows int, events []event) error {
 		"height":          rows,
 		"idle_time_limit": idleLimit,
 		"env":             map[string]string{"TERM": "xterm-256color", "SHELL": "/bin/bash"},
+		// the size of a cell in pixels, at which the player draws an image
+		"cell": map[string]int{"width": cellWidth, "height": cellHeight},
 	}
 	if title != "" {
 		header["title"] = title

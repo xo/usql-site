@@ -24,3 +24,9 @@ steps:
   - type: diff <(usql -C -c "$q" old.db) <(usql -C -c "$q" new.db)
   - wait: "$ "
   - sleep: 2.5s
+# The files of the example, which a reader can download from the page.
+downloads:
+  - shop.sql
+  - change.sql
+  - old.db
+  - new.db

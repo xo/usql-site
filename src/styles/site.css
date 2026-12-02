@@ -1,14 +1,51 @@
-/* The colors of the site. The accent is the red of the usql logo. */
+/* The colors of the site. The accent is the blue of the * of the usql logo.
+   The column of the content is wider than Starlight's 45rem, so that a
+   recording shows the terminal at a larger font. The table of contents at the
+   right is narrower than Starlight's, which takes half of the free width. */
 :root {
-  --sl-color-accent-low: #3d1a1d;
-  --sl-color-accent: #e06c75;
-  --sl-color-accent-high: #f5c2c6;
+  --sl-content-width: 50rem;
+  --usql-toc-width: 14rem;
+  --sl-color-accent-low: #0b2a3d;
+  --sl-color-accent: #00aeff;
+  --sl-color-accent-high: #b8e8ff;
+  --usql-action: #00aeff;
+  --usql-action-hover: #4cc6ff;
+  --usql-action-text: #0b1016;
 }
 
 :root[data-theme="light"] {
-  --sl-color-accent-low: #fbe3e5;
-  --sl-color-accent: #b8404b;
-  --sl-color-accent-high: #5c1d23;
+  --sl-color-accent-low: #d6f1ff;
+  --sl-color-accent: #0077b6;
+  --sl-color-accent-high: #003a5c;
+  --usql-action: #0077b6;
+  --usql-action-hover: #005f91;
+  --usql-action-text: #ffffff;
+}
+
+/* The buttons of the home page that lead to the next step. Starlight draws a
+   primary button in the pale text color of the accent. These are solid, in
+   the blue of the logo. */
+.sl-link-button.primary {
+  border-color: var(--usql-action);
+  background: var(--usql-action);
+  color: var(--usql-action-text);
+}
+
+.sl-link-button.primary:hover {
+  border-color: var(--usql-action-hover);
+  background: var(--usql-action-hover);
+  color: var(--usql-action-text);
+}
+
+/* The home page shows the full logo, which holds the name, so its title is
+   only for screen readers. */
+.hero h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* A recording, and its caption. src/scripts/cast.ts draws the terminal in
@@ -41,15 +78,63 @@
 .usql-cast__player {
   min-height: 4rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   overflow: hidden;
   background: var(--usql-cast-background);
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 28%),
+    0 2px 6px rgb(0 0 0 / 18%);
 }
 
 .usql-cast__player > a {
   display: block;
   padding: 1rem;
   color: var(--usql-cast-foreground);
+}
+
+/* The bar at the top of the terminal window: its three buttons, and the
+   title that the output sets, in the middle. */
+.usql-cast__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  background: #2c313a;
+  border-bottom: 1px solid #181a1f;
+  color: #abb2bf;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+}
+
+.usql-cast__dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.usql-cast__dots i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.usql-cast__dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.usql-cast__dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.usql-cast__title {
+  position: absolute;
+  inset: 0 5rem;
+  overflow: hidden;
+  line-height: 2.25rem;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .usql-cast__screen {
@@ -70,79 +155,149 @@
   height: auto !important;
 }
 
-/* The large button over the first frame, before the recording plays. */
-.usql-cast__start {
+/* The images that the output showed, over the terminal. src/scripts/cast.ts
+   places each one at its line and column. */
+.usql-cast__images {
   position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 4rem;
-  height: 4rem;
-  border: none;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.6);
-  color: #ffffff;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.usql-cast__images img {
+  position: absolute;
+  max-width: none;
+}
+
+.usql-cast[data-state="poster"] .usql-cast__images {
+  opacity: 0.55;
+}
+
+/* Before the recording plays, the terminal is dimmed, with a button over
+   it. */
+.usql-cast[data-state="poster"] .usql-cast__term {
+  opacity: 0.55;
+}
+
+.usql-cast__start {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--usql-action);
+  color: var(--usql-action-text);
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .usql-cast__start svg {
-  width: 2rem;
-  height: 2rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
 }
 
-.usql-cast__start:hover,
 .usql-cast__start:focus-visible {
-  background: var(--sl-color-accent);
+  outline: 3px solid var(--sl-color-accent-high);
+  outline-offset: 3px;
 }
 
 .usql-cast:not([data-state="poster"]) .usql-cast__start {
   display: none;
 }
 
+/* The controls under the terminal: play from the start, play or pause, the
+   position, the time and the speed. */
 .usql-cast__controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.5rem;
+  padding: 0.6rem 0.75rem;
   border-top: 1px solid var(--sl-color-gray-5);
   background: var(--sl-color-gray-6);
-  color: var(--sl-color-text);
+  color: var(--sl-color-white);
   font-size: var(--sl-text-sm);
 }
 
-.usql-cast__controls button {
-  display: flex;
+.usql-cast__btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
-  border: none;
-  border-radius: 0.25rem;
-  background: transparent;
-  color: inherit;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999px;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+  color: var(--sl-color-white);
   cursor: pointer;
 }
 
-.usql-cast__controls button:hover {
-  background: var(--sl-color-gray-5);
+.usql-cast__btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
 }
 
-.usql-cast__controls svg {
-  width: 1.25rem;
-  height: 1.25rem;
+.usql-cast__btn:hover {
+  border-color: var(--sl-color-accent);
+}
+
+.usql-cast__btn:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
+}
+
+.usql-cast__toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--usql-action);
+  color: var(--usql-action-text);
+  border-color: var(--usql-action);
+}
+
+.usql-cast__toggle svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .usql-cast__progress {
-  flex: 1;
-  min-width: 4rem;
+  flex: 1 1 3rem;
+  min-width: 3rem;
   margin: 0;
   accent-color: var(--sl-color-accent);
 }
 
 .usql-cast__time {
-  font-family: var(--sl-font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  color: var(--sl-color-gray-2);
+}
+
+.usql-cast__speed {
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+  color: var(--sl-color-white);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+}
+
+/* The links to the files of the example of a recording, under its
+   caption. */
+.usql-cast__downloads {
+  margin-top: 0.25rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
 }
 
 .usql-cast figcaption {
@@ -220,4 +375,285 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
 .usql-reference__key {
   font-size: var(--sl-text-xs);
   color: var(--sl-color-gray-3);
+}
+
+/* The logo of the home page, the full logo of usql, which holds the name. On
+   a phone, it takes the place of the hidden title, and the tagline and the
+   buttons still show without a scroll. */
+.hero > img {
+  width: min(75%, 15rem);
+}
+
+/* On a wider screen, the logo is in the column at the right, and its top is
+   at the top of the title. */
+@media (min-width: 50rem) {
+  .hero {
+    align-items: start;
+    padding-block: 2rem 1.5rem;
+  }
+
+  .hero > img {
+    width: min(100%, 18rem);
+    margin-inline: auto 0;
+    margin-top: 1rem;
+  }
+}
+
+/* The logo in the bar at the top, which takes the place of the title. */
+.site-title img {
+  height: 1.75rem;
+}
+
+/* The bar "On this page", which shows until the table of contents at the
+   right has room, at 72rem. It is lower than the 3rem of Starlight. */
+@media (max-width: 71.99rem) {
+  :root {
+    --sl-mobile-toc-height: 2.375rem;
+  }
+
+  mobile-starlight-toc summary {
+    padding-block: 0.25rem;
+  }
+
+  mobile-starlight-toc .toggle {
+    padding-block: 0.3rem;
+  }
+}
+
+/* The columns of a page. The table of contents at the right is
+   --usql-toc-width wide, and the content is in the middle of the space
+   between the two sidebars. A page with no table of contents, which is only
+   the home page, keeps the same columns and leaves the place of the table
+   empty, so that the content and the search box do not move between pages.
+   --__toc-width and --__main-column-fr are variables of the header of
+   Starlight, which places the search box at the left edge of the content
+   with them. */
+@media (min-width: 50rem) {
+  :root:not([data-has-toc]) {
+    --__toc-width: initial;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--usql-toc-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--usql-toc-width) - 2 * var(--sl-sidebar-pad-x));
+    max-width: none;
+  }
+
+  :root[data-has-sidebar] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--usql-toc-width));
+  }
+
+  .header {
+    --__main-column-fr: calc(
+      (
+          100% + var(--__sidebar-pad, 0rem) - var(--usql-toc-width) -
+            var(--sl-content-inline-start, 0rem) - var(--sl-content-width)
+        ) /
+        2
+    );
+  }
+}
+
+/* The code blocks that transit colors, with the style onedark (D9).
+   src/lib/highlight.mjs writes them, and each colored part has its color in
+   its style attribute. The block copies the frame and the copy button of
+   Expressive Code, which draws the other code blocks with the theme
+   one-dark-pro. The sizes and the colors are the values of that theme. The
+   stylesheet of Expressive Code loads only on a page that has one of its
+   blocks, so they are written out here. The theme is dark, so a block is
+   dark in the light theme of the site too, as a block of Expressive Code
+   is. */
+.usql-code {
+  --usql-code-fg: #abb2bf;
+  --usql-code-bg: #282c34;
+  --usql-code-border: #3c424e;
+  position: relative;
+  display: block;
+  box-shadow: 0.1rem 0.1rem 0.2rem #0000005b;
+  font-family: var(--__sl-font);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.usql-code__pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--usql-code-border);
+  border-radius: 0;
+  background: var(--usql-code-bg);
+  color: var(--usql-code-fg);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-code);
+  line-height: var(--sl-line-height);
+}
+
+/* The bar at the top of a block of a shell, with the three dots of a
+   terminal window. */
+.usql-code__bar {
+  position: relative;
+  /* The bar of Expressive Code holds a line of text and its padding. */
+  height: calc(1px + 0.25rem + 1.65 * 0.9rem + 0.25rem + 1px);
+  border: 1px solid var(--usql-code-border);
+  border-bottom: none;
+  background: var(--usql-code-bg);
+}
+
+.usql-code__bar::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 2.1rem;
+  height: 0.56rem;
+  transform: translateY(-50%);
+  background-color: #9da5b4;
+  opacity: 0.15;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2016'%20preserveAspectRatio%3D'xMidYMid%20meet'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'52'%20cy%3D'8'%20r%3D'8'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2016'%20preserveAspectRatio%3D'xMidYMid%20meet'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'52'%20cy%3D'8'%20r%3D'8'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+}
+
+.usql-code__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 1px solid var(--usql-code-border);
+  pointer-events: none;
+}
+
+.usql-code--terminal .usql-code__pre {
+  border-top: none;
+}
+
+.usql-code__pre:focus-visible {
+  outline: 3px solid #3e4452;
+  outline-offset: -3px;
+}
+
+.usql-code__pre code {
+  all: unset;
+  display: block;
+  /* The space of the copy button, at the end of the first line. */
+  padding-inline-end: 2rem;
+  white-space: pre;
+}
+
+.usql-code__pre ::selection {
+  background: #67769660;
+}
+
+.usql-code__copy {
+  display: flex;
+  gap: 0.25rem;
+  position: absolute;
+  inset-block-start: calc(1px + 0.4rem);
+  inset-inline-end: calc(1px + 0.5rem);
+}
+
+.usql-code--terminal .usql-code__copy {
+  inset-block-start: calc(1px + 1.9rem + 1px + 2 * 0.25rem);
+}
+
+/* On a screen with no mouse, such as a phone, the button is larger and
+   always shows. With a mouse, it shows when the pointer is on the block. */
+.usql-code__copy button {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0.2rem;
+  background: var(--usql-code-bg);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (hover: hover) {
+  .usql-code__copy button {
+    width: 2rem;
+    height: 2rem;
+    opacity: 0;
+  }
+}
+
+/* The border of the button, and its icon, the icon of Expressive Code. */
+.usql-code__copy button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--usql-code-fg);
+  border-radius: inherit;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.usql-code__copy button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: 0.475rem;
+  background-color: var(--usql-code-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.75'%3E%3Cpath%20d%3D'M3%2019a2%202%200%200%201-1-2V2a2%202%200%200%201%201-1h13a2%202%200%200%201%202%201'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'16'%20height%3D'18'%20rx%3D'1.5'%20ry%3D'1.5'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.75'%3E%3Cpath%20d%3D'M3%2019a2%202%200%200%201-1-2V2a2%202%200%200%201%201-1h13a2%202%200%200%201%202%201'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'16'%20height%3D'18'%20rx%3D'1.5'%20ry%3D'1.5'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+  pointer-events: none;
+}
+
+.usql-code:hover .usql-code__copy button,
+.usql-code:focus-within .usql-code__copy button {
+  opacity: 0.75;
+}
+
+.usql-code__copy button:hover,
+.usql-code__copy button:focus-visible {
+  background: color-mix(in srgb, var(--usql-code-fg) 20%, var(--usql-code-bg));
+  opacity: 1;
+}
+
+.usql-code__feedback {
+  position: relative;
+  align-self: center;
+  margin-inline-end: 0.35rem;
+  padding: 0.125rem 0.75rem;
+  border-radius: 0.2rem;
+  background: #5c7f42;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(0, 0.25rem, 0);
+  transition-property: opacity, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+.usql-code__feedback::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.35rem);
+  inset-inline-end: calc(-2 * (0.35rem - 0.5px));
+  border: 0.35rem solid transparent;
+  border-inline-start-color: #5c7f42;
+}
+
+.usql-code__feedback--show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (scripting: none) {
+  .usql-code__copy {
+    display: none;
+  }
 }

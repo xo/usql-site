@@ -2,7 +2,7 @@
 # numbers only, on the page charts/bar-and-line. The database is a SQLite file
 # that the setup makes. The SVG files go to public/charts/chart-bar-line/.
 title: Bar and line charts
-size: 100x26
+size: 100x40
 files:
   cafe.sql: |
     create table sales (
@@ -29,14 +29,23 @@ steps:
   - type: select month, coffee, tea, cocoa from sales order by month_no;
   - wait: "Jun"
   - sleep: 2s
+  - type: \chart title='Cups sold'
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart title='Cups sold' file=sales-bar.svg
   - wait: 'Wrote chart to file "sales-bar.svg".'
   - sleep: 1s
+  - type: \chart title='Cups sold' type=line
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart title='Cups sold' type=line file=sales-line.svg
   - wait: 'Wrote chart to file "sales-line.svg".'
   - sleep: 1s
   - type: select hour, cups from hours order by hour
   - wait: "-> "
+  - type: \chart title='Cups by hour'
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart title='Cups by hour' file=hours.svg
   - wait: 'Wrote chart to file "hours.svg".'
   - sleep: 1s
@@ -49,3 +58,7 @@ keep:
   - sales-bar.svg
   - sales-line.svg
   - hours.svg
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db

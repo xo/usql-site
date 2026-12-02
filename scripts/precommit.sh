@@ -20,7 +20,7 @@ step() {
 
 gofmt_clean() {
   local files
-  files=$(gofmt -l cmd internal test)
+  files=$(gofmt -l cmd internal test highlight)
   if [ -n "$files" ]; then
     echo "gofmt would change:"
     echo "$files"
@@ -34,6 +34,10 @@ step "go test" go test ./cmd/... ./internal/...
 # test/ is a module of its own. Its browser test needs Chrome and runs only
 # when USQL_SITE_BROWSER_TEST is set, so the check only vets it here.
 step "go vet test" go -C test vet ./...
+# highlight/ is a module of its own, so that transit stays out of the root
+# go.mod (D9).
+step "go vet highlight" go -C highlight vet ./...
+step "go test highlight" go -C highlight test ./...
 step "node test" node --test "src/lib/*.test.mjs"
 step prettier pnpm exec prettier --check .
 step "astro check" pnpm exec astro check

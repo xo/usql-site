@@ -4,6 +4,9 @@
 # made by scripts/prepare.mjs, from cms/ and the Sveltia CMS package
 /public/admin/
 
+# made by scripts/prepare.mjs from the code blocks of the pages (D9)
+/src/data/generated/highlight.json
+
 # generated types
 /.astro/
 

@@ -7,12 +7,22 @@
 // public/casts/<name>.cast, which cmd/record writes. An optional poster="0:12"
 // shows the frame at that time before the recording plays. The plugin turns
 // the directive into a figure that src/scripts/cast.ts fills with the player.
-// A missing recording stops the build. See docs/RECORDING.md.
+// A missing recording stops the build. When the script of the recording
+// names downloads, the figure links to the files of its example, such as the
+// database, in public/downloads/<name>/. See docs/RECORDING.md. The player has
+// the class not-content, which keeps out the Markdown styles of Starlight.
 
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const castDir = new URL("../../public/casts/", import.meta.url);
+const downloadDir = new URL("../../public/downloads/", import.meta.url);
+
+/** downloads returns the names of the files of the example of a recording, which cmd/record copies to public/downloads/<name>/. */
+function downloads(name) {
+  const dir = new URL(`${name}/`, downloadDir);
+  return existsSync(dir) ? readdirSync(dir).sort() : [];
+}
 const nameRE = /^[a-z0-9][a-z0-9-]*$/;
 const posterRE = /^\d{1,2}:\d{2}$/;
 
@@ -54,12 +64,20 @@ export function cast() {
       const attrs = [`class="usql-cast"`, `data-cast="${src}"`];
       if (poster !== "") attrs.push(`data-poster="npt:${poster}"`);
       const label = caption === "" ? name : caption;
+      const files = downloads(name)
+        .map(
+          (f) => `<a href="/downloads/${name}/${escape(f)}" download><code>${escape(f)}</code></a>`
+        )
+        .join(", ");
       return {
         type: "html",
         value:
           `<figure ${attrs.join(" ")}>` +
-          `<div class="usql-cast__player"><a href="${src}">${escape(label)}</a></div>` +
+          `<div class="usql-cast__player not-content"><a href="${src}">${escape(label)}</a></div>` +
           (caption === "" ? "" : `<figcaption>${escape(caption)}</figcaption>`) +
+          (files === ""
+            ? ""
+            : `<p class="usql-cast__downloads">Download the files of the example: ${files}.</p>`) +
           `</figure>`,
       };
     },

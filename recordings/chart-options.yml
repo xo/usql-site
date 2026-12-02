@@ -2,7 +2,7 @@
 # charts/size-colors-titles. The database is a SQLite file that the setup
 # makes. The SVG files go to public/charts/chart-options/.
 title: Size, colors and titles of a chart
-size: 100x26
+size: 100x40
 files:
   cafe.sql: |
     create table sales (
@@ -30,9 +30,15 @@ steps:
   - wait: "-> "
   - type: from sales order by month_no
   - wait: "-> "
+  - type: \chart title='Cups sold' subtitle='January to June 2026'
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart title='Cups sold' subtitle='January to June 2026' file=titled.svg
   - wait: 'Wrote chart to file "titled.svg".'
   - sleep: 1.5s
+  - type: \chart title='Cups sold' size=640x320
+  - wait: "=> "
+  - sleep: 2.5s
   - type: \chart title='Cups sold' size=640x320 file=small.svg
   - wait: 'Wrote chart to file "small.svg".'
   - sleep: 1.5s
@@ -42,3 +48,7 @@ steps:
 keep:
   - titled.svg
   - small.svg
+# The files of the example, which a reader can download from the page.
+downloads:
+  - cafe.sql
+  - cafe.db

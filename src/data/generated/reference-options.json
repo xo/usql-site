@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261129074835-be3acfadfc0c",
+    "usql": "v0.19.13-0.20261202015153-a21d3d6479ba",
     "sections": [
         {
             "id": "general-options",
@@ -194,6 +194,42 @@
             "id": "input-and-output-options",
             "title": "Input and output options",
             "options": [
+                {
+                    "id": "echo-all",
+                    "name": "echo-all",
+                    "short": "a",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "echo all input from script"
+                },
+                {
+                    "id": "echo-errors",
+                    "name": "echo-errors",
+                    "short": "b",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "echo failed commands"
+                },
+                {
+                    "id": "echo-queries",
+                    "name": "echo-queries",
+                    "short": "e",
+                    "aliases": [],
+                    "type": "bool",
+                    "value": "",
+                    "optional": false,
+                    "default": "",
+                    "valid": [],
+                    "usage": "echo commands sent to server"
+                },
                 {
                     "id": "echo-hidden",
                     "name": "echo-hidden",
@@ -438,6 +474,18 @@
         }
     ],
     "dump": [
+        {
+            "id": "format",
+            "name": "format",
+            "short": "",
+            "aliases": [],
+            "type": "string",
+            "value": "FORMAT",
+            "optional": false,
+            "default": "",
+            "valid": [],
+            "usage": "write sql, the default, or the schema with no rows as json or yaml"
+        },
         {
             "id": "target",
             "name": "target",

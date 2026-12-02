@@ -30,6 +30,8 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
+      # The Go of go.mod also builds highlight/, which colors the code blocks
+      # in each build (D9). Its go.mod names the same version.
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod

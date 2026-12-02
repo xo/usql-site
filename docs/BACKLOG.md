@@ -284,3 +284,48 @@ step passed on GitHub on 2026-11-29, in 57 s for every recording.
 every wheel event, and a change of the font size draws the canvas at a pixel
 ratio of 1. When a release of ghostty-web fixes one, remove its workaround
 and run the browser test in `test/`.
+
+## W17. Follow the layout of chromedp.dev: Done
+
+The maintainer asked on 2026-12-02 for the changes to the layout that the site
+of chromedp made after it started from the same layout:
+
+- The bar at the top shows the full logo of usql, from `usql.svg` of
+  `xo/usql-logo`, in place of the title. The letters of that file are text in
+  the fonts Ubuntu Mono and Noto Mono. `src/assets/logo.svg` is the same logo
+  with the letters as paths, so that it needs no font (D6).
+- The home page has the sidebar, the menu of a small screen and the columns of
+  the other pages. Its "Next" link goes to Install.
+- The logo of the home page is 10rem wide at most on a phone.
+- The table of contents at the right is 14rem wide, and the column of the
+  content is 50rem wide.
+- The player has the controls of the player of chromedp, a window around the
+  terminal, and a choice of speed.
+- The code blocks have the theme `one-dark-pro`.
+- The README opens with the logo, the links to its sections and the badges.
+
+The site of chromedp also colors its Go code with transit. The maintainer
+asked for the same on 2026-12-02, and D9 records it.
+
+## W18. Record in a terminal that draws Kitty images: Done
+
+The maintainer asked on 2026-12-02 for recordings that show the images of
+usql, its logo and its charts, as in Ghostty. `cmd/record` writes the output
+to a terminal of libghostty-vt, through `go.mitchellh.com/libghostty`, which
+answers the queries of usql as Ghostty does. A Kitty image becomes a
+sequence of its own in the recording, and `src/scripts/cast.ts` draws it
+over the terminal (docs/RECORDING.md). `scripts/record.sh` builds
+libghostty-vt and runs the recorder with the build tag `ghostty`.
+
+In the same change:
+
+- The player is drawn as a terminal window, with the title that the output
+  sets. bash in the recorder sets it to the command that runs.
+- A script names `downloads`, the files of its example, and the page of the
+  recording links to them.
+- The chart recordings draw each chart in the terminal, then write its SVG
+  file.
+- The main buttons and the accent are the blue of the `*` of the usql logo,
+  and the home page shows its title only to screen readers.
+- usql moved to transit v0.8.0 (usql a21d3d6), and the recordings were made
+  again with it.
