@@ -43,7 +43,7 @@ connections:
 | `usql` | the settings of usql | `\uset` |
 | `print` | the print options, which change the output | `\pset` |
 | `connections` | the [named connections](/guides/named-connections/) | `\cset` |
-| `history` | the [history](#the-history) of what you type | none: usql reads it when it starts |
+| `history` | the [history](#the-history) of what you type | `\config` |
 | `editor` | the [line editor](/guides/line-editing/#the-editor-section-of-configyaml) and its colors | `\config` |
 
 The file has other sections too. The [keys of config.yaml](/reference/settings/#keys-of-config-yaml) in the reference list each of them.
@@ -156,7 +156,7 @@ At a terminal, usql saves each statement and command that you type in the file `
 
 The `USQL_HISTORY` environment variable names another file. usql does not save the history of `-c` and `-f`.
 
-The `history` section of `config.yaml` sets the history, with the meanings of the history variables of bash. usql reads it when it starts, so `\config` cannot change it in a session:
+The `history` section of `config.yaml` sets the history, with the meanings of the history variables of bash:
 
 ```yaml
 history:
@@ -175,5 +175,11 @@ history:
 | `history.extglob` | read the forms of extglob in `history.ignore`, such as `@(a\|b)` |
 
 With no `history.control`, every line goes into the history, also a line that repeats the one before it.
+
+`\config` changes a key of `history` in a session. A new `history.file` reads that file, and the lines after it go to that file:
+
+```sql
+\config history.control ignorespace
+```
 
 `\s` prints the history. `\hist 10` prints the last 10 entries, with their numbers. [Line editing and completion](/guides/line-editing/) shows how to search the history.

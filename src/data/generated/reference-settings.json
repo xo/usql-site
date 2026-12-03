@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261202224252-f9322f0aac61",
+    "usql": "v0.19.13-0.20261203201537-79ccafa83a45",
     "sections": [
         {
             "id": "vars",
@@ -544,7 +544,7 @@
             "title": "History of the input",
             "usage": [
                 "usql --option=history.NAME=VALUE",
-                "NAME: VALUE under history: in config.yaml"
+                "\\config history.NAME VALUE inside usql"
             ],
             "entries": [
                 {
