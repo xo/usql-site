@@ -30,3 +30,4 @@ D6".
 | [D7](D007-the-reference-is-generated-from-usql.md)                         | The reference is generated from usql                         | Decided                 |
 | [D8](D008-the-recordings-play-in-ghostty-web.md)                           | The recordings play in ghostty-web                           | Proposed. Amends D5     |
 | [D9](D009-the-code-has-the-colors-of-transit.md)                           | The code has the colors of transit                           | Decided                 |
+| [D10](D010-the-repository-takes-discussions-only.md)                       | The repository takes discussions only                        | Decided                 |

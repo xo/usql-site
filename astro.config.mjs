@@ -37,7 +37,6 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg", replacesTitle: true },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/usql" }],
-      editLink: { baseUrl: "https://github.com/xo/usql-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
       // The code blocks have the colors of onedark, the default style of the
       // syntax highlighting of usql, and of the terminal of the recordings.

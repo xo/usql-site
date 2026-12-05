@@ -20,12 +20,15 @@ only lock file, and `pnpm-workspace.yaml` holds the settings of pnpm.
 
 ## Change a page
 
+The repository takes no pull requests and no issues (D10). A person without
+write access suggests a change in the discussions of the repository.
+
 Open the page in `src/content/docs/`, or in the editor at
 `http://localhost:4321/admin/`. [docs/CONTENT.md](docs/CONTENT.md) says how
 a page is written, and [docs/RECORDING.md](docs/RECORDING.md) says how to add
 a terminal recording.
 
-## Before you open a pull request
+## Before you commit
 
 ```bash
 bash scripts/precommit.sh
@@ -65,7 +68,7 @@ Chrome. These variables change what it does:
 
 ## Rules
 
-- One pull request does one thing.
+- One commit does one thing.
 - A durable choice gets a decision in `docs/decisions/`.
 - Known work goes in `docs/BACKLOG.md`, with the next `W` number.
 - Never commit a password, a token, or the address of a database.

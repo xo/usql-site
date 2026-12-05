@@ -21,7 +21,8 @@ The site is static. [Astro](https://astro.build) and
 [Starlight](https://starlight.astro.build) build it.
 The pages are Markdown files in this repository. People edit them in the
 browser at `https://usql.app/admin/`, which is
-[Sveltia CMS](https://sveltiacms.app), or with a pull request.
+[Sveltia CMS](https://sveltiacms.app). The repository takes no pull requests
+and no issues. Suggest a change in its discussions (D10).
 
 ## Run it
 
