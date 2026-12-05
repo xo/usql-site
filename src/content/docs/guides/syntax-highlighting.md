@@ -44,6 +44,20 @@ A value is a color and the words `bold`, `italic` and `underline`. An empty valu
 \config editor.styles.keyword 'bold #ff0000'
 ```
 
+## Code in a string
+
+The body of a PostgreSQL function or `DO` block in PL/pgSQL or SQL has the colors of its own language, in dollar quotes or in single quotes:
+
+```sql
+create function one() returns int language plpgsql as $$
+begin
+  return 1;
+end
+$$;
+```
+
+The SQL in the string of `EXECUTE IMMEDIATE` on Oracle, of `EXEC('...')` on SQL Server and of `PREPARE ... FROM` on MySQL has the colors of SQL too. The quotes keep the color of a string. A body in another language, such as PL/Python, stays one string.
+
 ## The keys
 
 | Key | What it does |
