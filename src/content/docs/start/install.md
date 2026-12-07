@@ -1,6 +1,6 @@
 ---
 title: Install usql
-description: Install usql from a release, with apt, Homebrew, the AUR, Go or a container.
+description: Install usql from a release, with apt, dnf, Homebrew, the AUR, Go or a container.
 sidebar:
   order: 1
 ---
@@ -39,6 +39,27 @@ The apt repository at `apt.usql.app` has usql for amd64 and arm64. The package h
    ```
 
 `sudo apt upgrade` installs each new release.
+::::
+::::tab[RHEL and Fedora]
+The RPM repository at `rpm.usql.app` has usql for x86_64 and aarch64. It works with dnf and yum on RHEL, CentOS Stream, Rocky Linux, AlmaLinux, Oracle Linux, Fedora and Amazon Linux. The package holds the static program of a release and depends on nothing.
+
+1. Add the repository:
+
+   ```sh
+   sudo curl -fsSLo /etc/yum.repos.d/usql.repo https://rpm.usql.app/usql.repo
+   ```
+
+2. Install usql:
+
+   ```sh
+   sudo dnf install usql
+   ```
+
+   dnf asks to import the signing key the first time. Make sure that its fingerprint is `4C6300F4960A98D408109437FB6FCA29DBB4FBA2`, the same key as the apt repository.
+
+On openSUSE, add the repository with `sudo zypper addrepo https://rpm.usql.app/usql.repo`, then run `sudo zypper install usql`.
+
+`sudo dnf upgrade` installs each new release.
 ::::
 ::::tab[Homebrew]
 Homebrew works on macOS and Linux:
