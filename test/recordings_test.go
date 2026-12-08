@@ -234,16 +234,52 @@ func (p *tab) checkPlay(i int, name, poster string) {
 		p.t.Errorf("%s: the screen after a seek to the end differs from the poster:\n%s", name, got)
 	}
 
-	p.click(i, ".usql-cast__restart")
-	p.waitFor(name+" plays from the start", 5*time.Second, fmt.Sprintf(
-		`usqlCasts.players[%d].state === "playing" && usqlCasts.players[%d].time < 5`, i, i))
-	p.click(i, ".usql-cast__toggle")
-	p.waitFor(name+" pauses", 5*time.Second, fmt.Sprintf(`usqlCasts.players[%d].state === "paused"`, i))
+	// On a busy machine, a short recording can end before the click on
+	// pause lands, and a click on an ended recording plays it again. The
+	// check then plays from the start and clicks again.
+	for try := 1; !p.pauses(i, name); try++ {
+		if try == 3 {
+			p.t.Fatalf("%s: the recording ended before the click on pause %d times", name, try)
+		}
+	}
 	at := p.number(i, "time")
 	time.Sleep(500 * time.Millisecond)
 	if now := p.number(i, "time"); now != at {
 		p.t.Errorf("%s: the time moves from %v to %v while it is paused", name, at, now)
 	}
+}
+
+// pauses plays player i from the start, and clicks pause. It reports false
+// when the recording ended before the click, so that the click played it
+// again, and fails the test when the player neither pauses nor plays again
+// in 5 seconds.
+func (p *tab) pauses(i int, name string) bool {
+	p.t.Helper()
+	p.click(i, ".usql-cast__restart")
+	p.waitFor(name+" plays from the start", 5*time.Second, fmt.Sprintf(
+		`usqlCasts.players[%d].state === "playing" && usqlCasts.players[%d].time < 5`, i, i))
+	before := p.number(i, "time")
+	p.click(i, ".usql-cast__toggle")
+	js := fmt.Sprintf(`(() => {
+		const pl = usqlCasts.players[%d];
+		if (pl.state === "paused") return "paused";
+		if (pl.state === "ended" || pl.time < %v) return "late";
+		return "";
+	})()`, i, before)
+	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(100 * time.Millisecond) {
+		got, err := chromedp.Run(p.ctx, chromedp.Evaluate[string](js))
+		if err != nil {
+			p.t.Fatalf("%s pauses: %v", name, err)
+		}
+		switch got {
+		case "paused":
+			return true
+		case "late":
+			return false
+		}
+	}
+	p.t.Fatalf("%s pauses: it did not happen in 5s. The states are %q", name, p.states())
+	return false
 }
 
 // sitePage is a page of the site, and the recordings that its directives
