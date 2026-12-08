@@ -1,6 +1,6 @@
 ---
 title: Install usql
-description: Install usql from a release, the AUR, apt, dnf, Homebrew, winget, a container or Go.
+description: Install usql from a release, Homebrew, winget, the AUR, apt, dnf, a container or Go.
 sidebar:
   order: 1
 ---
@@ -14,6 +14,22 @@ usql is one program, `usql` (`usql.exe` on Windows). Every way to install it bel
 3. Move the program to a directory in your `PATH` (Linux and macOS) or `%PATH%` (Windows).
 
 The Windows and macOS programs are signed. Read the [Code signing policy](/project/code-signing-policy/).
+::::
+::::tab[Homebrew (macOS/Linux)]
+Homebrew works on macOS and Linux:
+
+```sh
+brew install xo/xo/usql
+```
+
+The formula includes the driver for the ODBC databases and needs no option for it. To connect through ODBC, install an ODBC driver manager, such as `unixodbc`, and the ODBC driver of your database.
+::::
+::::tab[Windows]
+Install usql with the Windows Package Manager:
+
+```powershell
+winget install usql.usql
+```
 ::::
 ::::tab[Arch Linux]
 On Arch Linux, install usql from the AUR. `usql-bin` installs the released program:
@@ -75,22 +91,6 @@ The RPM repository at `rpm.usql.app` has usql for x86_64 and aarch64. It works w
 On openSUSE, add the repository with `sudo zypper addrepo https://rpm.usql.app/usql.repo`, then run `sudo zypper install usql`.
 
 `sudo dnf upgrade` installs each new release.
-::::
-::::tab[Homebrew (macOS/Linux)]
-Homebrew works on macOS and Linux:
-
-```sh
-brew install xo/xo/usql
-```
-
-The formula includes the driver for the ODBC databases and needs no option for it. To connect through ODBC, install an ODBC driver manager, such as `unixodbc`, and the ODBC driver of your database.
-::::
-::::tab[Windows]
-Install usql with the Windows Package Manager:
-
-```powershell
-winget install usql.usql
-```
 ::::
 ::::tab[Docker]
 The image `docker.io/usql/usql` works with Docker, Podman and the other container runtimes. This command opens the SQLite file `data/test.db` of the current directory:
