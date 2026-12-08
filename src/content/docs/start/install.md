@@ -1,6 +1,6 @@
 ---
 title: Install usql
-description: Install usql from a release, with apt, dnf, Homebrew, the AUR, Go or a container.
+description: Install usql from a release, the AUR, apt, dnf, Homebrew, winget, a container or Go.
 sidebar:
   order: 1
 ---
@@ -12,8 +12,23 @@ usql is one program, `usql` (`usql.exe` on Windows). Every way to install it bel
 1. Download the file for your system from the [releases of usql](https://github.com/xo/usql/releases).
 2. Extract `usql` or `usql.exe` from the `.tar.bz2` or `.zip` file.
 3. Move the program to a directory in your `PATH` (Linux and macOS) or `%PATH%` (Windows).
+
+The Windows and macOS programs are signed. Read the [Code signing policy](/project/code-signing-policy/).
 ::::
-::::tab[Debian and Ubuntu]
+::::tab[Arch Linux]
+On Arch Linux, install usql from the AUR. `usql-bin` installs the released program:
+
+```sh
+yay -S usql-bin
+```
+
+`usql` builds it from source, which takes much longer because it compiles every driver:
+
+```sh
+yay -S usql
+```
+::::
+::::tab[Debian/Ubuntu]
 The apt repository at `apt.usql.app` has usql for amd64 and arm64. The package holds the static program of a release and depends on nothing, so it installs on every release of Debian and Ubuntu.
 
 1. Add the signing key and the repository:
@@ -40,7 +55,7 @@ The apt repository at `apt.usql.app` has usql for amd64 and arm64. The package h
 
 `sudo apt upgrade` installs each new release.
 ::::
-::::tab[RHEL and Fedora]
+::::tab[RHEL/Fedora]
 The RPM repository at `rpm.usql.app` has usql for x86_64 and aarch64. It works with dnf and yum on RHEL, CentOS Stream, Rocky Linux, AlmaLinux, Oracle Linux, Fedora and Amazon Linux. The package holds the static program of a release and depends on nothing.
 
 1. Add the repository:
@@ -61,43 +76,32 @@ On openSUSE, add the repository with `sudo zypper addrepo https://rpm.usql.app/u
 
 `sudo dnf upgrade` installs each new release.
 ::::
-::::tab[Homebrew]
+::::tab[Homebrew (macOS/Linux)]
 Homebrew works on macOS and Linux:
 
 ```sh
 brew install xo/xo/usql
 ```
 
-For the ODBC databases, add the tap and install with ODBC:
+The formula includes the driver for the ODBC databases and needs no option for it. To connect through ODBC, install an ODBC driver manager, such as `unixodbc`, and the ODBC driver of your database.
+::::
+::::tab[Windows]
+Install usql with the Windows Package Manager:
 
-```sh
-brew tap xo/xo
-brew install --with-odbc usql
+```powershell
+winget install usql.usql
 ```
 ::::
-::::tab[Arch Linux]
-On Arch Linux, install usql from the AUR. `usql-bin` installs the released program:
+::::tab[Docker]
+The image `docker.io/usql/usql` works with Docker, Podman and the other container runtimes. This command opens the SQLite file `data/test.db` of the current directory:
 
 ```sh
-yay -S usql-bin
-```
-
-`usql` builds it from source, which takes much longer because it compiles every driver:
-
-```sh
-yay -S usql
+docker run --rm -it --volume "$(pwd)/data:/data" docker.io/usql/usql:latest sqlite3://data/test.db
 ```
 ::::
 ::::tab[Go]
 ```sh
 go install github.com/xo/usql@latest
-```
-::::
-::::tab[Container]
-The image `docker.io/usql/usql` works with Docker, Podman and the other container runtimes. This command opens the SQLite file `data/test.db` of the current directory:
-
-```sh
-docker run --rm -it --volume "$(pwd)/data:/data" docker.io/usql/usql:latest sqlite3://data/test.db
 ```
 ::::
 :::

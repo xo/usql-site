@@ -35,3 +35,7 @@ usql opens a database from a URL, such as `pg://user@host/db` or `my://localhost
 3. If you know psql, read [Coming from psql](/start/coming-from-psql/).
 4. Read a guide, such as [Connect to a database](/guides/connect/) or [Copy data between databases](/guides/copy/), or a recipe, such as [Export a query to CSV](/recipes/export-csv/).
 5. Look up an [option](/reference/options/), a [meta command](/reference/commands/) or a [setting](/reference/settings/).
+
+## Signed releases
+
+The Windows program of each release is signed by SignPath Foundation, and the macOS programs are signed with a Developer ID and notarized by Apple. Read the [Code signing policy](/project/code-signing-policy/).
