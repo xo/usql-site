@@ -8,7 +8,8 @@ package test
 // pixels. For each recording, it checks the poster, plays the recording to
 // its end, and seeks with the keys of the progress bar. It also checks that
 // a page loads nothing from another host, logs no error, and follows the
-// dark and the light theme.
+// dark and the light theme. It also types into the terminal of the demo at
+// /demo/, which runs usql in the browser (W19). See testDemo.
 //
 // The test builds the site and plays every recording in real time, so it
 // runs only when USQL_SITE_BROWSER_TEST is set. It skips when
@@ -102,6 +103,9 @@ func TestRecordings(t *testing.T) {
 			}
 		}
 		p.checkClean()
+	})
+	t.Run("the demo", func(t *testing.T) {
+		testDemo(openTab(t, browser, base))
 	})
 	// The group waits for its subtests, which run at the same time, before
 	// the browser closes.

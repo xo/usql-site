@@ -361,9 +361,13 @@ links only the applets `ls` and `cat` of hail. All the applets add 16 MB.
 The same day, `demo/go.mod` moved to the pushed commits, usql 8f708aa and
 hail 31bb3ff, and the page built from them ran the same commands.
 
+The browser test in `test/` opens `/demo/` and types into its terminal. It
+runs a query and `\dt` on `northwind.db`, quits, and runs usql with `-c` on
+`examples.db`. The page of the packer named no icon, so the browser asked
+for `/favicon.ico` and logged an error. `scripts/prepare.mjs` now gives the
+page the icon of the site.
+
 What is left:
 
-1. A test in `test/` that opens `/demo/`, runs usql on both databases, and
-   reads the result from the terminal.
-2. usql reaches no file of the shell yet, so `\i`, `\o`, `\copy` and `\!` fail
+1. usql reaches no file of the shell yet, so `\i`, `\o`, `\copy` and `\!` fail
    in the demo (usql's W84).

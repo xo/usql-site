@@ -139,5 +139,15 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
       GOFLAGS: "-tags=no_drivers,sqlite3wasm,applet_ls,applet_cat",
     }
   );
+  // The page of the packer names no icon, so a browser asks for
+  // /favicon.ico, which the site does not have. The page gets the icon of
+  // the site.
+  const page = join(root, "public", "demo", "index.html");
+  const html = await readFile(page, "utf8");
+  if (!html.includes("</head>")) throw new Error("demo: index.html has no </head>");
+  await writeFile(
+    page,
+    html.replace("</head>", '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n</head>')
+  );
   console.log("demo: wrote public/demo/");
 }

@@ -67,7 +67,9 @@ each page that has a recording in a headless Chrome. For each recording, it
 checks the first frame, plays the recording to its end, and seeks with the
 keys of the progress bar. It reads the screen from the buffer of the
 terminal. It also checks that a page loads nothing from another host, logs no
-error, and follows the dark and the light theme.
+error, and follows the dark and the light theme. In the demo at `/demo/`, it
+types into the terminal as a person does. It runs usql on both databases,
+and reads each result from the buffer of the terminal.
 
 The local check only vets it, because it needs Chrome. The workflow of
 GitHub runs it. To run it yourself, run this in the repository root:
