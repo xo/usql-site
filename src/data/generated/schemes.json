@@ -1,5 +1,5 @@
 {
-    "dburl": "v0.59.2",
+    "dburl": "v0.60.0",
     "schemes": [
         {
             "name": "arangodb",

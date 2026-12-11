@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/xo/hail v0.0.0-20261211044206-31bb3ff1155c
 	github.com/xo/sqlite3wasm v0.1.1
-	github.com/xo/usql v0.19.13-0.20261211044135-8f708aacb318
+	github.com/xo/usql v0.19.13-0.20261211105526-6015eea0fa0f
 )
 
 require (
@@ -107,7 +107,8 @@ require (
 	github.com/xo/dbfwd v0.3.3 // indirect
 	github.com/xo/dbimp v0.26.2 // indirect
 	github.com/xo/dbmeta v0.54.1 // indirect
-	github.com/xo/dburl v0.59.2 // indirect
+	github.com/xo/dburl v0.60.0 // indirect
+	github.com/xo/duckdbwasm v0.1.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
 	github.com/xo/magic v0.10.3 // indirect
