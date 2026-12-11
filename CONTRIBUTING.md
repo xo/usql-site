@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Node.js 22.23.4 or later, pnpm 12.23.0, and Go for the build, the
+You need Node.js 22.23.4 or later, pnpm 12.26.0, and Go for the build, the
 local check, the recordings and `cmd/gen`. The Go version is the one that
 `go.mod` names. The build runs the Go module `highlight/`, which colors the
 code blocks with transit (D9). The recordings also need CMake, Zig and a C

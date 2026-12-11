@@ -2,7 +2,7 @@
     "name": "usql-site",
     "private": true,
     "type": "module",
-    "packageManager": "pnpm@12.23.0",
+    "packageManager": "pnpm@12.26.0",
     "scripts": {
         "dev": "node scripts/prepare.mjs && astro dev",
         "build": "node scripts/prepare.mjs && astro build",
@@ -37,7 +37,7 @@
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.23.0",
+            "version": "12.26.0",
             "onFail": "error"
         }
     }
