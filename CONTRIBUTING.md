@@ -56,8 +56,9 @@ bash scripts/precommit.sh
 
 The last line says whether the change passes. The check runs gofmt,
 `go vet`, `go test`, a `go vet` of `test/`, a `go vet` and a `go test` of
-`highlight/`, a `go vet` and a `go test` of `demo/`, the tests of the plugins of `src/lib/`, prettier,
-`astro check`, the build, and a check of the built pages.
+`highlight/`, a `go vet` and a `go test` of `demo/`, the tests of the plugins
+of `src/lib/`, prettier, `astro check`, the build, and a check of the built
+pages. Before it checks `demo/`, it makes the databases that the demo embeds.
 
 ## The browser test
 
