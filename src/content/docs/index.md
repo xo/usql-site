@@ -30,11 +30,12 @@ usql opens a database from a URL, such as `pg://user@host/db` or `my://localhost
 
 ## Learn usql
 
-1. [Install usql](/start/install/).
-2. Take the [first steps](/start/first-steps/).
-3. If you know psql, read [Coming from psql](/start/coming-from-psql/).
-4. Read a guide, such as [Connect to a database](/guides/connect/) or [Copy data between databases](/guides/copy/), or a recipe, such as [Export a query to CSV](/recipes/export-csv/).
-5. Look up an [option](/reference/options/), a [meta command](/reference/commands/) or a [setting](/reference/settings/).
+1. [Try usql in your browser](/demo/), with no install. The demo runs usql with SQLite and two sample databases.
+2. [Install usql](/start/install/).
+3. Take the [first steps](/start/first-steps/).
+4. If you know psql, read [Coming from psql](/start/coming-from-psql/).
+5. Read a guide, such as [Connect to a database](/guides/connect/) or [Copy data between databases](/guides/copy/), or a recipe, such as [Export a query to CSV](/recipes/export-csv/).
+6. Look up an [option](/reference/options/), a [meta command](/reference/commands/) or a [setting](/reference/settings/).
 
 ## Signed releases
 

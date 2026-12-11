@@ -1,0 +1,17 @@
+{
+    "title": "usql demo",
+    "style": "onedark",
+    "banner": "usql in your browser, inside the hail shell.\nType cat welcome.txt to start, or usql sq:northwind.db to open Northwind.\n\n",
+    "options": {
+        "args": ["hail"],
+        "env": [
+            "HOME=/home/user",
+            "USER=user",
+            "PATH=/bin",
+            "TERM=xterm-256color",
+            "COLORTERM=truecolor",
+            "LANG=C.UTF-8"
+        ],
+        "dir": "/home/user"
+    }
+}

@@ -329,3 +329,41 @@ In the same change:
   and the home page shows its title only to screen readers.
 - usql moved to transit v0.8.0 (usql a21d3d6), and the recordings were made
   again with it.
+
+## W19. A demo of usql in the browser
+
+The maintainer asked on 2026-12-11 for a demo on the site that runs usql in
+the browser, in a build of the hail shell, with the sqlite3wasm driver and no
+other, and two databases that the page loads. The maintainer decided that
+hail links usql into one Go build of its shell (usql's D9).
+
+The work:
+
+- `demo/` is a Go module. Its program calls `sqlite3wasm.Preload` for
+  `northwind.db` and `examples.db`, writes both into the files of the shell,
+  and starts hail's `app.Main` with the command `usql`. `demo/usql.go`
+  adapts the invocation of a hail applet to `cli.Config` of usql.
+- `demo/data/` holds the scripts of the databases. `northwind.sql` and
+  `northwind-hr.sql` are copies of the SQLite files of dbmeta's fixture
+  northwind. `examples.sql` makes the two tables of dbmeta's fixture
+  examples. `demo/cmd/mkdata` makes the databases from them.
+- `scripts/prepare.mjs` builds the demo into `public/demo/` with hail's
+  packer, `go tool web -go -vendor`. `-vendor` writes the files of
+  ghostty-web beside the page, so that the page loads nothing from another
+  host (D6).
+- The home page and the sidebar link to `/demo/`.
+
+On 2026-12-11, the page ran from local checkouts of hail and usql. usql
+opened both databases, ran a query, `\dt` and a command of `-c`, and the page
+made no request to another host. The module is 74.9 MB, because the build
+links only the applets `ls` and `cat` of hail. All the applets add 16 MB.
+
+The same day, `demo/go.mod` moved to the pushed commits, usql 8f708aa and
+hail 31bb3ff, and the page built from them ran the same commands.
+
+What is left:
+
+1. A test in `test/` that opens `/demo/`, runs usql on both databases, and
+   reads the result from the terminal.
+2. usql reaches no file of the shell yet, so `\i`, `\o`, `\copy` and `\!` fail
+   in the demo (usql's W84).

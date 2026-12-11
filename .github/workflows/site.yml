@@ -31,7 +31,8 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       # The Go of go.mod also builds highlight/, which colors the code blocks
-      # in each build (D9). Its go.mod names the same version.
+      # in each build (D9), and demo/, the demo at /demo/ (W19). Their go.mod
+      # files name the same version.
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod

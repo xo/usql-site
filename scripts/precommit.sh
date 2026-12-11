@@ -20,7 +20,7 @@ step() {
 
 gofmt_clean() {
   local files
-  files=$(gofmt -l cmd internal test highlight)
+  files=$(gofmt -l cmd internal test highlight demo)
   if [ -n "$files" ]; then
     echo "gofmt would change:"
     echo "$files"
@@ -38,6 +38,8 @@ step "go vet test" go -C test vet ./...
 # go.mod (D9).
 step "go vet highlight" go -C highlight vet ./...
 step "go test highlight" go -C highlight test ./...
+step "go vet demo" go -C demo vet ./...
+step "go test demo" go -C demo test ./...
 step "node test" node --test "src/lib/*.test.mjs"
 step prettier pnpm exec prettier --check .
 step "astro check" pnpm exec astro check

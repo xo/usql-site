@@ -18,6 +18,26 @@ The site uses pnpm only. `package.json` names pnpm in `devEngines`, so npm
 refuses to install the packages or to run a script. `pnpm-lock.yaml` is the
 only lock file, and `pnpm-workspace.yaml` holds the settings of pnpm.
 
+## The demo
+
+The page at `/demo/` runs the hail shell in the browser, with usql as one of
+its commands (W19). The module `demo/` holds its program. Each build makes it
+into `public/demo/`, which git ignores:
+
+1. `go run ./cmd/mkdata`, in `demo/`, runs the scripts of `demo/data/` with
+   the sqlite3wasm driver, and writes `northwind.db` and `examples.db`.
+2. `go tool web`, which is hail's packer, builds the program for the browser
+   with Go, and writes the page, the module and the files of ghostty-web.
+   The module holds the sqlite3wasm driver of usql and no other, and the
+   applets `ls` and `cat` of hail. It is about 75 MB, and 13 MB with gzip.
+   GitHub Pages takes no file over 100 MB, and gzips the module.
+
+The build of the demo takes about a minute the first time. To skip it, set
+`USQL_SITE_NO_DEMO=1`. The link to `/demo/` then finds no page.
+
+To build the demo against a checkout of hail or of usql, put a `go.work` in
+`demo/` that uses them. git ignores it.
+
 ## Change a page
 
 The repository takes no pull requests and no issues (D10). A person without
@@ -36,7 +56,7 @@ bash scripts/precommit.sh
 
 The last line says whether the change passes. The check runs gofmt,
 `go vet`, `go test`, a `go vet` of `test/`, a `go vet` and a `go test` of
-`highlight/`, the tests of the plugins of `src/lib/`, prettier,
+`highlight/`, a `go vet` and a `go test` of `demo/`, the tests of the plugins of `src/lib/`, prettier,
 `astro check`, the build, and a check of the built pages.
 
 ## The browser test

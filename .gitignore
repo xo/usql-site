@@ -19,6 +19,13 @@
 # the recorder, when it is built with go build
 /record
 
+# the demo: the databases that demo/cmd/mkdata makes, the page that hail's
+# packer writes, and a go.work that points the demo at local checkouts
+/demo/data/*.db
+/public/demo/
+/demo/go.work
+/demo/go.work.sum
+
 # logs and environment
 pnpm-debug.log*
 .env

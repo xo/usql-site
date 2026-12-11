@@ -47,17 +47,27 @@ export default defineConfig({
       components: { Head: "./src/components/Head.astro" },
       // A link to a page that does not exist stops the build. A link to a file
       // of public/ passes. The editor at /admin/ is a directory of public/
-      // that scripts/prepare.mjs makes, so it is named here. The check cannot
+      // that scripts/prepare.mjs makes, so it is named here, and so is the
+      // demo at /demo/, which it also makes (W19). The check cannot
       // see the reference pages, which are Astro pages, so src/lib/reference.mjs
       // passes a link to one of them only when the page has its anchor.
       plugins: [
         starlightLinksValidator({
           exclude: ({ link }) =>
-            link === "/admin" || link === "/admin/" || isReferenceLink(link, referenceAnchors),
+            ["/admin", "/admin/", "/demo", "/demo/"].includes(link) ||
+            isReferenceLink(link, referenceAnchors),
         }),
       ],
       sidebar: [
-        { label: "Get started", items: [{ autogenerate: { directory: "start" } }] },
+        {
+          label: "Get started",
+          items: [
+            { autogenerate: { directory: "start" } },
+            // the demo is a page of its own, which hail's packer writes into
+            // public/demo/ (W19)
+            { label: "Try it in your browser", link: "/demo/" },
+          ],
+        },
         { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
         { label: "Recipes", items: [{ autogenerate: { directory: "recipes" } }] },
         { label: "Charts", items: [{ autogenerate: { directory: "charts" } }] },

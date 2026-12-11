@@ -48,7 +48,9 @@ add a row for it or delete it.
    that `go.mod` pins. `src/data/generated/releases.json` is made by
    `go run ./cmd/gen -releases` from the releases of usql on GitHub.
    `src/data/generated/highlight.json` is made by each build from the code
-   blocks of the pages (D9), and is not committed. Change the source, then
+   blocks of the pages (D9), and is not committed. Each build also makes
+   `public/demo/`, with hail's packer, and the databases of `demo/data/`,
+   with `demo/cmd/mkdata` (W19). Neither is committed. Change the source, then
    make the file again. For a fact of a reference page, the source is usql.
 
 2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.

@@ -14,10 +14,14 @@
 // 4. Writes src/data/generated/highlight.json: the code blocks of the pages,
 //    colored by the program highlight/ with transit (D9). See
 //    src/lib/highlight.mjs.
+// 5. Builds the demo into public/demo/ (W19): the databases, with
+//    demo/cmd/mkdata, then the page and the module, with hail's packer.
+//    USQL_SITE_NO_DEMO=1 skips the demo, for a quick build.
 //
 //   node scripts/prepare.mjs
 
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
 import { write as writeHighlight } from "../src/lib/highlight.mjs";
@@ -100,3 +104,40 @@ console.log(
   `cms: wrote public/admin/ with ${config.collections.length} collections` +
     (authURL === "" ? ", and sign-in with a token" : `, and sign-in through ${authURL}`)
 );
+
+// The demo: the hail shell with usql, in the browser (W19). The packer builds
+// the module with Go, with the tags of GOFLAGS: only the sqlite3wasm driver
+// of usql, and only the applets ls and cat of hail. Every applet of hail
+// adds 16 MB to the module, and GitHub Pages takes no file over 100 MB. -vendor writes the
+// files of ghostty-web beside the page, so that it loads nothing from another
+// host (D6).
+if (process.env.USQL_SITE_NO_DEMO === "1") {
+  console.log("demo: skipped, because USQL_SITE_NO_DEMO is 1");
+} else {
+  const demoDir = join(root, "demo");
+  const run = (args, env = {}) =>
+    execFileSync("go", ["-C", demoDir, ...args], {
+      stdio: "inherit",
+      env: { ...process.env, ...env },
+    });
+  await rm(join(root, "public", "demo"), { recursive: true, force: true });
+  run(["run", "./cmd/mkdata"]);
+  run(
+    [
+      "tool",
+      "web",
+      "-go",
+      "-vendor",
+      "-pkg",
+      ".",
+      "-session",
+      "session.json",
+      "-o",
+      join(root, "public", "demo"),
+    ],
+    {
+      GOFLAGS: "-tags=no_drivers,sqlite3wasm,applet_ls,applet_cat",
+    }
+  );
+  console.log("demo: wrote public/demo/");
+}
