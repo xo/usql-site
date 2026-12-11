@@ -107,10 +107,9 @@ console.log(
 
 // The demo: the hail shell with usql, in the browser (W19). The packer builds
 // the module with Go, with the tags of GOFLAGS: only the sqlite3wasm driver
-// of usql, and only the applets ls and cat of hail. Every applet of hail
-// adds 16 MB to the module, and GitHub Pages takes no file over 100 MB. -vendor writes the
-// files of ghostty-web beside the page, so that it loads nothing from another
-// host (D6).
+// of usql, and every applet of hail, which add 15 MB together. GitHub Pages
+// takes no file over 100 MB. -vendor writes the files of ghostty-web beside
+// the page, so that it loads nothing from another host (D6).
 if (process.env.USQL_SITE_NO_DEMO === "1") {
   console.log("demo: skipped, because USQL_SITE_NO_DEMO is 1");
 } else {
@@ -136,7 +135,7 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
       join(root, "public", "demo"),
     ],
     {
-      GOFLAGS: "-tags=no_drivers,sqlite3wasm,applet_ls,applet_cat",
+      GOFLAGS: "-tags=no_drivers,sqlite3wasm,applets",
     }
   );
   // The page of the packer names no icon, so a browser asks for

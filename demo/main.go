@@ -34,6 +34,11 @@ var data embed.FS
 // slash.
 const home = "home/user"
 
+// uid and gid are the IDs of the user of the shell, user, which hail gives
+// a page (its W136). The files of home belong to that user, so that the
+// shell and usql can write there.
+const uid, gid = 1000, 1000
+
 func main() {
 	files, err := load()
 	if err != nil {
@@ -46,12 +51,17 @@ func main() {
 // load gives each database to sqlite3wasm, which opens it by its name, as in
 // usql sq:northwind.db. It returns the files of the shell: the files of home,
 // and a copy of each database in the home directory, so that ls lists them.
+// root owns /home, and the user of the shell owns what is in it.
 func load() (*vfs.Mem, error) {
 	files := vfs.NewMem()
-	if err := files.Mkdir("home", 0o755); err != nil {
+	root, user := files.As(0, 0, nil), files.As(uid, gid, nil)
+	if err := root.Mkdir("home", 0o755); err != nil {
 		return nil, err
 	}
-	if err := files.Mkdir(home, 0o755); err != nil {
+	if err := root.Mkdir(home, 0o755); err != nil {
+		return nil, err
+	}
+	if err := vfs.Chown(root, home, uid, gid); err != nil {
 		return nil, err
 	}
 	dbs, err := fs.Glob(data, "data/*.db")
@@ -66,7 +76,7 @@ func load() (*vfs.Mem, error) {
 		if err := sqlite3wasm.Preload(path.Base(name), buf); err != nil {
 			return nil, err
 		}
-		if err := writeFile(files, path.Join(home, path.Base(name)), buf); err != nil {
+		if err := writeFile(user, path.Join(home, path.Base(name)), buf); err != nil {
 			return nil, err
 		}
 	}
@@ -78,7 +88,7 @@ func load() (*vfs.Mem, error) {
 		if err != nil {
 			return err
 		}
-		return writeFile(files, path.Join(home, name[len("home/"):]), buf)
+		return writeFile(user, path.Join(home, name[len("home/"):]), buf)
 	})
 	return files, err
 }

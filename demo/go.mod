@@ -3,9 +3,9 @@ module github.com/xo/usql-site/demo
 go 1.27.4
 
 require (
-	github.com/xo/hail v0.0.0-20261211044206-31bb3ff1155c
+	github.com/xo/hail v0.0.0-20261211204455-ddfcbbc27287
 	github.com/xo/sqlite3wasm v0.1.1
-	github.com/xo/usql v0.19.13-0.20261211105526-6015eea0fa0f
+	github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf
 )
 
 require (
@@ -21,6 +21,7 @@ require (
 	github.com/VoltDB/voltdb-client-go v1.0.19 // indirect
 	github.com/apache/arrow-go/v18 v18.9.0 // indirect
 	github.com/apache/cassandra-gocql-driver/v2 v2.2.0 // indirect
+	github.com/benhoyt/goawk v1.33.0 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/buger/jsonparser v1.6.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -119,27 +120,27 @@ require (
 	github.com/xo/oracle v0.4.4 // indirect
 	github.com/xo/ox v0.9.1 // indirect
 	github.com/xo/ox/yaml v0.2.0 // indirect
-	github.com/xo/rline v0.18.0 // indirect
-	github.com/xo/rline/config v0.2.0 // indirect
+	github.com/xo/rline v0.19.0 // indirect
+	github.com/xo/rline/config v0.3.0 // indirect
 	github.com/xo/tblfmt v0.25.1 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
-	github.com/xo/transit v0.8.2 // indirect
+	github.com/xo/transit v0.9.0 // indirect
 	github.com/xo/transit/grammars/bash v0.8.2 // indirect
-	github.com/xo/transit/grammars/clickhouse v0.8.2 // indirect
-	github.com/xo/transit/grammars/cql v0.8.2 // indirect
-	github.com/xo/transit/grammars/duckdb v0.8.2 // indirect
-	github.com/xo/transit/grammars/mysql v0.8.2 // indirect
-	github.com/xo/transit/grammars/neo4j v0.8.2 // indirect
-	github.com/xo/transit/grammars/oracle v0.8.2 // indirect
-	github.com/xo/transit/grammars/postgres v0.8.2 // indirect
-	github.com/xo/transit/grammars/sql v0.8.2 // indirect
-	github.com/xo/transit/grammars/sqlite3 v0.8.2 // indirect
-	github.com/xo/transit/grammars/sqlserver v0.8.2 // indirect
-	github.com/xo/transit/grammars/surrealdb v0.8.2 // indirect
-	github.com/xo/transit/grammars/trino v0.8.2 // indirect
-	github.com/xo/transit/grammars/usql v0.8.2 // indirect
-	github.com/xo/transit/grammars/ydb v0.8.2 // indirect
-	github.com/xo/transit/styles v0.8.2 // indirect
+	github.com/xo/transit/grammars/clickhouse v0.9.0 // indirect
+	github.com/xo/transit/grammars/cql v0.9.0 // indirect
+	github.com/xo/transit/grammars/duckdb v0.9.0 // indirect
+	github.com/xo/transit/grammars/mysql v0.9.0 // indirect
+	github.com/xo/transit/grammars/neo4j v0.9.0 // indirect
+	github.com/xo/transit/grammars/oracle v0.9.0 // indirect
+	github.com/xo/transit/grammars/postgres v0.9.0 // indirect
+	github.com/xo/transit/grammars/sql v0.9.0 // indirect
+	github.com/xo/transit/grammars/sqlite3 v0.9.0 // indirect
+	github.com/xo/transit/grammars/sqlserver v0.9.0 // indirect
+	github.com/xo/transit/grammars/surrealdb v0.9.0 // indirect
+	github.com/xo/transit/grammars/trino v0.9.0 // indirect
+	github.com/xo/transit/grammars/usql v0.9.0 // indirect
+	github.com/xo/transit/grammars/ydb v0.9.0 // indirect
+	github.com/xo/transit/styles v0.9.0 // indirect
 	github.com/xo/zuzu v0.12.2 // indirect
 	github.com/ydb-platform/ydb-go-genproto v0.0.0-20261203151458-31e18c080d07 // indirect
 	github.com/ydb-platform/ydb-go-sdk/v3 v3.159.1 // indirect

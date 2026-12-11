@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261211105526-6015eea0fa0f",
+    "usql": "v0.19.13-0.20261211203930-c291731a5eaf",
     "sections": [
         {
             "id": "general",
@@ -861,6 +861,14 @@
                     "name": "ss[+]",
                     "params": "TABLE [k]",
                     "desc": "show stats for the columns of a table",
+                    "alias": false,
+                    "deprecated": false
+                },
+                {
+                    "id": "erd",
+                    "name": "erd",
+                    "params": "[(OPTIONS)]",
+                    "desc": "draw an entity relationship diagram of the current schema",
                     "alias": false,
                     "deprecated": false
                 },

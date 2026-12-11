@@ -23,6 +23,7 @@ usql follows PostgreSQL's `psql`. If you know `psql`, you already know most of u
 - `\copy` between databases. usql's `\copy` runs a query on one database and inserts the rows into a table of another database. It does not read or write a file as the `\copy` of `psql` does.
 - `\dump` writes a database as a usql script. The script can make the database again, also on a database of another kind.
 - `\chart` draws the result of a query as a chart in a terminal that draws images. [Your first chart](/charts/first-chart/) shows how.
+- `\erd` draws an entity relationship diagram of the tables of a schema. [Entity relationship diagrams](/charts/erd/) shows how.
 - [Named connections](/guides/named-connections/), with `\cset` and the `connections:` section of `config.yaml`.
 - [Completion](/guides/line-editing/) of meta commands, SQL words and names, in a numbered menu.
 - [Syntax highlighting](/guides/syntax-highlighting/) of what you type, in the grammar of the database.

@@ -9,8 +9,9 @@ import (
 
 // usqlCommand is usql as a command of the hail shell. The shell runs it in
 // its own process in the browser, so usql takes its command line, its
-// streams, its terminal, its directory and its environment from the
-// invocation, and from nothing of the process (usql's D9).
+// streams, its terminal, its directory, its environment, its files and the
+// programs it runs from the invocation, and from nothing of the process
+// (usql's D9).
 var usqlCommand = &applet.Command{
 	Name: "usql",
 	Run:  runUsql,
@@ -29,9 +30,20 @@ func runUsql(ctx context.Context, inv *applet.Invocation) applet.Result {
 		Stderr: inv.Stderr,
 		Dir:    inv.Dir,
 		Env:    inv.Env,
+		// usql reads and writes the files of the shell, and runs its
+		// programs, such as sh for \! and nano for \e
+		Files:  shellFiles{inv},
+		Runner: shellRunner{inv},
 	}
 	if cfg.Env == nil {
 		cfg.Env = []string{}
+	}
+	// the editor of \e is nano, which the shell has, unless the
+	// environment names another
+	if _, ok := inv.Env.Lookup("EDITOR"); !ok {
+		if _, err := inv.LookPath("nano"); err == nil {
+			cfg.Env = append(cfg.Env, "EDITOR=nano")
+		}
 	}
 	// usql edits lines on the terminal only when both its input and its
 	// output are the terminal. In a pipe, it reads the standard input.

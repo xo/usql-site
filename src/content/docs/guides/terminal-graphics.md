@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-usql draws images in a terminal that can show them. `\chart` draws a chart, and usql shows its logo when an interactive session starts. usql draws images only in an interactive session at a terminal. The [README of usql](https://github.com/xo/usql#readme) says how to draw them from a script.
+usql draws images in a terminal that can show them. `\chart` draws a chart, `\erd` draws a diagram of the tables of a schema, and usql shows its logo when an interactive session starts. usql draws images only in an interactive session at a terminal. The [README of usql](https://github.com/xo/usql#readme) says how to draw them from a script.
 
 ::cast[Start usql, which shows its logo, and draw a chart of a query.]{name="terminal-graphics"}
 

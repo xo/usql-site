@@ -6,7 +6,7 @@ require (
 	github.com/creack/pty v1.1.24
 	github.com/goccy/go-yaml v1.19.2
 	github.com/xo/dburl v0.60.0
-	github.com/xo/usql v0.19.13-0.20261211105526-6015eea0fa0f
+	github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf
 	go.mitchellh.com/libghostty v0.0.0-20261123035439-5bbe1d0d0990
 )
 
@@ -22,12 +22,12 @@ require (
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
 	github.com/xo/ox v0.9.1 // indirect
-	github.com/xo/rline v0.18.0 // indirect
-	github.com/xo/rline/config v0.2.0 // indirect
+	github.com/xo/rline v0.19.0 // indirect
+	github.com/xo/rline/config v0.3.0 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
-	github.com/xo/transit v0.8.2 // indirect
-	github.com/xo/transit/grammars/usql v0.8.2 // indirect
-	github.com/xo/transit/styles v0.8.2 // indirect
+	github.com/xo/transit v0.9.0 // indirect
+	github.com/xo/transit/grammars/usql v0.9.0 // indirect
+	github.com/xo/transit/styles v0.9.0 // indirect
 	github.com/yookoala/realpath v1.0.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/sys v0.51.0 // indirect

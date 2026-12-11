@@ -99,6 +99,7 @@ A page marked "Written" is on the site. The rest are W8.
 | Save a chart to a file       | Written. `file=`, which needs no terminal graphics                         |
 | Charts in a script           | Written. `\i`, `-f`, and why `-f` draws no chart in the terminal           |
 | Charts from a Vega-Lite file | Written. `spec=`, the charts directory and the data, with two charts (W6)  |
+| Entity relationship diagrams | Written. `\erd`, PNG and SVG files, Mermaid and DOT, the source (W20)      |
 | Gallery                      | Written. Every chart of the pages above, each with the query that makes it |
 
 The player of the recordings draws text and no images, so a chart page shows

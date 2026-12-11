@@ -367,7 +367,59 @@ runs a query and `\dt` on `northwind.db`, quits, and runs usql with `-c` on
 for `/favicon.ico` and logged an error. `scripts/prepare.mjs` now gives the
 page the icon of the site.
 
+On 2026-12-12, the maintainer said that the demo felt completely broken.
+`id`, `whoami` and `which` were not found, the files showed the owner -1,
+and in usql `\!`, `\cd`, `\o FILE` and `\w` failed. These changed:
+
+- The build links every applet of hail, with the tag `applets`. The module
+  is 58.4 MB, against 43.2 MB with only `ls` and `cat`, both stripped.
+- hail gives the page the files of a Linux system and the user `user`
+  (hail's W135 and W136). `demo/main.go` writes `/home/user` and its files
+  as that user, so that the shell and usql can write there.
+- `demo/system.go` gives usql the files and the runner of the shell, through
+  the fields `Files` and `Runner` of `cli.Config` (usql's W94). `\e` uses
+  `nano` unless `EDITOR` names another editor.
+
+In the page, built from the local checkouts of usql and of hail at 6b5b27d,
+`id` named the user, `\cd`, `\o FILE`, `\w`, `\i`, `\! ls`, a backtick and
+`\o | tr` worked, and usql wrote `~/.config/usql` at its first start. `\e`
+opened nano, and usql read the file back after nano saved it.
+
+The same day, `demo/go.mod` moved to the pushed commits, usql c291731 and
+hail ddfcbbc, and the page built from them ran the same commands. In hail
+6b5b27d and before, some keys went to usql while nano ran under `\e`. hail
+29ad6d0 gives the keys of the console only to the newest program that reads
+them, so nano gets every key, and usql reads again after nano exits.
+
 What is left:
 
-1. usql reaches no file of the shell yet, so `\i`, `\o`, `\copy` and `\!` fail
-   in the demo (usql's W84).
+1. The history file of usql and its pager use the process, so the history
+   stays in memory and the pager does not start (usql's W94).
+
+## W20. A page for `\erd`: Done
+
+usql c291731 added `\erd`, which draws an entity relationship diagram of the
+tables of a schema with zuzu, the renderer of `\chart` (usql's W95). The page
+`charts/erd.md` shows it on a SQLite database of a library with four tables.
+The recording `erd` draws the diagram in the terminal in Mermaid and in DOT,
+writes `library.png`, `library.svg` and `library-dot.svg`, and prints the
+Mermaid source. The page shows the three files from `public/charts/erd/`, and
+links to `/reference/commands/#erd` for the options. The diagram of Northwind
+has 13 tables and is 1690 pixels wide, so its text is too small to read in
+the column of a page.
+
+In the same change:
+
+- `go.mod` and `recordings/usql-version` name usql c291731. The reference
+  data is generated again, and lists `\erd`.
+- Every recording is made again with c291731.
+- The home page, "Coming from psql" and "Terminal graphics" name `\erd`.
+
+The page does not say what `size=WxH` gives. In c291731, it scales a PNG
+image to fit and keeps its shape, and it does not change an SVG file. The
+next commit of usql makes the image or the SVG file exactly WxH. The page
+says only that `size` works as for `\chart`.
+
+In c291731, `\erd schema=NAME` with a schema that does not exist prints no
+error. It writes an empty image of 16 by 16 pixels. The page does not show
+it, and usql was not asked yet.
