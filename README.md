@@ -26,8 +26,9 @@ and no issues. Suggest a change in its discussions (D10).
 
 ## Run it
 
-You need Node.js 22.23.4 or later, pnpm 12.26.0 and Go. The build runs Go to
-color the code blocks with transit. The recordings also need CMake, Zig and
+You need Node.js 22.23.4 or later, pnpm and Go. Any pnpm works: it downloads
+and runs pnpm 12.26.0, the version that `package.json` pins. The build runs Go
+to color the code blocks with transit. The recordings also need CMake, Zig and
 a C compiler. The site uses pnpm only, and npm refuses to install it.
 
 ```bash

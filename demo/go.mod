@@ -3,7 +3,7 @@ module github.com/xo/usql-site/demo
 go 1.27.4
 
 require (
-	github.com/xo/hail v0.0.0-20261211204455-ddfcbbc27287
+	github.com/xo/hail v0.1.0
 	github.com/xo/sqlite3wasm v0.1.1
 	github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf
 )

@@ -2,12 +2,13 @@
 
 ## Setup
 
-You need Node.js 22.23.4 or later, pnpm 12.26.0, and Go for the build, the
-local check, the recordings and `cmd/gen`. The Go version is the one that
-`go.mod` names. The build runs the Go module `highlight/`, which colors the
-code blocks with transit (D9). The recordings also need CMake, Zig and a C
-compiler, because `scripts/record.sh` builds libghostty-vt for the recorder
-(docs/RECORDING.md).
+You need Node.js 22.23.4 or later, pnpm, and Go for the build, the local
+check, the recordings and `cmd/gen`. Any pnpm works: it downloads and runs
+pnpm 12.26.0, the version that `package.json` pins. The Go version is the
+one that `go.mod` names. The build runs the Go module `highlight/`, which
+colors the code blocks with transit (D9). The recordings also need CMake,
+Zig and a C compiler, because `scripts/record.sh` builds libghostty-vt for
+the recorder (docs/RECORDING.md).
 
 ```bash
 pnpm install
