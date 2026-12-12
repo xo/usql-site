@@ -1,22 +1,33 @@
 Welcome to the demo of usql.
 
 This is the hail shell, a bash shell in Go, with usql as one of its
-commands. Both run in your browser, in WebAssembly. usql has one driver
-here, SQLite, and two databases:
+commands. Both run in your browser, in WebAssembly. usql has two drivers
+here, SQLite and DuckDB, and two SQLite databases:
 
   northwind.db  Microsoft's Northwind sample: customers, orders, products
   examples.db   the authors and books of the examples of usql.app
 
 Try these:
 
-  usql sq:northwind.db
+  usql northwind.db
   \dt
   select company_name, city from customers where country = 'Germany';
   \d orders
   \q
 
-  usql sq:examples.db -c 'select * from books'
+  usql examples.db -c 'select * from books'
 
-A change to a database lasts until usql exits. The files live in memory,
-and end when you close the page. \i, \o, \copy and \! do not work here
-yet.
+Dump a SQLite database into a new DuckDB file:
+
+  usql examples.db
+  \dump -target duckdb examples.sql
+  \c dk:books.duckdb
+  \i examples.sql
+  select * from books;
+  \q
+
+  ls -l books.duckdb
+
+The page fetches SQLite or DuckDB when usql first opens a database of it.
+A change reaches the file when usql closes the database. The files live in
+memory, and end when you close the page.

@@ -3,9 +3,10 @@ module github.com/xo/usql-site/demo
 go 1.27.4
 
 require (
+	github.com/xo/duckdbwasm v0.2.0
 	github.com/xo/hail v0.1.1
-	github.com/xo/sqlite3wasm v0.1.1
-	github.com/xo/usql v0.19.13-0.20261212010649-1128b3c3e679
+	github.com/xo/sqlite3wasm v0.2.0
+	github.com/xo/usql v0.19.13-0.20261212031434-2a77f5a65bae
 )
 
 require (
@@ -108,8 +109,7 @@ require (
 	github.com/xo/dbfwd v0.3.3 // indirect
 	github.com/xo/dbimp v0.26.2 // indirect
 	github.com/xo/dbmeta v0.54.1 // indirect
-	github.com/xo/dburl v0.60.0 // indirect
-	github.com/xo/duckdbwasm v0.1.0 // indirect
+	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
 	github.com/xo/magic v0.10.3 // indirect

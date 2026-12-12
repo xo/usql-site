@@ -391,10 +391,58 @@ hail ddfcbbc, and the page built from them ran the same commands. In hail
 29ad6d0 gives the keys of the console only to the newest program that reads
 them, so nano gets every key, and usql reads again after nano exits.
 
+On 2026-12-12, the maintainer asked for DuckDB in the demo, so that a dump
+goes from one database to another in the browser. The build adds the tag
+`duckdbwasm`. With DuckDB embedded, the module was 94.9 MB, and GitHub Pages
+takes no file over 100 MB. The maintainer then asked that each driver fetch
+its module when usql first opens a database of it, and that a path with no
+scheme open a file of the shell. These changed:
+
+- sqlite3wasm v0.2.0 and duckdbwasm v0.2.0 fetch their module in the
+  browser, and check it against a SHA-256 that they hold (sqlite3wasm's D10
+  and duckdbwasm's D12). `scripts/prepare.mjs` copies `sqlite3.wasm` and
+  `duckdb.wasm` from the Go modules beside the page. The module of the demo
+  is 56.3 MB.
+- `demo/main.go` gives both drivers a loader and a saver over the files of
+  the shell (sqlite3wasm's D11 and duckdbwasm's D13), in place of a preload.
+  A database starts from its file, and a change reaches the file when usql
+  closes the database. A DuckDB database is a file too.
+- usql gives dburl its files and its directory (dburl v0.61.0, its D81). A
+  path such as `northwind.db` opens the file of the shell, and the URL holds
+  its absolute path, so the prompt shows `sq:/home/user/northwind.db=>`.
+
+In the page, built from a local usql with these changes, `main.wasm` loaded
+with the page, `sqlite3.wasm` at the first open of SQLite, and `duckdb.wasm`
+only at `\c dk:`. `usql northwind.db`, `./examples.db` and
+`/home/user/examples.db` opened. An insert into `examples.db` was there in
+the next usql, and `sq:new.db` made a file. `\dump -target duckdb` of
+`examples.db`, then `\c dk:books.duckdb` and `\i`, wrote `books.duckdb`, and
+`usql books.duckdb` read its 4 books.
+
+The maintainer then asked that the page fetch the modules before a person
+opens a database, so that the first open does not wait. `scripts/prepare.mjs`
+adds a `<link rel="prefetch">` for `sqlite3.wasm` and `duckdb.wasm` to the
+page. A driver fetches its module from the worker that runs Go, which cannot
+use the preloads of the page, but the prefetch leaves the module in the cache
+of the browser, where the fetch of the worker finds it. In the browser test,
+the server sent each module once, before usql opened a database. After that,
+the first open of SQLite took 76 ms and the first open of DuckDB 375 ms. In
+the browser pane of the Claude app, `duckdb.wasm` was sent a second time,
+because the cache of the pane did not keep 37 MB. Each person who opens the
+demo now downloads both modules, 38.8 MB before compression.
+
+A dump of `northwind.db` to DuckDB stops, because dbmeta v0.54.1 has no
+DuckDB type for a SQLite `numeric` with no precision, nor for the columns of
+the view `sales_by_country`. With `-allow-lossy -allow-text`, the dump
+writes those columns as `VARCHAR`, and the load works. dbmeta has the report.
+
 What is left:
 
 1. The history file of usql and its pager use the process, so the history
    stays in memory and the pager does not start (usql's W94).
+2. A dump of `northwind.db` to DuckDB needs `-allow-lossy -allow-text`
+   until dbmeta maps a SQLite `numeric` with no precision and the columns of
+   a view.
 
 ## W20. A page for `\erd`: Done
 

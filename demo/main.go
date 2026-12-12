@@ -1,7 +1,9 @@
 // Command demo is the demo of usql.app: the hail shell, in a browser, with
-// usql as one of its commands (usql's D9). usql has the sqlite3wasm driver
-// and no other, and two databases that the program holds: Northwind and the
-// examples of the site.
+// usql as one of its commands (usql's D9). usql has the drivers sqlite3wasm
+// and duckdbwasm and no other, and two SQLite databases that the program
+// holds: Northwind and the examples of the site. Each driver opens a file of
+// the shell, and fetches its module beside the page when usql first opens a
+// database of it.
 //
 // The page that runs it comes from hail's packer, which builds this package
 // for GOOS=js with Go. In another build, the program runs hail with the
@@ -12,12 +14,16 @@
 package main
 
 import (
+	"context"
 	"embed"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path"
+	"strings"
 
+	"github.com/xo/duckdbwasm"
 	"github.com/xo/hail/app"
 	"github.com/xo/hail/vfs"
 	"github.com/xo/sqlite3wasm"
@@ -45,13 +51,43 @@ func main() {
 		fmt.Fprintln(os.Stderr, "demo:", err)
 		os.Exit(1)
 	}
+	// both drivers start a database from the file of the shell that usql
+	// names, and write it back when usql closes it, as the user of the
+	// shell. usql names the file by its absolute path, such as
+	// /home/user/northwind.db, which dburl makes from the directory of usql
+	user := files.As(uid, gid, nil)
+	sqlite3wasm.SetLoader(loader(user))
+	sqlite3wasm.SetSaver(saver(user))
+	duckdbwasm.SetLoader(loader(user))
+	duckdbwasm.SetSaver(saver(user))
 	app.Main(app.WithApplets(usqlCommand), app.WithFiles(files))
 }
 
-// load gives each database to sqlite3wasm, which opens it by its name, as in
-// usql sq:northwind.db. It returns the files of the shell: the files of home,
-// and a copy of each database in the home directory, so that ls lists them.
-// root owns /home, and the user of the shell owns what is in it.
+// loader returns the loader of a driver, which reads the file name of files.
+// A file that does not exist starts an empty database, which the saver then
+// writes.
+func loader(files *vfs.Mem) func(ctx context.Context, name string) ([]byte, error) {
+	return func(_ context.Context, name string) ([]byte, error) {
+		buf, err := fs.ReadFile(files, strings.TrimPrefix(name, "/"))
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil, nil
+		}
+		return buf, err
+	}
+}
+
+// saver returns the saver of a driver, which writes data into the file name
+// of files.
+func saver(files *vfs.Mem) func(ctx context.Context, name string, data []byte) error {
+	return func(_ context.Context, name string, data []byte) error {
+		return writeFile(files, strings.TrimPrefix(name, "/"), data)
+	}
+}
+
+// load returns the files of the shell: the files of home, and a copy of each
+// database in the home directory, which usql opens as in
+// usql sq:northwind.db. root owns /home, and the user of the shell owns what
+// is in it.
 func load() (*vfs.Mem, error) {
 	files := vfs.NewMem()
 	root, user := files.As(0, 0, nil), files.As(uid, gid, nil)
@@ -71,9 +107,6 @@ func load() (*vfs.Mem, error) {
 	for _, name := range dbs {
 		buf, err := data.ReadFile(name)
 		if err != nil {
-			return nil, err
-		}
-		if err := sqlite3wasm.Preload(path.Base(name), buf); err != nil {
 			return nil, err
 		}
 		if err := writeFile(user, path.Join(home, path.Base(name)), buf); err != nil {

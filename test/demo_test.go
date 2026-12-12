@@ -10,10 +10,13 @@ import (
 )
 
 // The prompts of the demo. hail ends its prompt with "$ ", and usql names
-// the database in its prompt.
+// the database in its prompt, by the absolute path that dburl gives a file
+// of the shell.
 var (
 	shellPrompt     = regexp.MustCompile(`(?m)^hail-[^\n]*\$$`)
-	northwindPrompt = regexp.MustCompile(`(?m)^sq:northwind\.db=>$`)
+	northwindPrompt = regexp.MustCompile(`(?m)^sq:/home/user/northwind\.db=>$`)
+	examplesPrompt  = regexp.MustCompile(`(?m)^sq:/home/user/examples\.db=>$`)
+	duckdbPrompt    = regexp.MustCompile(`(?m)^dk:/home/user/books\.duckdb=>$`)
 )
 
 // demoJS returns the lines of the buffer of the terminal of the demo, with
@@ -37,8 +40,20 @@ func testDemo(p *tab) {
 	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector("#terminal")`))); err != nil {
 		p.t.Fatalf("clicking the terminal: %v", err)
 	}
+	// nothing opened a database yet, so only the prefetch of the page can
+	// ask for the module of a driver
+	for _, file := range []string{"sqlite3.wasm", "duckdb.wasm"} {
+		deadline := time.Now().Add(30 * time.Second)
+		for wasmSent.get("/demo/"+file) == 0 {
+			if time.Now().After(deadline) {
+				p.t.Fatalf("the page did not prefetch %s in 30s", file)
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
+	}
 
-	n := p.typeLine("usql sq:northwind.db")
+	// a path that names no driver opens the file of the shell
+	n := p.typeLine("usql northwind.db")
 	n = p.waitDemo("usql opens northwind.db", 30*time.Second, n, northwindPrompt)
 
 	n = p.typeLine("select count(*) from orders;")
@@ -51,7 +66,7 @@ func testDemo(p *tab) {
 	n = p.typeLine(`\q`)
 	n = p.waitDemo(`\q`, 30*time.Second, n, shellPrompt)
 
-	n = p.typeLine("usql sq:examples.db -c 'select title from books order by book_id'")
+	n = p.typeLine("usql ./examples.db -c 'select title from books order by book_id'")
 	out := p.waitDemo("usql -c on examples.db", 30*time.Second, n, regexp.MustCompile(`(?m)^\(4 rows\)$`))
 	books := p.demoText()[n:out]
 	for _, title := range []string{"Foundation", "I, Robot", "Carrie", "Cujo"} {
@@ -59,7 +74,36 @@ func testDemo(p *tab) {
 			p.t.Errorf("the books of examples.db do not include %q", title)
 		}
 	}
-	p.waitDemo("the shell prompt after usql -c", 30*time.Second, out, shellPrompt)
+	n = p.waitDemo("the shell prompt after usql -c", 30*time.Second, out, shellPrompt)
+
+	// A dump of examples.db loads into a new DuckDB file, which DuckDB
+	// writes into the files of the shell when usql closes it.
+	n = p.typeLine("usql sq:examples.db")
+	n = p.waitDemo("usql opens examples.db", 30*time.Second, n, examplesPrompt)
+	n = p.typeLine(`\dump -target duckdb examples.sql`)
+	n = p.waitDemo(`\dump -target duckdb`, 30*time.Second, n, examplesPrompt)
+	n = p.typeLine(`\c dk:books.duckdb`)
+	n = p.waitDemo(`\c dk:books.duckdb`, 60*time.Second, n, duckdbPrompt)
+	n = p.typeLine(`\i examples.sql`)
+	n = p.waitDemo(`\i examples.sql`, 30*time.Second, n, regexp.MustCompile(`(?m)^INSERT 4$`))
+	n = p.waitDemo(`the prompt after \i`, 30*time.Second, n, duckdbPrompt)
+	n = p.typeLine("select title from books order by book_id;")
+	out = p.waitDemo("the books in DuckDB", 30*time.Second, n, regexp.MustCompile(`(?m)^\(4 rows\)$`))
+	if books := p.demoText()[n:out]; !strings.Contains(books, "Foundation") || strings.Contains(books, "error") {
+		p.t.Errorf("the books in DuckDB are not those of examples.db:\n%s", books)
+	}
+	n = p.typeLine(`\q`)
+	n = p.waitDemo(`\q of DuckDB`, 30*time.Second, n, shellPrompt)
+	n = p.typeLine("usql books.duckdb -c 'select count(*) from books'")
+	n = p.waitDemo("usql -c on books.duckdb", 60*time.Second, n, regexp.MustCompile(`(?m)^\s+4\n\(1 row\)$`))
+	p.waitDemo("the shell prompt after books.duckdb", 30*time.Second, n, shellPrompt)
+	// the page prefetched the module of each driver, and the driver got it
+	// from the cache of the browser, so the server sent each one once
+	for _, file := range []string{"sqlite3.wasm", "duckdb.wasm"} {
+		if got := wasmSent.get("/demo/" + file); got != 1 {
+			p.t.Errorf("the server sent %s %d times, want once, by the prefetch of the page", file, got)
+		}
+	}
 	p.checkClean()
 }
 

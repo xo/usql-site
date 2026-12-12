@@ -106,10 +106,13 @@ console.log(
 );
 
 // The demo: the hail shell with usql, in the browser (W19). The packer builds
-// the module with Go, with the tags of GOFLAGS: only the sqlite3wasm driver
-// of usql, and every applet of hail, which add 15 MB together. GitHub Pages
-// takes no file over 100 MB. -vendor writes the files of ghostty-web beside
-// the page, so that it loads nothing from another host (D6).
+// the module with Go, with the tags of GOFLAGS: only the drivers sqlite3wasm
+// and duckdbwasm of usql, and every applet of hail. GitHub Pages takes no
+// file over 100 MB. -vendor writes the files of ghostty-web beside the page,
+// so that it loads nothing from another host (D6). The module of each
+// driver, SQLite and DuckDB, goes beside the page too, from the Go module of
+// the driver. The driver fetches it when usql first opens a database of it,
+// and checks it against the SHA-256 that the driver holds.
 if (process.env.USQL_SITE_NO_DEMO === "1") {
   console.log("demo: skipped, because USQL_SITE_NO_DEMO is 1");
 } else {
@@ -135,18 +138,34 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
       join(root, "public", "demo"),
     ],
     {
-      GOFLAGS: "-tags=no_drivers,sqlite3wasm,applets",
+      GOFLAGS: "-tags=no_drivers,sqlite3wasm,duckdbwasm,applets",
     }
   );
+  const modules = [
+    ["github.com/xo/sqlite3wasm", "sqlite3.wasm"],
+    ["github.com/xo/duckdbwasm", "duckdb.wasm"],
+  ];
+  for (const [mod, file] of modules) {
+    const dir = execFileSync("go", ["-C", demoDir, "list", "-m", "-f", "{{.Dir}}", mod], {
+      encoding: "utf8",
+    }).trim();
+    await cp(join(dir, "wasm", file), join(root, "public", "demo", file));
+  }
   // The page of the packer names no icon, so a browser asks for
   // /favicon.ico, which the site does not have. The page gets the icon of
-  // the site.
+  // the site. The page also asks the browser to prefetch the module of each
+  // driver, SQLite first, while the person reads the page. The driver
+  // fetches its module from the worker that runs Go, which cannot use the
+  // preloads of the page, but it gets the copy that the prefetch left in
+  // the cache of the browser. So the first open of a database does not wait
+  // for the download.
   const page = join(root, "public", "demo", "index.html");
   const html = await readFile(page, "utf8");
   if (!html.includes("</head>")) throw new Error("demo: index.html has no </head>");
-  await writeFile(
-    page,
-    html.replace("</head>", '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n</head>')
-  );
+  const links = [
+    '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    ...modules.map(([, file]) => `<link rel="prefetch" href="${file}">`),
+  ];
+  await writeFile(page, html.replace("</head>", links.join("\n") + "\n</head>"));
   console.log("demo: wrote public/demo/");
 }

@@ -438,18 +438,65 @@ func buildSite(t *testing.T) string {
 	return dist
 }
 
-// serve serves the folder dir, and returns its address.
+// serve serves the folder dir, and returns its address. It counts each
+// module that it sends whole, in wasmSent.
 func serve(t *testing.T, dir string) string {
 	t.Helper()
 	files := http.FileServer(http.Dir(dir))
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if filepath.Ext(r.URL.Path) == ".wasm" {
-			w.Header().Set("Content-Type", "application/wasm")
+		if filepath.Ext(r.URL.Path) != ".wasm" {
+			files.ServeHTTP(w, r)
+			return
 		}
-		files.ServeHTTP(w, r)
+		w.Header().Set("Content-Type", "application/wasm")
+		sw := &statusWriter{ResponseWriter: w, status: http.StatusOK}
+		files.ServeHTTP(sw, r)
+		if sw.status == http.StatusOK {
+			wasmSent.add(r.URL.Path)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	return srv.URL
+}
+
+// wasmSent counts the modules that serve sent whole, by path. A module that
+// the browser had in its cache, and that the server answered with 304, does
+// not count.
+var wasmSent sentCounts
+
+// sentCounts counts the responses for each path.
+type sentCounts struct {
+	mu sync.Mutex
+	m  map[string]int
+}
+
+// add counts one response for path.
+func (c *sentCounts) add(path string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.m == nil {
+		c.m = make(map[string]int)
+	}
+	c.m[path]++
+}
+
+// get returns the number of responses for path.
+func (c *sentCounts) get(path string) int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.m[path]
+}
+
+// statusWriter records the status of a response.
+type statusWriter struct {
+	http.ResponseWriter
+	status int
+}
+
+// WriteHeader satisfies http.ResponseWriter.
+func (w *statusWriter) WriteHeader(status int) {
+	w.status = status
+	w.ResponseWriter.WriteHeader(status)
 }
 
 // tab is a tab of Chrome, and what it saw.

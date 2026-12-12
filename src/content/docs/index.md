@@ -30,7 +30,7 @@ usql opens a database from a URL, such as `pg://user@host/db` or `my://localhost
 
 ## Learn usql
 
-1. [Try usql in your browser](/demo/), with no install. The demo runs usql with SQLite and two sample databases.
+1. [Try usql in your browser](/demo/), with no install. The demo runs usql with SQLite, DuckDB and two sample databases.
 2. [Install usql](/start/install/).
 3. Take the [first steps](/start/first-steps/).
 4. If you know psql, read [Coming from psql](/start/coming-from-psql/).
