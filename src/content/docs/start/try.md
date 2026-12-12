@@ -16,6 +16,7 @@ This page runs usql in your browser, in WebAssembly, inside the hail shell. Pres
 - The home folder holds two SQLite databases. `northwind.db` is Microsoft's Northwind sample, with customers, orders and products. `examples.db` holds the authors and the books of the examples of this site.
 - usql opens a file by its name, such as `usql northwind.db`, as it does on your computer.
 - The files live in memory, and they end when you leave the page. Nothing goes to a server. A change to a database reaches its file when usql closes the database.
+- `z` jumps to a folder that you used before. Type `cd /tmp`, then `cd`, then `z tm`.
 - Ctrl-C interrupts the command that runs. When the shell ends, press a key for a new one.
 
 You can also [open the shell in the whole window](/demo/).

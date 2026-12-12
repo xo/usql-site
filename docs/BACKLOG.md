@@ -447,6 +447,12 @@ The home page and the sidebar link to it. `/demo/` stays, for the shell in
 the whole window. The browser test presses the button, runs the commands of
 the demo, and checks that the server sent each of the three modules once.
 
+The same day, the demo moved to hail v0.1.3, which requires ox v0.10.2. The
+shell of the page reads `~/.config/hail/config.yaml` from the files of the
+page, and writes one with `z: true` when the folder does not exist. So `z`
+works in the demo: after `cd /tmp` and `cd`, `z tm` went to `/tmp`. usql's
+tests passed with ox v0.10.2.
+
 What is left:
 
 1. The history file of usql and its pager use the process, so the history

@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/xo/duckdbwasm v0.2.0
-	github.com/xo/hail v0.1.2
+	github.com/xo/hail v0.1.3
 	github.com/xo/sqlite3wasm v0.2.0
 	github.com/xo/usql v0.19.13-0.20261212064514-4c0bd76e6871
 )
@@ -118,7 +118,7 @@ require (
 	github.com/xo/odbc v0.4.2 // indirect
 	github.com/xo/okage v0.26.1 // indirect
 	github.com/xo/oracle v0.4.4 // indirect
-	github.com/xo/ox v0.9.1 // indirect
+	github.com/xo/ox v0.10.2 // indirect
 	github.com/xo/ox/yaml v0.2.0 // indirect
 	github.com/xo/rline v0.19.0 // indirect
 	github.com/xo/rline/config v0.3.0 // indirect
