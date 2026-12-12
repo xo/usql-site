@@ -45,7 +45,10 @@ step "go vet demo" go -C demo vet ./...
 step "go test demo" go -C demo test ./...
 step "node test" node --test "src/lib/*.test.mjs"
 step prettier pnpm exec prettier --check .
-step "astro check" pnpm exec astro check
+# astro check renders the pages before the build makes the demo in
+# public/demo/, so it skips the check of the demo that src/lib/terminal.mjs
+# makes. The build makes the demo first, and that check runs then.
+step "astro check" env USQL_SITE_NO_DEMO=1 pnpm exec astro check
 step build pnpm --silent run build
 step "third-party loads" node scripts/check-dist.mjs
 
