@@ -6,7 +6,7 @@ require (
 	github.com/creack/pty v1.1.24
 	github.com/goccy/go-yaml v1.19.2
 	github.com/xo/dburl v0.60.0
-	github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf
+	github.com/xo/usql v0.19.13-0.20261212010649-1128b3c3e679
 	go.mitchellh.com/libghostty v0.0.0-20261123035439-5bbe1d0d0990
 )
 

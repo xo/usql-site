@@ -415,11 +415,19 @@ In the same change:
 - Every recording is made again with c291731.
 - The home page, "Coming from psql" and "Terminal graphics" name `\erd`.
 
-The page does not say what `size=WxH` gives. In c291731, it scales a PNG
-image to fit and keeps its shape, and it does not change an SVG file. The
-next commit of usql makes the image or the SVG file exactly WxH. The page
+The page does not say what `size=WxH` gives. In c291731, it scaled a PNG
+image to fit and kept its shape, and it did not change an SVG file. Fixed in
+usql 4f674a1, which gives an image or an SVG file of exactly WxH. The page
 says only that `size` works as for `\chart`.
 
-In c291731, `\erd schema=NAME` with a schema that does not exist prints no
-error. It writes an empty image of 16 by 16 pixels. The page does not show
-it, and usql was not asked yet.
+In c291731, `\erd schema=NAME` with a schema that does not exist printed no
+error, and wrote an empty image of 16 by 16 pixels. Fixed in usql 268c549.
+`\erd` now stops with `no schema "NAME"`, or with `schema "NAME" has no
+tables`, and the page says so.
+
+Then the site moved to usql 1128b3c:
+
+- `go.mod`, `demo/go.mod` and `recordings/usql-version` name usql 1128b3c,
+  which requires zuzu v0.13.0. The reference data is generated again, and
+  only the version of usql changes.
+- Every recording is made again with 1128b3c.

@@ -38,8 +38,8 @@ github.com/xo/transit/grammars/usql v0.9.0 h1:vzaFkqyM6h/W2kR2Q3E2w/W6hJ4tzUKO8r
 github.com/xo/transit/grammars/usql v0.9.0/go.mod h1:AEHJkmVaSfrNg426bJDWRJJ+6eL/RGjbHoB/YGS8Snk=
 github.com/xo/transit/styles v0.9.0 h1:WRHRW40uVH4I+nTC853CQY4ZDBjPeqTk5Xq3rYdHHEI=
 github.com/xo/transit/styles v0.9.0/go.mod h1:VSvOlIHSFF048RVnU7zEGYO5TbgPt4d4IwGYqTa0C6g=
-github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf h1:EY214meHyPwHGSDJbDxdrDl+Aduk4VPtj75HCVQQhNI=
-github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf/go.mod h1:i1grjccTFQhEYgZWAQ3guCTjEIu4WR2G/jTYTg2KTH8=
+github.com/xo/usql v0.19.13-0.20261212010649-1128b3c3e679 h1:8iHFbFg/ejWd90vwKD2AGY024AkY36N29wICaaNgM4Y=
+github.com/xo/usql v0.19.13-0.20261212010649-1128b3c3e679/go.mod h1:RnV87yYV7szz+5D11B4N2DxDw05yQkZbySSI544U74s=
 github.com/yookoala/realpath v1.0.0 h1:7OA9pj4FZd+oZDsyvXWQvjn5oBdcHRTV44PpdMSuImQ=
 github.com/yookoala/realpath v1.0.0/go.mod h1:gJJMA9wuX7AcqLy1+ffPatSCySA1FQ2S8Ya9AIoYBpE=
 go.mitchellh.com/libghostty v0.0.0-20261123035439-5bbe1d0d0990 h1:57SpZxDYJUkyNiNLLTMitUQ3mETo8dzYdDx/KTJao5c=

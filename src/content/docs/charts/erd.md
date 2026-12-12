@@ -27,7 +27,7 @@ usql library.db
 
 `PK` marks a column of the primary key, and `FK` marks a column of a foreign key. The end of a line shows how many rows of each table it joins. In the diagram, an author has zero or more books, and each book has one author.
 
-To draw the tables of another schema, name it with `schema`, as in `\erd schema=sales`.
+To draw the tables of another schema, name it with `schema`, as in `\erd schema=sales`. If the schema does not exist, or has no tables, `\erd` stops with an error, such as `\erd: no schema "sales"`.
 
 ## Save the diagram to a file
 

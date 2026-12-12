@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/xo/hail v0.1.0
 	github.com/xo/sqlite3wasm v0.1.1
-	github.com/xo/usql v0.19.13-0.20261211203930-c291731a5eaf
+	github.com/xo/usql v0.19.13-0.20261212010649-1128b3c3e679
 )
 
 require (
@@ -141,7 +141,7 @@ require (
 	github.com/xo/transit/grammars/usql v0.9.0 // indirect
 	github.com/xo/transit/grammars/ydb v0.9.0 // indirect
 	github.com/xo/transit/styles v0.9.0 // indirect
-	github.com/xo/zuzu v0.12.2 // indirect
+	github.com/xo/zuzu v0.13.0 // indirect
 	github.com/ydb-platform/ydb-go-genproto v0.0.0-20261203151458-31e18c080d07 // indirect
 	github.com/ydb-platform/ydb-go-sdk/v3 v3.159.1 // indirect
 	github.com/yookoala/realpath v1.0.0 // indirect
