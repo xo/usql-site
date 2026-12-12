@@ -2,7 +2,7 @@
 title: Get help
 description: The help that usql prints, and where to ask a question.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 usql prints help about its own commands at the prompt and on the command line. For a question that the help does not answer, ask on GitHub.

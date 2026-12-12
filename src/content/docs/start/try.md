@@ -1,0 +1,60 @@
+---
+title: Try usql in your browser
+description: Run usql in your browser, with SQLite, DuckDB and two sample databases, and nothing to install.
+sidebar:
+  order: 2
+---
+
+This page runs usql in your browser, in WebAssembly, inside the hail shell. Press the button to start it. The page downloads usql while you read, so it starts at once.
+
+::terminal[Run usql in your browser]
+
+## What runs here
+
+- The shell is hail, a bash shell written in Go. usql is one of its commands, and so are `ls`, `cat`, `grep` and the other commands of hail.
+- usql has two drivers here, SQLite and DuckDB. Each opens a file of the shell.
+- The home folder holds two SQLite databases. `northwind.db` is Microsoft's Northwind sample, with customers, orders and products. `examples.db` holds the authors and the books of the examples of this site.
+- usql opens a file by its name, such as `usql northwind.db`, as it does on your computer.
+- The files live in memory, and they end when you leave the page. Nothing goes to a server. A change to a database reaches its file when usql closes the database.
+- Ctrl-C interrupts the command that runs. When the shell ends, press a key for a new one.
+
+You can also [open the shell in the whole window](/demo/).
+
+## Try these
+
+Open Northwind, list its tables, and run a query:
+
+```sh
+usql northwind.db
+```
+
+```sql
+\dt
+select company_name, city from customers where country = 'Germany';
+\d orders
+\q
+```
+
+Run one query and go back to the shell:
+
+```sh
+usql examples.db -c 'select * from books'
+```
+
+Dump a SQLite database into a new DuckDB file, and read it back:
+
+```sh
+usql examples.db
+```
+
+```sql
+\dump -target duckdb examples.sql
+\c dk:books.duckdb
+\i examples.sql
+select * from books;
+\q
+```
+
+```sh
+ls -l books.duckdb
+```

@@ -2,7 +2,7 @@
 title: First steps
 description: Open a database, list its tables, run a query, change the output format and draw a chart.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 This page follows the recording below. It uses a SQLite file, so you need no database server.

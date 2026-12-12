@@ -22,34 +22,49 @@ var (
 // demoJS returns the lines of the buffer of the terminal of the demo, with
 // no spaces at the end of a line. It leaves out the blank lines at the end,
 // which are the rows of the screen that nothing wrote yet. So the text
-// before a command is the start of the text after it.
+// before a command is the start of the text after it. The terminal of a
+// page of the site is window.usqlTerminal, and that of the packer's page at
+// /demo/ is window.hail.
 const demoJS = `(() => {
-	if (!window.hail) return "";
-	const b = hail.term.buffer.active, out = [];
+	const term = window.usqlTerminal?.term ?? window.hail?.term;
+	if (!term) return "";
+	const b = term.buffer.active, out = [];
 	for (let i = 0; i < b.length; i++) out.push(b.getLine(i).translateToString(true));
 	return out.join("\n").replace(/\n+$/, "");
 })()`
 
-// testDemo opens the demo at /demo/, and types into its terminal as a
-// person does. It runs usql on both databases of the demo, and reads each
-// result from the buffer of the terminal.
+// demoModules are the modules of the demo: the shell with usql, and the
+// module of each driver.
+var demoModules = []string{"main.wasm", "sqlite3.wasm", "duckdb.wasm"}
+
+// testDemo opens the page /start/try/, presses the button that starts the
+// demo, and types into its terminal as a person does (D11). It runs usql on
+// both databases of the demo, and reads each result from the buffer of the
+// terminal.
 func testDemo(p *tab) {
-	p.load("dark", "/demo/")
-	// The browser compiles the module of the demo before the shell starts.
-	p.waitDemo("the shell starts", 90*time.Second, 0, shellPrompt)
-	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector("#terminal")`))); err != nil {
-		p.t.Fatalf("clicking the terminal: %v", err)
+	p.load("dark", "/start/try/")
+	// The button is there before anything of the demo loads.
+	if state := p.terminalState(); state != "ready" {
+		p.t.Fatalf("the terminal is %q before the button is pressed, want ready", state)
 	}
-	// nothing opened a database yet, so only the prefetch of the page can
-	// ask for the module of a driver
-	for _, file := range []string{"sqlite3.wasm", "duckdb.wasm"} {
-		deadline := time.Now().Add(30 * time.Second)
+	// nothing started the shell yet, so only the prefetch of the page can
+	// ask for a module
+	for _, file := range demoModules {
+		deadline := time.Now().Add(60 * time.Second)
 		for wasmSent.get("/demo/"+file) == 0 {
 			if time.Now().After(deadline) {
-				p.t.Fatalf("the page did not prefetch %s in 30s", file)
+				p.t.Fatalf("the page did not prefetch %s in 60s", file)
 			}
 			time.Sleep(100 * time.Millisecond)
 		}
+	}
+	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector("figure.usql-terminal button")`))); err != nil {
+		p.t.Fatalf("pressing the button: %v", err)
+	}
+	// The browser compiles the module of the demo before the shell starts.
+	p.waitDemo("the shell starts", 90*time.Second, 0, shellPrompt)
+	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector(".usql-terminal__screen")`))); err != nil {
+		p.t.Fatalf("clicking the terminal: %v", err)
 	}
 
 	// a path that names no driver opens the file of the shell
@@ -97,14 +112,38 @@ func testDemo(p *tab) {
 	n = p.typeLine("usql books.duckdb -c 'select count(*) from books'")
 	n = p.waitDemo("usql -c on books.duckdb", 60*time.Second, n, regexp.MustCompile(`(?m)^\s+4\n\(1 row\)$`))
 	p.waitDemo("the shell prompt after books.duckdb", 30*time.Second, n, shellPrompt)
-	// the page prefetched the module of each driver, and the driver got it
+	// the page prefetched each module, and the shell and the drivers got it
 	// from the cache of the browser, so the server sent each one once
-	for _, file := range []string{"sqlite3.wasm", "duckdb.wasm"} {
+	for _, file := range demoModules {
 		if got := wasmSent.get("/demo/" + file); got != 1 {
 			p.t.Errorf("the server sent %s %d times, want once, by the prefetch of the page", file, got)
 		}
 	}
 	p.checkClean()
+}
+
+// testFullWindow opens the packer's page of the demo at /demo/, which shows
+// the shell in the whole window, and runs one query in it.
+func testFullWindow(p *tab) {
+	p.load("dark", "/demo/")
+	p.waitDemo("the shell starts", 90*time.Second, 0, shellPrompt)
+	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector("#terminal")`))); err != nil {
+		p.t.Fatalf("clicking the terminal: %v", err)
+	}
+	n := p.typeLine("usql northwind.db -c 'select count(*) from orders'")
+	n = p.waitDemo("usql -c on northwind.db", 30*time.Second, n, regexp.MustCompile(`(?m)^\s+830\n\(1 row\)$`))
+	p.waitDemo("the shell prompt after usql -c", 30*time.Second, n, shellPrompt)
+	p.checkClean()
+}
+
+// terminalState returns the state of the terminal of the page.
+func (p *tab) terminalState() string {
+	p.t.Helper()
+	s, err := chromedp.Run(p.ctx, chromedp.Evaluate[string](`window.usqlTerminal?.state ?? ""`))
+	if err != nil {
+		p.t.Fatalf("reading the state of the terminal: %v", err)
+	}
+	return s
 }
 
 // typeLine types s and Enter into the terminal of the demo. It returns the

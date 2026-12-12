@@ -658,3 +658,27 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
     display: none;
   }
 }
+
+/* The live terminal of a page (D11), which src/lib/terminal.mjs writes and
+   src/scripts/terminal.ts draws in .usql-terminal__screen after the reader
+   presses the button. The terminal has the colors of onedark in both themes
+   of the site, as the demo has. */
+.usql-terminal {
+  margin-block: 1.5rem;
+}
+
+.usql-terminal__screen {
+  height: 32rem;
+  padding: 0.5rem;
+  background: #282c34;
+  border-radius: 0.5rem;
+}
+
+.usql-terminal__screen[hidden] {
+  display: none;
+}
+
+.usql-terminal__status {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}

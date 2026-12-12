@@ -439,6 +439,14 @@ two columns as `VARCHAR`, and the load works. dbmeta v0.54.1 wrote the
 prices as `VARCHAR`. The demo moved to usql 4c0bd76 on 2026-12-13, which
 requires dbmeta v0.55.7 (dbmeta's D320).
 
+On 2026-12-13, the maintainer asked that the demo run in a page of the site,
+as hail's demo does on hail's site (D11). The page `/start/try/` holds the
+directive `::terminal`, a button that starts the shell in a terminal on the
+page. The page prefetches the modules of the demo when the browser is idle.
+The home page and the sidebar link to it. `/demo/` stays, for the shell in
+the whole window. The browser test presses the button, runs the commands of
+the demo, and checks that the server sent each of the three modules once.
+
 What is left:
 
 1. The history file of usql and its pager use the process, so the history

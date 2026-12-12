@@ -31,3 +31,4 @@ D6".
 | [D8](D008-the-recordings-play-in-ghostty-web.md)                           | The recordings play in ghostty-web                           | Proposed. Amends D5     |
 | [D9](D009-the-code-has-the-colors-of-transit.md)                           | The code has the colors of transit                           | Decided                 |
 | [D10](D010-the-repository-takes-discussions-only.md)                       | The repository takes discussions only                        | Decided                 |
+| [D11](D011-the-demo-runs-in-a-page-of-the-site.md)                         | The demo runs in a page of the site                          | Decided                 |

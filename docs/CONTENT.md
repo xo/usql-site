@@ -101,6 +101,7 @@ A page holds Markdown and these directives, and nothing else (D4):
 | `::databases`                                  | the table of every database, with a link to each page of `databases/`                                |
 | `:::tabs`                                      | tabs, one for each choice of the reader, such as a system. See below                                 |
 | `::releases`                                   | the notes of every release of usql. See below                                                        |
+| `::terminal[label]`                            | a button with the label, which starts the demo of usql in a terminal on the page (D11)               |
 
 [RECORDING.md](RECORDING.md) says how to make a recording.
 

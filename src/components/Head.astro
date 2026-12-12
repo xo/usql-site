@@ -1,6 +1,7 @@
 ---
 // Starlight's head, with the scripts that play the recordings of a page,
-// switch its tabs, and copy the code blocks that transit colors.
+// switch its tabs, copy the code blocks that transit colors, and start the
+// live terminal.
 import Default from "@astrojs/starlight/components/Head.astro";
 ---
 
@@ -12,4 +13,5 @@ import Default from "@astrojs/starlight/components/Head.astro";
   import "../scripts/cast.ts";
   import "../scripts/tabs.ts";
   import "../scripts/code.ts";
+  import "../scripts/terminal.ts";
 </script>

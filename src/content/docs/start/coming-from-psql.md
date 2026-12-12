@@ -2,7 +2,7 @@
 title: Coming from psql
 description: What works in usql as it does in psql, what usql adds, and what it does not have.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 usql follows PostgreSQL's `psql`. If you know `psql`, you already know most of usql. This page lists what stays the same, what usql adds, and what is missing.

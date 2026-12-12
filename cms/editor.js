@@ -73,6 +73,20 @@ CMS.registerEditorComponent({
   toPreview: () => "<p><strong>The table of every database</strong></p>",
 });
 
+// ::terminal[label], which src/lib/terminal.mjs reads. The label is the text
+// of the button that starts the live terminal (D11).
+const terminalRE = /^::terminal(?:\[([^\]\n]*)\])?$/m;
+
+CMS.registerEditorComponent({
+  id: "terminal",
+  label: "Live terminal",
+  fields: [{ name: "label", label: "Text of the button", widget: "string", required: false }],
+  pattern: terminalRE,
+  fromBlock: (match) => ({ label: match[1] ?? "" }),
+  toBlock: ({ label }) => `::terminal[${(label ?? "").replaceAll("]", "")}]`,
+  toPreview: ({ label }) => `<p><strong>Live terminal</strong>: ${escape(label)}</p>`,
+});
+
 // :::tabs, or :::tabs{sync="key"}, which src/lib/tabs.mjs reads. A tab is
 // ::::tab[label], its Markdown, and :::: on a line of its own. The block ends
 // at the first line ::: that follows a line ::::, so an aside in a tab, which

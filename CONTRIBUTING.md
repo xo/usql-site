@@ -21,20 +21,26 @@ only lock file, and `pnpm-workspace.yaml` holds the settings of pnpm.
 
 ## The demo
 
-The page at `/demo/` runs the hail shell in the browser, with usql as one of
-its commands (W19). The module `demo/` holds its program. Each build makes it
-into `public/demo/`, which git ignores:
+The page `/start/try/` runs the hail shell in the browser, with usql as one
+of its commands (W19). The reader presses its button to start it (D11). The
+packer's page at `/demo/` runs the same shell in the whole window. The module
+`demo/` holds the program. Each build makes it into `public/demo/`, which git
+ignores:
 
 1. `go run ./cmd/mkdata`, in `demo/`, runs the scripts of `demo/data/` with
    the sqlite3wasm driver, and writes `northwind.db` and `examples.db`.
 2. `go tool web`, which is hail's packer, builds the program for the browser
    with Go, and writes the page, the module and the files of ghostty-web.
-   The module holds the sqlite3wasm driver of usql and no other, and the
-   applets `ls` and `cat` of hail. It is about 75 MB, and 13 MB with gzip.
-   GitHub Pages takes no file over 100 MB, and gzips the module.
+   The module holds the drivers sqlite3wasm and duckdbwasm of usql and no
+   other, and every applet of hail. GitHub Pages takes no file over 100 MB,
+   and gzips the module.
+3. `scripts/prepare.mjs` copies `sqlite3.wasm` and `duckdb.wasm` from the Go
+   modules of the drivers. A driver fetches its module when usql first opens
+   a database of it.
 
 The build of the demo takes about a minute the first time. To skip it, set
-`USQL_SITE_NO_DEMO=1`. The link to `/demo/` then finds no page.
+`USQL_SITE_NO_DEMO=1`. The button of `/start/try/` then starts nothing, and
+the link to `/demo/` finds no page.
 
 To build the demo against a checkout of hail or of usql, put a `go.work` in
 `demo/` that uses them. git ignores it.
@@ -69,9 +75,11 @@ each page that has a recording in a headless Chrome. For each recording, it
 checks the first frame, plays the recording to its end, and seeks with the
 keys of the progress bar. It reads the screen from the buffer of the
 terminal. It also checks that a page loads nothing from another host, logs no
-error, and follows the dark and the light theme. In the demo at `/demo/`, it
-types into the terminal as a person does. It runs usql on both databases,
-and reads each result from the buffer of the terminal.
+error, and follows the dark and the light theme. On the page `/start/try/`,
+it presses the button of the demo and types into the terminal as a person
+does. It runs usql on both databases, dumps one into a DuckDB file, and reads
+each result from the buffer of the terminal. It also runs one query in the
+demo at `/demo/`.
 
 The local check only vets it, because it needs Chrome. The workflow of
 GitHub runs it. To run it yourself, run this in the repository root:
