@@ -6,7 +6,7 @@ require (
 	github.com/xo/duckdbwasm v0.2.0
 	github.com/xo/hail v0.1.2
 	github.com/xo/sqlite3wasm v0.2.0
-	github.com/xo/usql v0.19.13-0.20261212031434-2a77f5a65bae
+	github.com/xo/usql v0.19.13-0.20261212064514-4c0bd76e6871
 )
 
 require (
@@ -108,7 +108,7 @@ require (
 	github.com/xo/cassandra v0.3.0 // indirect
 	github.com/xo/dbfwd v0.3.3 // indirect
 	github.com/xo/dbimp v0.26.2 // indirect
-	github.com/xo/dbmeta v0.54.1 // indirect
+	github.com/xo/dbmeta v0.55.7 // indirect
 	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect

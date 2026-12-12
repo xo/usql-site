@@ -431,18 +431,20 @@ the browser pane of the Claude app, `duckdb.wasm` was sent a second time,
 because the cache of the pane did not keep 37 MB. Each person who opens the
 demo now downloads both modules, 38.8 MB before compression.
 
-A dump of `northwind.db` to DuckDB stops, because dbmeta v0.54.1 has no
-DuckDB type for a SQLite `numeric` with no precision, nor for the columns of
-the view `sales_by_country`. With `-allow-lossy -allow-text`, the dump
-writes those columns as `VARCHAR`, and the load works. dbmeta has the report.
+A dump of `northwind.db` to DuckDB stops, because DuckDB has no exact type
+for a SQLite `numeric` with no precision, and no type for the two columns of
+the table `sales_by_country`, which have no declared type. With
+`-allow-lossy -allow-text`, the dump writes the prices as `DOUBLE` and the
+two columns as `VARCHAR`, and the load works. dbmeta v0.54.1 wrote the
+prices as `VARCHAR`. The demo moved to usql 4c0bd76 on 2026-12-13, which
+requires dbmeta v0.55.7 (dbmeta's D320).
 
 What is left:
 
 1. The history file of usql and its pager use the process, so the history
    stays in memory and the pager does not start (usql's W94).
-2. A dump of `northwind.db` to DuckDB needs `-allow-lossy -allow-text`
-   until dbmeta maps a SQLite `numeric` with no precision and the columns of
-   a view.
+2. A dump of `northwind.db` to DuckDB needs `-allow-lossy -allow-text`.
+   The data of the file decides this, so no release of dbmeta removes it.
 
 ## W20. A page for `\erd`: Done
 
