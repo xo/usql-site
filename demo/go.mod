@@ -3,7 +3,7 @@ module github.com/xo/usql-site/demo
 go 1.27.4
 
 require (
-	github.com/xo/duckdbwasm v0.2.0
+	github.com/xo/duckdbwasm v0.3.1
 	github.com/xo/hail v0.1.3
 	github.com/xo/sqlite3wasm v0.2.0
 	github.com/xo/usql v0.19.13-0.20261212064514-4c0bd76e6871

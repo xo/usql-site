@@ -12,7 +12,7 @@ This page runs usql in your browser, in WebAssembly, inside the hail shell. Pres
 ## What runs here
 
 - The shell is hail, a bash shell written in Go. usql is one of its commands, and so are `ls`, `cat`, `grep` and the other commands of hail.
-- usql has two drivers here, SQLite and DuckDB. Each opens a file of the shell.
+- usql has two drivers here, SQLite and DuckDB. Each opens a file of the shell. DuckDB also reads a SQLite file, as in `usql dk:northwind.db`, but it cannot change one.
 - The home folder holds two SQLite databases. `northwind.db` is Microsoft's Northwind sample, with customers, orders and products. `examples.db` holds the authors and the books of the examples of this site.
 - usql opens a file by its name, such as `usql northwind.db`, as it does on your computer.
 - The files live in memory, and they end when you leave the page. Nothing goes to a server. A change to a database reaches its file when usql closes the database.

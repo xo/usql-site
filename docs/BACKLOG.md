@@ -453,6 +453,16 @@ page, and writes one with `z: true` when the folder does not exist. So `z`
 works in the demo: after `cd /tmp` and `cd`, `z tm` went to `/tmp`. usql's
 tests passed with ox v0.10.2.
 
+On a phone, the maintainer found that `usql dk:northwind.db` failed. DuckDB
+loads its SQLite extension to open a SQLite file, and the module of
+duckdbwasm v0.2.0 could load no extension. duckdbwasm v0.3.1 links the
+extension, at the maintainer's request. `dk:` now reads `northwind.db`, and
+a write to it fails, as duckdbwasm's D14 says. v0.3.0 built the extension
+with SQLite 3.38.1, which cannot read the view `quarterly_orders` of
+`northwind.db`, because it has a `RIGHT JOIN`. v0.3.1 builds it with SQLite
+3.55.0. The module grew from 37.4 MB to 39.6 MB. The browser test reads `northwind.db` with `dk:`, tries a write,
+and reads the file again with `sq:`.
+
 What is left:
 
 1. The history file of usql and its pager use the process, so the history

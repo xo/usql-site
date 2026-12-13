@@ -111,7 +111,19 @@ func testDemo(p *tab) {
 	n = p.waitDemo(`\q of DuckDB`, 30*time.Second, n, shellPrompt)
 	n = p.typeLine("usql books.duckdb -c 'select count(*) from books'")
 	n = p.waitDemo("usql -c on books.duckdb", 60*time.Second, n, regexp.MustCompile(`(?m)^\s+4\n\(1 row\)$`))
-	p.waitDemo("the shell prompt after books.duckdb", 30*time.Second, n, shellPrompt)
+	n = p.waitDemo("the shell prompt after books.duckdb", 30*time.Second, n, shellPrompt)
+
+	// DuckDB reads a SQLite file with its SQLite extension, which duckdbwasm
+	// links. It cannot write to the file (duckdbwasm's D14).
+	n = p.typeLine("usql dk:northwind.db -c 'select count(*) from orders'")
+	n = p.waitDemo("usql dk: on northwind.db", 60*time.Second, n, regexp.MustCompile(`(?m)^\s+830\n\(1 row\)$`))
+	n = p.waitDemo("the shell prompt after dk:northwind.db", 30*time.Second, n, shellPrompt)
+	n = p.typeLine("usql dk:northwind.db -c 'delete from orders'")
+	n = p.waitDemo("a write to northwind.db with dk:", 30*time.Second, n, regexp.MustCompile(`(?m)^error: `))
+	n = p.waitDemo("the shell prompt after the write", 30*time.Second, n, shellPrompt)
+	n = p.typeLine("usql northwind.db -c 'select count(*) from orders'")
+	n = p.waitDemo("northwind.db after the write", 30*time.Second, n, regexp.MustCompile(`(?m)^\s+830\n\(1 row\)$`))
+	p.waitDemo("the shell prompt after sq: on northwind.db", 30*time.Second, n, shellPrompt)
 	// the page prefetched each module, and the shell and the drivers got it
 	// from the cache of the browser, so the server sent each one once
 	for _, file := range demoModules {
