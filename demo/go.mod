@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/xo/duckdbwasm v0.3.1
-	github.com/xo/hail v0.1.3
+	github.com/xo/hail v0.1.4
 	github.com/xo/sqlite3wasm v0.2.0
 	github.com/xo/usql v0.19.13-0.20261212064514-4c0bd76e6871
 )
@@ -67,14 +67,14 @@ require (
 	github.com/kardianos/osext v0.0.0-20190222173326-2bc1f35cddc0 // indirect
 	github.com/kenshaw/colors v0.2.4 // indirect
 	github.com/kenshaw/rasterm v0.3.1 // indirect
-	github.com/klauspost/compress v1.20.5 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect
 	github.com/lib/pq v1.12.3 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/mattn/go-runewidth v0.0.32 // indirect
+	github.com/mattn/go-runewidth v0.0.33 // indirect
 	github.com/mattn/go-sixel v0.0.14 // indirect
 	github.com/mattn/go-sqlite3 v1.14.53 // indirect
 	github.com/microsoft/go-mssqldb v1.12.0 // indirect
@@ -112,7 +112,7 @@ require (
 	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
-	github.com/xo/magic v0.10.3 // indirect
+	github.com/xo/magic v0.10.4 // indirect
 	github.com/xo/magic/compress/xz v0.10.1 // indirect
 	github.com/xo/magic/compress/zstd v0.6.0 // indirect
 	github.com/xo/odbc v0.4.2 // indirect
@@ -125,7 +125,7 @@ require (
 	github.com/xo/tblfmt v0.25.1 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
 	github.com/xo/transit v0.9.0 // indirect
-	github.com/xo/transit/grammars/bash v0.8.2 // indirect
+	github.com/xo/transit/grammars/bash v0.9.0 // indirect
 	github.com/xo/transit/grammars/clickhouse v0.9.0 // indirect
 	github.com/xo/transit/grammars/cql v0.9.0 // indirect
 	github.com/xo/transit/grammars/duckdb v0.9.0 // indirect
