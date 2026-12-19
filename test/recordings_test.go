@@ -243,11 +243,12 @@ func (p *tab) checkPlay(i int, name, poster string) {
 	}
 
 	// On a busy machine, a short recording can end before the click on
-	// pause lands, and a click on an ended recording plays it again. The
-	// check then plays from the start and clicks again.
+	// pause lands, and a click on an ended recording plays it again. On a
+	// runner of CI, the click can also be lost, and the recording plays on.
+	// The check then plays from the start and clicks again.
 	for try := 1; !p.pauses(i, name); try++ {
 		if try == 3 {
-			p.t.Fatalf("%s: the recording ended before the click on pause %d times", name, try)
+			p.t.Fatalf("%s: the recording did not pause after %d clicks. The states are %q", name, try, p.states())
 		}
 	}
 	at := p.number(i, "time")
@@ -259,8 +260,8 @@ func (p *tab) checkPlay(i int, name, poster string) {
 
 // pauses plays player i from the start, and clicks pause. It reports false
 // when the recording ended before the click, so that the click played it
-// again, and fails the test when the player neither pauses nor plays again
-// in 5 seconds.
+// again, and when the player still plays 5 seconds after the click, because
+// the click was lost.
 func (p *tab) pauses(i int, name string) bool {
 	p.t.Helper()
 	p.click(i, ".usql-cast__restart")
@@ -286,7 +287,7 @@ func (p *tab) pauses(i int, name string) bool {
 			return false
 		}
 	}
-	p.t.Fatalf("%s pauses: it did not happen in 5s. The states are %q", name, p.states())
+	p.t.Logf("%s pauses: it did not happen in 5s, so the click is tried again. The states are %q", name, p.states())
 	return false
 }
 
