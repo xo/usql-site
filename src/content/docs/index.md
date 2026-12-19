@@ -39,4 +39,4 @@ usql opens a database from a URL, such as `pg://user@host/db` or `my://localhost
 
 ## Signed releases
 
-The Windows program of each release is signed by SignPath Foundation, and the macOS programs are signed with a Developer ID and notarized by Apple. Read the [Code signing policy](/project/code-signing-policy/).
+From v0.23.0, the Windows program of each release is to be signed by SignPath Foundation, and the macOS programs are to be signed with a Developer ID and notarized by Apple. v0.22.0 is not signed. Read the [Code signing policy](/project/code-signing-policy/).

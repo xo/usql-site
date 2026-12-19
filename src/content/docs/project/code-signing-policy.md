@@ -7,7 +7,7 @@ sidebar:
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-The Windows program of each release, `usql.exe`, has an Authenticode signature from SignPath Foundation. The macOS programs have a Developer ID signature, and Apple notarizes them. The Linux programs are not signed, but the apt and dnf repositories are signed with a key. [Install usql](/start/install/) has the fingerprint of the key.
+Signing starts with v0.23.0. The programs of v0.22.0 and of each release before it are not signed. From v0.23.0, the Windows program of each release, `usql.exe`, is to have an Authenticode signature from SignPath Foundation. The macOS programs are to have a Developer ID signature, and Apple is to notarize them. The Linux programs are not signed, but the apt and dnf repositories are signed with a key. [Install usql](/start/install/) has the fingerprint of the key.
 
 ## How a release is signed
 

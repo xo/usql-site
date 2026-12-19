@@ -13,7 +13,7 @@ usql is one program, `usql` (`usql.exe` on Windows). Every way to install it bel
 2. Extract `usql` or `usql.exe` from the `.tar.bz2` or `.zip` file.
 3. Move the program to a directory in your `PATH` (Linux and macOS) or `%PATH%` (Windows).
 
-The Windows and macOS programs are signed. Read the [Code signing policy](/project/code-signing-policy/).
+The Windows and macOS programs are signed from v0.23.0. Read the [Code signing policy](/project/code-signing-policy/).
 ::::
 ::::tab[Homebrew (macOS/Linux)]
 Homebrew works on macOS and Linux:
@@ -25,11 +25,13 @@ brew install xo/xo/usql
 The formula includes the driver for the ODBC databases and needs no option for it. To connect through ODBC, install an ODBC driver manager, such as `unixodbc`, and the ODBC driver of your database.
 ::::
 ::::tab[Windows]
-Install usql with the Windows Package Manager:
+The Windows Package Manager does not have usql yet. The package `usql.usql` is planned with v0.23.0, the first release with a signed `usql.exe`. Then this command installs usql:
 
 ```powershell
 winget install usql.usql
 ```
+
+Until then, install usql from a release.
 ::::
 ::::tab[Arch Linux]
 On Arch Linux, install usql from the AUR. `usql-bin` installs the released program:
