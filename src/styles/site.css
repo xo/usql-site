@@ -377,6 +377,13 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
   color: var(--sl-color-gray-3);
 }
 
+/* A usage block of a reference page is a plain pre, not a code block of
+   Expressive Code. A long line scrolls inside the block, so that the page
+   does not scroll sideways on a phone. */
+.sl-markdown-content pre {
+  overflow-x: auto;
+}
+
 /* The logo of the home page, the full logo of usql, which holds the name. On
    a phone, it takes the place of the hidden title, and the tagline and the
    buttons still show without a scroll. */
