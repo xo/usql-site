@@ -1,10 +1,13 @@
 package test
 
 import (
+	"context"
 	"regexp"
 	"strings"
 	"time"
 
+	"github.com/chromedp/cdproto/cdp"
+	"github.com/chromedp/cdproto/emulation"
 	"github.com/chromedp/chromedp"
 	"github.com/chromedp/chromedp/kb"
 )
@@ -33,6 +36,10 @@ const demoJS = `(() => {
 	return out.join("\n").replace(/\n+$/, "");
 })()`
 
+// demoZone is the time zone that testDemo gives the browser. Japan has no
+// summer time, so its name is JST all year.
+const demoZone = "Asia/Tokyo"
+
 // demoModules are the modules of the demo: the shell with usql, and the
 // module of each driver.
 var demoModules = []string{"main.wasm", "sqlite3.wasm", "duckdb.wasm"}
@@ -40,8 +47,16 @@ var demoModules = []string{"main.wasm", "sqlite3.wasm", "duckdb.wasm"}
 // testDemo opens the page /start/try/, presses the button that starts the
 // demo, and types into its terminal as a person does (D11). It runs usql on
 // both databases of the demo, and reads each result from the buffer of the
-// terminal.
+// terminal. It gives Chrome the time zone demoZone, and checks that the
+// shell gets it in TZ.
 func testDemo(p *tab) {
+	err := chromedp.Do(p.ctx, chromedp.Func(func(ctx context.Context, tg *chromedp.Target) error {
+		_, err := cdp.Call(ctx, tg, emulation.SetTimezoneOverride, emulation.SetTimezoneOverrideParams{TimezoneID: demoZone})
+		return err
+	}))
+	if err != nil {
+		p.t.Fatalf("setting the time zone: %v", err)
+	}
 	p.load("dark", "/start/try/")
 	// The button is there before anything of the demo loads.
 	if state := p.terminalState(); state != "ready" {
@@ -67,8 +82,14 @@ func testDemo(p *tab) {
 		p.t.Fatalf("clicking the terminal: %v", err)
 	}
 
+	// The page gives the shell the time zone of the browser in TZ, and the
+	// shell finds its rules in the zones that hail builds in.
+	n := p.typeLine(`echo "<$TZ> $(printf '%(%Z)T' -1)"`)
+	n = p.waitDemo("the time zone of the browser", 30*time.Second, n, regexp.MustCompile(`(?m)^<`+demoZone+`> JST$`))
+	n = p.waitDemo("the shell prompt after the time zone", 30*time.Second, n, shellPrompt)
+
 	// a path that names no driver opens the file of the shell
-	n := p.typeLine("usql northwind.db")
+	n = p.typeLine("usql northwind.db")
 	n = p.waitDemo("usql opens northwind.db", 30*time.Second, n, northwindPrompt)
 
 	n = p.typeLine("select count(*) from orders;")

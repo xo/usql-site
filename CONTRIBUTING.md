@@ -77,7 +77,8 @@ keys of the progress bar. It reads the screen from the buffer of the
 terminal. It also checks that a page loads nothing from another host, logs no
 error, and follows the dark and the light theme. On the page `/start/try/`,
 it presses the button of the demo and types into the terminal as a person
-does. It runs usql on both databases, dumps one into a DuckDB file, and reads
+does. It gives Chrome the time zone Asia/Tokyo, and checks that the shell
+gets it in `TZ`. It runs usql on both databases, dumps one into a DuckDB file, and reads
 each result from the buffer of the terminal. It also runs one query in the
 demo at `/demo/`.
 

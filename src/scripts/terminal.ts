@@ -88,6 +88,24 @@ interface Session {
   options?: Record<string, unknown>;
 }
 
+/**
+ * withZone gives the shell the time zone of the browser in TZ, such as
+ * Asia/Tokyo, when env sets no TZ. This is what page.js of hail's packer does.
+ * The browser gives hail no /etc/localtime, and without TZ hail shows the time
+ * in UTC. hail has the database of time zones built in, so the name gives the
+ * rules of the zone.
+ */
+function withZone(env: string[]): string[] {
+  let zone = "";
+  try {
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch (err) {
+    console.warn("time zone:", err);
+  }
+  if (zone === "" || env.some((v) => v.startsWith("TZ="))) return env;
+  return env.concat(`TZ=${zone}`);
+}
+
 /** readJSON fetches a file of the demo, and returns undefined when it fails. */
 async function readJSON<T>(name: string): Promise<T | undefined> {
   try {
@@ -199,7 +217,14 @@ async function start(figure: HTMLElement, view: { state: string; term?: Terminal
       type: "start",
       runtime: base + "wasm_exec.js",
       module: base + "main.wasm",
-      options: { ...session?.options, cols: term.cols, rows: term.rows },
+      options: {
+        ...session?.options,
+        env: withZone(
+          Array.isArray(session?.options?.env) ? (session?.options?.env as string[]) : []
+        ),
+        cols: term.cols,
+        rows: term.rows,
+      },
     });
   };
   worker.onmessage = (e: MessageEvent) => {
