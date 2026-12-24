@@ -6,7 +6,7 @@ require (
 	github.com/xo/duckdbwasm v0.3.2
 	github.com/xo/hail v0.2.0
 	github.com/xo/sqlite3wasm v0.2.1
-	github.com/xo/usql v0.19.13-0.20261224185447-daed1a28afef
+	github.com/xo/usql v0.19.13-0.20261224230550-adb90adc1577
 )
 
 require (
@@ -166,7 +166,7 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	howett.net/plist v1.0.1 // indirect
-	modernc.org/libc v1.83.4 // indirect
+	modernc.org/libc v1.83.5 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
 	modernc.org/sqlite v1.64.0 // indirect
