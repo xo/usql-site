@@ -36,8 +36,8 @@ const demoJS = `(() => {
 	return out.join("\n").replace(/\n+$/, "");
 })()`
 
-// demoZone is the time zone that testDemo gives the browser. Japan has no
-// summer time, so its name is JST all year.
+// demoZone is the time zone that the tests of the demo give the browser.
+// Japan has no summer time, so its name is JST all year.
 const demoZone = "Asia/Tokyo"
 
 // demoModules are the modules of the demo: the shell with usql, and the
@@ -50,13 +50,7 @@ var demoModules = []string{"main.wasm", "sqlite3.wasm", "duckdb.wasm"}
 // terminal. It gives Chrome the time zone demoZone, and checks that the
 // shell gets it in TZ.
 func testDemo(p *tab) {
-	err := chromedp.Do(p.ctx, chromedp.Func(func(ctx context.Context, tg *chromedp.Target) error {
-		_, err := cdp.Call(ctx, tg, emulation.SetTimezoneOverride, emulation.SetTimezoneOverrideParams{TimezoneID: demoZone})
-		return err
-	}))
-	if err != nil {
-		p.t.Fatalf("setting the time zone: %v", err)
-	}
+	p.setDemoZone()
 	p.load("dark", "/start/try/")
 	// The button is there before anything of the demo loads.
 	if state := p.terminalState(); state != "ready" {
@@ -82,11 +76,7 @@ func testDemo(p *tab) {
 		p.t.Fatalf("clicking the terminal: %v", err)
 	}
 
-	// The page gives the shell the time zone of the browser in TZ, and the
-	// shell finds its rules in the zones that hail builds in.
-	n := p.typeLine(`echo "<$TZ> $(printf '%(%Z)T' -1)"`)
-	n = p.waitDemo("the time zone of the browser", 30*time.Second, n, regexp.MustCompile(`(?m)^<`+demoZone+`> JST$`))
-	n = p.waitDemo("the shell prompt after the time zone", 30*time.Second, n, shellPrompt)
+	n := p.checkDemoZone()
 
 	// a path that names no driver opens the file of the shell
 	n = p.typeLine("usql northwind.db")
@@ -156,17 +146,43 @@ func testDemo(p *tab) {
 }
 
 // testFullWindow opens the packer's page of the demo at /demo/, which shows
-// the shell in the whole window, and runs one query in it.
+// the shell in the whole window. It checks that the shell gets the time zone
+// of the browser, and runs one query.
 func testFullWindow(p *tab) {
+	p.setDemoZone()
 	p.load("dark", "/demo/")
 	p.waitDemo("the shell starts", 90*time.Second, 0, shellPrompt)
 	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector("#terminal")`))); err != nil {
 		p.t.Fatalf("clicking the terminal: %v", err)
 	}
+	p.checkDemoZone()
 	n := p.typeLine("usql northwind.db -c 'select count(*) from orders'")
 	n = p.waitDemo("usql -c on northwind.db", 30*time.Second, n, regexp.MustCompile(`(?m)^\s+830\n\(1 row\)$`))
 	p.waitDemo("the shell prompt after usql -c", 30*time.Second, n, shellPrompt)
 	p.checkClean()
+}
+
+// setDemoZone gives the browser the time zone demoZone.
+func (p *tab) setDemoZone() {
+	p.t.Helper()
+	err := chromedp.Do(p.ctx, chromedp.Func(func(ctx context.Context, tg *chromedp.Target) error {
+		_, err := cdp.Call(ctx, tg, emulation.SetTimezoneOverride, emulation.SetTimezoneOverrideParams{TimezoneID: demoZone})
+		return err
+	}))
+	if err != nil {
+		p.t.Fatalf("setting the time zone: %v", err)
+	}
+}
+
+// checkDemoZone checks that the shell of the demo has the time zone of the
+// browser. It returns the offset of the end of the prompt that follows.
+func (p *tab) checkDemoZone() int {
+	p.t.Helper()
+	// The page gives the shell the time zone of the browser in TZ, and the
+	// shell finds its rules in the zones that hail builds in.
+	n := p.typeLine(`echo "<$TZ> $(printf '%(%Z)T' -1)"`)
+	n = p.waitDemo("the time zone of the browser", 30*time.Second, n, regexp.MustCompile(`(?m)^<`+demoZone+`> JST$`))
+	return p.waitDemo("the shell prompt after the time zone", 30*time.Second, n, shellPrompt)
 }
 
 // terminalState returns the state of the terminal of the page.

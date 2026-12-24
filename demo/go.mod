@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/xo/duckdbwasm v0.3.2
-	github.com/xo/hail v0.1.4
+	github.com/xo/hail v0.2.0
 	github.com/xo/sqlite3wasm v0.2.1
 	github.com/xo/usql v0.19.13-0.20261218183652-7cbdfcabfd33
 )
@@ -22,7 +22,6 @@ require (
 	github.com/VoltDB/voltdb-client-go v1.0.20 // indirect
 	github.com/apache/arrow-go/v18 v18.9.0 // indirect
 	github.com/apache/cassandra-gocql-driver/v2 v2.2.0 // indirect
-	github.com/benhoyt/goawk v1.33.0 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/buger/jsonparser v1.7.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -58,6 +57,8 @@ require (
 	github.com/golang/snappy v1.0.0 // indirect
 	github.com/google/flatbuffers v26.12.11+incompatible // indirect
 	github.com/google/uuid v1.6.0 // indirect
+	github.com/itchyny/gojq v0.12.21 // indirect
+	github.com/itchyny/timefmt-go v0.1.9 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
 	github.com/jackc/pgx/v5 v5.13.0 // indirect

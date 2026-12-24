@@ -79,8 +79,8 @@ error, and follows the dark and the light theme. On the page `/start/try/`,
 it presses the button of the demo and types into the terminal as a person
 does. It gives Chrome the time zone Asia/Tokyo, and checks that the shell
 gets it in `TZ`. It runs usql on both databases, dumps one into a DuckDB file, and reads
-each result from the buffer of the terminal. It also runs one query in the
-demo at `/demo/`.
+each result from the buffer of the terminal. At `/demo/`, it checks the time
+zone and runs one query.
 
 The local check only vets it, because it needs Chrome. The workflow of
 GitHub runs it. To run it yourself, run this in the repository root:

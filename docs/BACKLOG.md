@@ -453,6 +453,11 @@ page, and writes one with `z: true` when the folder does not exist. So `z`
 works in the demo: after `cd /tmp` and `cd`, `z tm` went to `/tmp`. usql's
 tests passed with ox v0.10.2.
 
+On 2026-12-25, the demo moved to hail v0.2.0. The packer's page at `/demo/`
+now gives the shell the time zone of the browser in `TZ`, as `/start/try/`
+does. Before, `/demo/` showed the time in UTC. The browser test checks the time
+zone on both pages.
+
 On a phone, the maintainer found that `usql dk:northwind.db` failed. DuckDB
 loads its SQLite extension to open a SQLite file, and the module of
 duckdbwasm v0.2.0 could load no extension. duckdbwasm v0.3.1 links the
