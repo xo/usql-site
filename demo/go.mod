@@ -6,7 +6,7 @@ require (
 	github.com/xo/duckdbwasm v0.3.2
 	github.com/xo/hail v0.2.0
 	github.com/xo/sqlite3wasm v0.2.1
-	github.com/xo/usql v0.19.13-0.20261218183652-7cbdfcabfd33
+	github.com/xo/usql v0.19.13-0.20261224185447-daed1a28afef
 )
 
 require (
@@ -18,7 +18,7 @@ require (
 	github.com/DataDog/zstd v1.5.7 // indirect
 	github.com/RaduBerinde/axisds v0.1.0 // indirect
 	github.com/RaduBerinde/btreemap v0.0.0-20260105202824-d3184786f603 // indirect
-	github.com/SAP/go-hdb v1.23.3 // indirect
+	github.com/SAP/go-hdb v1.24.0 // indirect
 	github.com/VoltDB/voltdb-client-go v1.0.20 // indirect
 	github.com/apache/arrow-go/v18 v18.9.0 // indirect
 	github.com/apache/cassandra-gocql-driver/v2 v2.2.0 // indirect
@@ -46,7 +46,7 @@ require (
 	github.com/getsentry/sentry-go v0.50.1 // indirect
 	github.com/go-git/go-billy/v5 v5.9.2 // indirect
 	github.com/go-sql-driver/mysql v1.11.0 // indirect
-	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/goccy/go-yaml v1.19.2 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
@@ -75,7 +75,7 @@ require (
 	github.com/kylelemons/godebug v1.1.0 // indirect
 	github.com/lib/pq v1.12.3 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/mattn/go-runewidth v0.0.33 // indirect
+	github.com/mattn/go-runewidth v0.0.34 // indirect
 	github.com/mattn/go-sixel v0.0.14 // indirect
 	github.com/mattn/go-sqlite3 v1.14.55 // indirect
 	github.com/microsoft/go-mssqldb v1.12.0 // indirect
@@ -91,7 +91,7 @@ require (
 	github.com/nakagami/firebirdsql v0.9.25 // indirect
 	github.com/ncruces/go-strftime v1.2.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
-	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+	github.com/pierrec/lz4/v4 v4.2.0 // indirect
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
@@ -109,7 +109,7 @@ require (
 	github.com/xo/cassandra v0.3.0 // indirect
 	github.com/xo/dbfwd v0.4.0 // indirect
 	github.com/xo/dbimp v0.28.0 // indirect
-	github.com/xo/dbmeta v0.55.10 // indirect
+	github.com/xo/dbmeta v0.55.11 // indirect
 	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
@@ -117,7 +117,7 @@ require (
 	github.com/xo/magic/compress/xz v0.10.1 // indirect
 	github.com/xo/magic/compress/zstd v0.6.0 // indirect
 	github.com/xo/odbc v0.4.3 // indirect
-	github.com/xo/okage v0.26.2 // indirect
+	github.com/xo/okage v0.27.0 // indirect
 	github.com/xo/oracle v0.4.6 // indirect
 	github.com/xo/ox v0.10.2 // indirect
 	github.com/xo/ox/yaml v0.2.0 // indirect
@@ -125,26 +125,26 @@ require (
 	github.com/xo/rline/config v0.3.0 // indirect
 	github.com/xo/tblfmt v0.26.1 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
-	github.com/xo/transit v0.10.0 // indirect
+	github.com/xo/transit v0.13.1 // indirect
 	github.com/xo/transit/grammars/bash v0.9.0 // indirect
-	github.com/xo/transit/grammars/clickhouse v0.10.0 // indirect
-	github.com/xo/transit/grammars/cql v0.10.0 // indirect
-	github.com/xo/transit/grammars/duckdb v0.10.0 // indirect
-	github.com/xo/transit/grammars/mysql v0.10.0 // indirect
-	github.com/xo/transit/grammars/neo4j v0.10.0 // indirect
-	github.com/xo/transit/grammars/oracle v0.10.0 // indirect
-	github.com/xo/transit/grammars/postgres v0.10.0 // indirect
-	github.com/xo/transit/grammars/sql v0.10.0 // indirect
-	github.com/xo/transit/grammars/sqlite3 v0.10.0 // indirect
-	github.com/xo/transit/grammars/sqlserver v0.10.0 // indirect
-	github.com/xo/transit/grammars/surrealdb v0.10.0 // indirect
-	github.com/xo/transit/grammars/trino v0.10.0 // indirect
-	github.com/xo/transit/grammars/usql v0.10.0 // indirect
-	github.com/xo/transit/grammars/ydb v0.10.0 // indirect
-	github.com/xo/transit/styles v0.10.0 // indirect
-	github.com/xo/zuzu v0.13.1 // indirect
+	github.com/xo/transit/grammars/clickhouse v0.13.1 // indirect
+	github.com/xo/transit/grammars/cql v0.13.1 // indirect
+	github.com/xo/transit/grammars/duckdb v0.13.1 // indirect
+	github.com/xo/transit/grammars/mysql v0.13.1 // indirect
+	github.com/xo/transit/grammars/neo4j v0.13.1 // indirect
+	github.com/xo/transit/grammars/oracle v0.13.1 // indirect
+	github.com/xo/transit/grammars/postgres v0.13.1 // indirect
+	github.com/xo/transit/grammars/sql v0.13.1 // indirect
+	github.com/xo/transit/grammars/sqlite3 v0.13.1 // indirect
+	github.com/xo/transit/grammars/sqlserver v0.13.1 // indirect
+	github.com/xo/transit/grammars/surrealdb v0.13.1 // indirect
+	github.com/xo/transit/grammars/trino v0.13.1 // indirect
+	github.com/xo/transit/grammars/usql v0.13.1 // indirect
+	github.com/xo/transit/grammars/ydb v0.13.1 // indirect
+	github.com/xo/transit/styles v0.13.1 // indirect
+	github.com/xo/zuzu v0.14.2 // indirect
 	github.com/ydb-platform/ydb-go-genproto v0.0.0-20261203151458-31e18c080d07 // indirect
-	github.com/ydb-platform/ydb-go-sdk/v3 v3.159.8 // indirect
+	github.com/ydb-platform/ydb-go-sdk/v3 v3.160.2 // indirect
 	github.com/yookoala/realpath v1.0.0 // indirect
 	github.com/zeebo/xxh3 v1.2.1 // indirect
 	gitlab.com/nyarla/go-crypt v0.0.0-20160106005555-d9a5dc2b789b // indirect
@@ -154,19 +154,19 @@ require (
 	go.duckdb.org/libduckdb/linux-arm64 v0.20001.0 // indirect
 	go.duckdb.org/libduckdb/windows-amd64 v0.20001.0 // indirect
 	golang.org/x/crypto v0.62.0 // indirect
-	golang.org/x/exp v0.0.0-20261217223541-e6460879a3b2 // indirect
+	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001 // indirect
 	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/term v0.49.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
 	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	howett.net/plist v1.0.1 // indirect
-	modernc.org/libc v1.83.2 // indirect
+	modernc.org/libc v1.83.4 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
 	modernc.org/sqlite v1.64.0 // indirect
