@@ -60,19 +60,19 @@ await cp(join(root, "cms", "editor.js"), join(adminDir, "editor.js"));
 // here: add its npm package to package.json and a line here.
 const fonts = [
   [
-    "https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@5.3.1/latin-wght-normal.woff2",
+    "https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@5.3.2/latin-wght-normal.woff2",
     "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
   ],
   [
-    "https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@5.3.1/latin-wght-italic.woff2",
+    "https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@5.3.2/latin-wght-italic.woff2",
     "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2",
   ],
   [
-    "https://cdn.jsdelivr.net/fontsource/fonts/noto-mono@5.3.0/latin-400-normal.woff2",
+    "https://cdn.jsdelivr.net/fontsource/fonts/noto-mono@5.3.1/latin-400-normal.woff2",
     "@fontsource/noto-mono/files/noto-mono-latin-400-normal.woff2",
   ],
   [
-    "https://cdn.jsdelivr.net/fontsource/fonts/material-symbols-outlined:vf@5.3.9/latin-wght-normal.woff2",
+    "https://cdn.jsdelivr.net/fontsource/fonts/material-symbols-outlined:vf@5.3.13/latin-wght-normal.woff2",
     "@fontsource-variable/material-symbols-outlined/files/material-symbols-outlined-latin-wght-normal.woff2",
   ],
 ];
