@@ -63,7 +63,10 @@ export default defineConfig({
       // with src/lib/highlight.mjs (D9). Expressive Code colors the others
       // with the same theme of Shiki, so that every code block looks the same.
       expressiveCode: { themes: ["one-dark-pro"] },
-      components: { Head: "./src/components/Head.astro" },
+      components: {
+        Head: "./src/components/Head.astro",
+        Hero: "./src/components/Hero.astro",
+      },
       // A link to a page that does not exist stops the build. A link to a file
       // of public/ passes. The editor at /admin/ is a directory of public/
       // that scripts/prepare.mjs makes, so it is named here, and so is the

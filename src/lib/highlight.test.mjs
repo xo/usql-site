@@ -4,8 +4,9 @@
 //   node --test "src/lib/*.test.mjs"
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { codeHTML, collect, key, write } from "./highlight.mjs";
+import { codeHTML, collect, heroCode, key, write } from "./highlight.mjs";
 
 /** text returns the text of a block of HTML, as the copy button copies it. */
 function text(html) {
@@ -54,4 +55,13 @@ test("a block of yaml stays with Expressive Code", () => {
 
 test("a block that highlight.json does not hold has no HTML", () => {
   assert.equal(codeHTML("sql", "select " + Math.random()), undefined);
+});
+
+test("collect holds the code at the top of the home page", () => {
+  const code = heroCode(readFileSync("src/content/docs/index.md", "utf8"));
+  assert.ok(code, "the home page has no home.code");
+  const keys = collect().map((b) => key(b.language, b.text));
+  assert.ok(keys.includes(key("sql", code)));
+  assert.equal(heroCode("---\ntitle: A page\n---\n\nText.\n"), undefined);
+  assert.equal(heroCode("No front matter.\n"), undefined);
 });

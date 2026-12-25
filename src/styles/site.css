@@ -37,15 +37,60 @@
   color: var(--usql-action-text);
 }
 
-/* The home page shows the full logo, which holds the name, so its title is
-   only for screen readers. */
-.hero h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* The top of the home page, which src/components/Hero.astro writes. The text
+   and the code are side by side when the column of the content has room for
+   both. The width of the column decides, not the width of the window, because
+   the sidebars take a part of the window. */
+.usql-hero {
+  container-type: inline-size;
+  padding-block: 1.5rem 2.5rem;
+}
+
+.usql-hero__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+@container (min-width: 44rem) {
+  .usql-hero__columns {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* The logo holds the name, so it is the title. */
+.usql-hero h1 img {
+  width: min(75%, 18rem);
+  height: auto;
+}
+
+.usql-hero__tagline {
+  margin-top: 1rem;
+  color: var(--sl-color-accent);
+  font-size: var(--sl-text-2xl);
+  line-height: var(--sl-line-height-headings);
+}
+
+.usql-hero__text {
+  margin-top: 0.75rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-lg);
+}
+
+.usql-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.usql-hero .usql-code {
+  min-width: 0;
+}
+
+.usql-hero .usql-code__pre {
+  font-size: 0.8125rem;
 }
 
 /* A recording, and its caption. src/scripts/cast.ts draws the terminal in
@@ -382,29 +427,6 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
    does not scroll sideways on a phone. */
 .sl-markdown-content pre {
   overflow-x: auto;
-}
-
-/* The logo of the home page, the full logo of usql, which holds the name. On
-   a phone, it takes the place of the hidden title, and the tagline and the
-   buttons still show without a scroll. */
-.hero > img {
-  width: min(75%, 15rem);
-}
-
-/* On a wider screen, the logo stays above the text, in one column, and lines
-   up with the text at the left. */
-@media (min-width: 50rem) {
-  .hero {
-    grid-template-columns: 100%;
-    gap: 1.5rem;
-    padding-block: 2rem 1.5rem;
-  }
-
-  .hero > img {
-    order: 0;
-    width: min(100%, 18rem);
-    margin-inline: 0 auto;
-  }
 }
 
 /* The logo in the bar at the top, which takes the place of the title. */

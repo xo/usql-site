@@ -1,0 +1,58 @@
+---
+// The top of the home page, in place of the hero of Starlight. It has the
+// layout of public/og.png, the image that a shared link shows: the logo, the
+// tagline, a text and the buttons at the left, and code with the colors of
+// transit at the right. Everything comes from the front matter of the page.
+// The code is text, so a reader can copy it. When the column is narrow, as on
+// a phone, the code is below the buttons. A page with no "home" in its front
+// matter, such as the page 404, has the hero of Starlight.
+import Default from "@astrojs/starlight/components/Hero.astro";
+import { LinkButton } from "@astrojs/starlight/components";
+import { codeHTML } from "../lib/highlight.mjs";
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { home, hero } = data;
+const { title = data.title, tagline, actions = [], image } = hero ?? {};
+const logo = image && "file" in image ? image.file : undefined;
+const code = home && codeHTML("sql", home.code);
+if (home && !code) {
+  throw new Error("transit did not color the code of the home page. Run node scripts/prepare.mjs");
+}
+---
+
+{home ? (
+  <div class="usql-hero">
+    <div class="usql-hero__columns">
+      <div>
+        {/* The id is PAGE_TITLE_ID of Starlight, the target of "Overview". */}
+        <h1 id="_top" data-page-title>
+          {logo ? (
+            <img src={logo.src} width={logo.width} height={logo.height} alt={title} />
+          ) : (
+            title
+          )}
+        </h1>
+        <p class="usql-hero__tagline">{tagline}</p>
+        <p class="usql-hero__text">{home.text}</p>
+        <div class="usql-hero__actions">
+          {actions.map(
+            ({ attrs: { class: className, ...attrs } = {}, icon, link, text, variant }) => (
+              <LinkButton
+                href={link}
+                variant={variant}
+                icon={icon?.type === "icon" ? icon.name : undefined}
+                class:list={[className]}
+                {...attrs}
+              >
+                {text}
+              </LinkButton>
+            )
+          )}
+        </div>
+      </div>
+      <Fragment set:html={code} />
+    </div>
+  </div>
+) : (
+  <Default />
+)}

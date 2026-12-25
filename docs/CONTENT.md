@@ -24,6 +24,10 @@ The home page has the sidebar of the other pages and no table of contents.
 `src/styles/site.css` keeps its columns the same as on the other pages, so
 that nothing moves when a reader goes from page to page.
 
+The top of the home page is `src/components/Hero.astro`. It shows the logo, the
+tagline and the buttons of `hero`, and the text and the code of `home`, from the
+frontmatter of `index.md`. transit colors the code as a block of `sql`.
+
 To add a group, add three things in one change: the folder, a group in the
 `sidebar` of `astro.config.mjs`, and a file in `cms/collections/`. A
 collection with no `fields` gets the fields of `cms/fields/page.yml`.
@@ -98,7 +102,7 @@ the description beside it come from the frontmatter of the page.
 `scripts/og.mjs` draws the image, and nothing else changes it. To change it, edit
 the script, run `node scripts/og.mjs` with usql on the `PATH` and the DejaVu fonts
 installed, and commit the image. Its list of databases is the same as in the
-tagline of the home page, so change both together. Other sites keep a copy of
+text at the top of the home page, so change both together. Other sites keep a copy of
 the image, so an old one can show for some time.
 
 ## Directives

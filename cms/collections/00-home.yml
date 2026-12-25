@@ -42,4 +42,10 @@ files:
                   options: [primary, secondary, minimal],
                   required: false,
                 }
+      - name: home
+        label: Text and code at the top
+        widget: object
+        fields:
+          - { name: text, label: Text, widget: text }
+          - { name: code, label: Code, widget: text }
       - { name: body, label: Body, widget: markdown }

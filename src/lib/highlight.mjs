@@ -15,6 +15,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { markdownToMdast } from "satteri";
+import { parse } from "yaml";
 
 // The root of the repository, where the build and the tests run.
 const root = pathToFileURL(process.cwd() + "/");
@@ -60,9 +61,15 @@ function codeNodes(node, out) {
   return out;
 }
 
+/** heroCode returns the code of "home" in the front matter of a page, or undefined. */
+export function heroCode(md) {
+  const front = /^---\n([\s\S]*?)\n---\n/.exec(md);
+  return front ? parse(front[1])?.home?.code : undefined;
+}
+
 /**
  * collect returns every code block of the pages and of the release notes
- * that has a language, once. It parses the Markdown with the parser of the
+ * that has a language, once, and the code at the top of the home page. It parses the Markdown with the parser of the
  * build, so a block has the text that the plugins see.
  */
 export function collect() {
@@ -73,10 +80,10 @@ export function collect() {
     }
   };
   for (const f of files("src/content/docs/", ".md")) {
-    add(readFileSync(fileURLToPath(new URL(f, root)), "utf8"), {
-      directive: true,
-      frontmatter: true,
-    });
+    const md = readFileSync(fileURLToPath(new URL(f, root)), "utf8");
+    add(md, { directive: true, frontmatter: true });
+    const code = heroCode(md);
+    if (code) blocks.set(key("sql", code), { language: "sql", text: normalize(code) });
   }
   // The notes of the releases, with the features that src/lib/releases.mjs
   // reads them with.

@@ -7,7 +7,7 @@ next:
   link: /start/install/
   label: Install usql
 hero:
-  tagline: One command line for PostgreSQL, MySQL, SQLite, SQL Server, Oracle, DuckDB and many other databases. It works like psql.
+  tagline: One command line
   image:
     file: ../../assets/logo.svg
   actions:
@@ -22,6 +22,22 @@ hero:
       link: https://github.com/xo/usql
       icon: external
       variant: minimal
+home:
+  text: for PostgreSQL, MySQL, SQLite, SQL Server, Oracle, DuckDB and many other databases. It works like psql.
+  code: |
+    -- Open a SQLite file and list its tables
+    \c sq:books.db
+    \dt
+
+    -- Run a query and save a chart of its rows
+    select a.name, count(*) as books
+    from authors a
+    join books b on b.author_id = a.id
+    group by a.name
+    \chart type=bar file=books.svg
+
+    -- Write the database as SQL for PostgreSQL
+    \dump -target postgres books.sql
 ---
 
 ::cast[A first session: open a SQLite file, list its tables, run a query, and draw a chart.]{name="tour"}
