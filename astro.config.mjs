@@ -41,6 +41,21 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg", replacesTitle: true },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/usql" }],
+      // The image that a link to a page shows when it is shared, which
+      // scripts/og.mjs draws. Starlight writes the other tags of Open Graph
+      // and the card of X from the title and the description of the page.
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: new URL("/og.png", site).href } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image:alt",
+            content: "The logo of usql, and a query in usql with its result",
+          },
+        },
+      ],
       customCss: ["./src/styles/site.css"],
       // The code blocks have the colors of onedark, the default style of the
       // syntax highlighting of usql, and of the terminal of the recordings.

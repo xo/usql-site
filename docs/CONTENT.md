@@ -89,6 +89,18 @@ such as `yaml`, `md` and `txt`, also stay with Expressive Code, because
 transit has no grammar for them. Expressive Code uses the theme `one-dark-pro`, so that
 every code block looks the same.
 
+## The share image
+
+A link to a page of the site shows `public/og.png` when somebody shares it in a
+chat or on a social network. The image is the same for every page. The title and
+the description beside it come from the frontmatter of the page.
+
+`scripts/og.mjs` draws the image, and nothing else changes it. To change it, edit
+the script, run `node scripts/og.mjs` with usql on the `PATH` and the DejaVu fonts
+installed, and commit the image. Its list of databases is the same as in the
+tagline of the home page, so change both together. Other sites keep a copy of
+the image, so an old one can show for some time.
+
 ## Directives
 
 A page holds Markdown and these directives, and nothing else (D4):

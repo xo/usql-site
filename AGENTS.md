@@ -50,7 +50,8 @@ add a row for it or delete it.
    `src/data/generated/highlight.json` is made by each build from the code
    blocks of the pages (D9), and is not committed. Each build also makes
    `public/demo/`, with hail's packer, and the databases of `demo/data/`,
-   with `demo/cmd/mkdata` (W19). Neither is committed. Change the source, then
+   with `demo/cmd/mkdata` (W19). Neither is committed. `public/og.png` is made by
+   `scripts/og.mjs`, by hand, and is committed. Change the source, then
    make the file again. For a fact of a reference page, the source is usql.
 
 2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.
