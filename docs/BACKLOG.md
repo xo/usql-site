@@ -510,3 +510,22 @@ Then the site moved to usql 1128b3c:
   which requires zuzu v0.13.0. The reference data is generated again, and
   only the version of usql changes.
 - Every recording is made again with 1128b3c.
+
+## W21. A tutorial and a gallery of real data: Done
+
+Status: done on 2026-12-26. The maintainer asked for a full tutorial of
+Vega-Lite, a gallery with larger charts of real data, and a chart of live
+stock prices.
+
+- `charts/tutorial.md` makes one chart of the CO2 in the air in five steps.
+- `charts/gallery.md` has eight charts of public data. The charts of the cafe
+  stay on their own pages, and its SQL is now on `charts/bar-and-line.md`.
+- `charts/live-prices.md` draws candlesticks of the prices of a stock, and of
+  the US Treasury yield, which needs no key.
+
+CONTENT.md says how the pictures are made.
+
+Left to do: draw the pictures again with the usql of the release, after
+zuzu fixes the labels of an axis. With zuzu v0.14.3, an axis with the ticks
+-0.6, 0.4 and 1.4 has the labels -1, 0 and 1. `gallery/charts/warming.json`
+gives its own `format` and `values`, so its labels are right.

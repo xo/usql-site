@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-`\chart spec=NAME` draws the chart that a [Vega-Lite](https://vega.github.io/vega-lite/) file describes, with the rows of the query as its data. Use it for a chart that the other options of `\chart` cannot make, such as a donut, or a line for each value of a column.
+`\chart spec=NAME` draws the chart that a [Vega-Lite](https://vega.github.io/vega-lite/) file describes, with the rows of the query as its data. Use it for a chart that the other options of `\chart` cannot make, such as a donut, or a line for each value of a column. The [tutorial](/charts/tutorial/) teaches Vega-Lite from the start, and the [gallery](/charts/gallery/) has larger examples.
 
 ::cast[Draw a donut chart and a line chart from two Vega-Lite files of the charts directory.]{name="chart-vega-lite"}
 
@@ -98,7 +98,7 @@ These options of `\chart` work with `spec`:
 
 ## What usql draws
 
-usql draws the chart itself, with no browser. It draws the marks `bar`, `line`, `area`, `point`, `circle`, `square`, `tick`, `rect`, `rule`, `text`, `arc` and `trail`, and the composite marks `boxplot`, `errorbar` and `errorband`. It leaves out a feature of Vega-Lite that it does not support, and draws the rest of the chart.
+usql draws the chart itself, with no browser. It draws the marks `bar`, `line`, `area`, `point`, `circle`, `square`, `tick`, `rect`, `rule`, `text`, `arc`, `trail` and `geoshape`, and the composite marks `boxplot`, `errorbar` and `errorband`. It leaves out a feature of Vega-Lite that it does not support, and draws the rest of the chart.
 
 ## Errors
 

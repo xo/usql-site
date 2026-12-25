@@ -1,0 +1,7 @@
+{
+  "mark": "line",
+  "encoding": {
+    "x": { "field": "date", "type": "temporal" },
+    "y": { "field": "co2", "type": "quantitative" }
+  }
+}

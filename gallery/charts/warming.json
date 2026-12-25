@@ -1,0 +1,81 @@
+{
+  "title": {
+    "text": "Every month is warmer now",
+    "subtitle": "Global temperature against the mean of 1951 to 1980. Source: NASA GISTEMP v4"
+  },
+  "vconcat": [
+    {
+      "width": 860,
+      "height": 230,
+      "mark": "rect",
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": { "values": [1880, 1900, 1920, 1940, 1960, 1980, 2000, 2020], "labelAngle": 0 }
+        },
+        "y": {
+          "field": "month",
+          "type": "ordinal",
+          "sort": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "title": null
+        },
+        "color": {
+          "field": "anomaly",
+          "type": "quantitative",
+          "title": "°C",
+          "scale": {
+            "domain": [-1.5, 0, 1.5],
+            "range": ["#2166ac", "#f4f4f2", "#b2182b"],
+            "clamp": true,
+            "interpolate": "lab"
+          }
+        }
+      }
+    },
+    {
+      "width": 860,
+      "height": 130,
+      "layer": [
+        {
+          "mark": { "type": "rule", "color": "#98a2b3" },
+          "encoding": { "y": { "datum": 0 } }
+        },
+        {
+          "mark": { "type": "line", "strokeWidth": 2, "color": "#b2182b" },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "title": null,
+              "scale": { "nice": false, "zero": false },
+              "axis": { "format": "d" }
+            },
+            "y": {
+              "aggregate": "mean",
+              "field": "anomaly",
+              "type": "quantitative",
+              "title": "Mean of the year (°C)",
+              "axis": { "format": ".1f", "values": [-0.5, 0, 0.5, 1, 1.5] },
+              "scale": { "domain": [-0.5, 1.5] }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

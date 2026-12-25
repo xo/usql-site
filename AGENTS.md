@@ -41,7 +41,8 @@ add a row for it or delete it.
 1. Do not edit generated files. `public/admin/` is made by
    `scripts/prepare.mjs` from `cms/`. A file of `public/casts/` is made by
    `cmd/record` from the script of the same name in `recordings/`, and so is
-   a folder of `public/charts/` and of `public/downloads/`. `src/data/generated/schemes.json` and the
+   a folder of `public/charts/` and of `public/downloads/`. `public/charts/gallery/` and
+   `public/downloads/gallery/` are made by `scripts/gallery.sh` from `gallery/`. `src/data/generated/schemes.json` and the
    four files `src/data/generated/reference-options.json`,
    `reference-commands.json`, `reference-settings.json` and
    `reference-environment.json` are made by `cmd/gen` from the Go modules

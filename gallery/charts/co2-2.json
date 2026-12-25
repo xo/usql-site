@@ -1,0 +1,12 @@
+{
+  "mark": "line",
+  "encoding": {
+    "x": { "field": "date", "type": "temporal", "title": null },
+    "y": {
+      "field": "co2",
+      "type": "quantitative",
+      "title": "CO₂ (parts per million)",
+      "scale": { "zero": false }
+    }
+  }
+}

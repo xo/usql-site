@@ -1,0 +1,20 @@
+{
+  "encoding": { "x": { "field": "date", "type": "temporal", "title": null } },
+  "layer": [
+    {
+      "mark": { "type": "line", "strokeWidth": 1, "color": "#9db4d6" },
+      "encoding": {
+        "y": {
+          "field": "co2",
+          "type": "quantitative",
+          "title": "CO₂ (parts per million)",
+          "scale": { "zero": false }
+        }
+      }
+    },
+    {
+      "mark": { "type": "line", "strokeWidth": 2.5, "color": "#1f4e8c" },
+      "encoding": { "y": { "field": "trend", "type": "quantitative" } }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "width": 860,
+  "height": 330,
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labels": true,
+        "ticks": true,
+        "grid": false,
+        "labelAngle": 0,
+        "labelOverlap": "greedy",
+        "labelSeparation": 26,
+        "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+      },
+      "scale": { "paddingInner": 0.3 }
+    },
+    "color": {
+      "field": "move",
+      "type": "nominal",
+      "legend": null,
+      "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "rule", "strokeWidth": 1.2 },
+      "encoding": {
+        "y": {
+          "type": "quantitative",
+          "scale": { "zero": false },
+          "field": "low",
+          "title": "Percent",
+          "axis": { "orient": "right" }
+        },
+        "y2": { "field": "high" }
+      }
+    },
+    {
+      "transform": [{ "filter": "datum.move == 'up'" }],
+      "mark": {
+        "type": "bar",
+        "fill": "#ffffff",
+        "strokeWidth": 1.4,
+        "cornerRadius": 0,
+        "minBandSize": 3
+      },
+      "encoding": {
+        "y": { "type": "quantitative", "scale": { "zero": false }, "field": "open" },
+        "y2": { "field": "close" },
+        "stroke": {
+          "field": "move",
+          "type": "nominal",
+          "legend": null,
+          "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+        }
+      }
+    },
+    {
+      "transform": [{ "filter": "datum.move == 'down'" }],
+      "mark": { "type": "bar", "strokeWidth": 1.4, "cornerRadius": 0 },
+      "encoding": {
+        "y": { "type": "quantitative", "scale": { "zero": false }, "field": "open" },
+        "y2": { "field": "close" },
+        "stroke": {
+          "field": "move",
+          "type": "nominal",
+          "legend": null,
+          "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+        }
+      }
+    },
+    {
+      "mark": { "type": "line", "strokeWidth": 2, "color": "#414a5b", "interpolate": "linear" },
+      "encoding": {
+        "y": { "type": "quantitative", "scale": { "zero": false }, "field": "average" },
+        "color": { "value": "#414a5b" }
+      }
+    }
+  ],
+  "title": {
+    "text": "The 10-year US Treasury yield, week by week",
+    "subtitle": "Hollow: up. Filled: down. The line is the mean of 10 weeks. Source: US Department of the Treasury"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": {
+    "text": "Six countries, six ways to make power",
+    "subtitle": "Share of electricity by source, 1990 to today. Source: Our World in Data, from Ember and the Energy Institute"
+  },
+  "facet": {
+    "field": "country",
+    "type": "nominal",
+    "title": null,
+    "sort": ["France", "Germany", "Brazil", "India", "United Kingdom", "United States"],
+    "header": { "labelFontSize": 13, "labelFontWeight": "bold" }
+  },
+  "columns": 3,
+  "spacing": 28,
+  "spec": {
+    "width": 260,
+    "height": 170,
+    "mark": { "type": "area", "line": false },
+    "encoding": {
+      "x": {
+        "field": "year",
+        "type": "quantitative",
+        "title": null,
+        "axis": { "format": "d", "tickCount": 4, "grid": false },
+        "scale": { "nice": false, "zero": false }
+      },
+      "y": {
+        "field": "twh",
+        "type": "quantitative",
+        "stack": "normalize",
+        "title": null,
+        "axis": { "format": "%", "tickCount": 3 }
+      },
+      "order": { "field": "rank" },
+      "color": {
+        "field": "source",
+        "type": "nominal",
+        "title": null,
+        "scale": {
+          "domain": ["Coal", "Oil", "Gas", "Nuclear", "Hydro", "Wind", "Solar", "Other renewables"],
+          "range": [
+            "#3b3f46",
+            "#7a6f63",
+            "#b9aa94",
+            "#8e6bbf",
+            "#2f6fb5",
+            "#4fb3bf",
+            "#f2b134",
+            "#6aa84f"
+          ]
+        },
+        "legend": { "orient": "bottom", "columns": 8 }
+      }
+    }
+  }
+}

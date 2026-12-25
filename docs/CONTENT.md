@@ -93,6 +93,26 @@ such as `yaml`, `md` and `txt`, also stay with Expressive Code, because
 transit has no grammar for them. Expressive Code uses the theme `one-dark-pro`, so that
 every code block looks the same.
 
+## The gallery
+
+`gallery/` holds the charts of the pages "Gallery", "Live prices" and
+"Tutorial": one SQL script for each chart, and its Vega-Lite file in
+`gallery/charts/`. `scripts/gallery.sh` runs the scripts with the usql on the
+`PATH`, all at the same time. It writes the pictures to
+`public/charts/gallery/` and copies the files to `public/downloads/gallery/`.
+
+The scripts read live data from the web. So a picture changes when it is drawn
+again, and the pages give the date of the pictures. Change the date on the
+pages "Gallery" and "Live prices" when you draw them again, and look at each
+picture.
+
+The pages show the same code as the files. `src/lib/gallery.test.mjs` fails
+when a page and a file differ, so change both together.
+
+Name the source of the data and its license on the page. The picture of the stock
+uses the data of Alpha Vantage. The maintainer decided on 2026-12-26 to publish
+it, because one picture is not a copy of the live feed.
+
 ## The share image
 
 A link to a page of the site shows `public/og.png` when somebody shares it in a

@@ -8,3 +8,7 @@ public/casts/
 .claude/
 src/content/docs/
 src/data/generated/
+
+# The pages show these files as they are.
+gallery/charts/
+public/downloads/

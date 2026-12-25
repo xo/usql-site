@@ -18,7 +18,7 @@ usql writes the file, then prints `Wrote chart to file "coffee.svg".` With `-q`,
 
 ![A bar chart titled Coffee sold, with one bar for each month from January to June.](/charts/chart-file/coffee.svg)
 
-In a terminal that draws images, the same `\chart` without `file=` draws the chart in place. The example uses the tables of the [gallery](/charts/gallery/#the-data).
+In a terminal that draws images, the same `\chart` without `file=` draws the chart in place. The example uses the tables of the [cafe](/charts/bar-and-line/#the-data).
 
 ## The file
 

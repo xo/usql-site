@@ -17,7 +17,7 @@ select hour, cups from hours order by hour
 \chart title='Cups by hour' file=hours.svg
 ```
 
-The script uses the tables of the [gallery](/charts/gallery/#the-data).
+The script uses the tables of the [cafe](/charts/bar-and-line/#the-data).
 
 ## Run a script with \i
 

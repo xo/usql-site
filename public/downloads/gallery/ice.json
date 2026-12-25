@@ -1,0 +1,45 @@
+{
+  "title": {
+    "text": "Arctic sea ice, one line for each year",
+    "subtitle": "Millions of square kilometers. Red is 2026, orange is 2012, the year with the least ice. Source: NSIDC Sea Ice Index v4"
+  },
+  "width": 820,
+  "height": 400,
+  "encoding": {
+    "x": {
+      "field": "day",
+      "type": "temporal",
+      "title": null,
+      "axis": { "format": "%b", "tickCount": "month", "grid": false }
+    },
+    "y": { "field": "extent", "type": "quantitative", "title": null, "scale": { "zero": true } }
+  },
+  "layer": [
+    {
+      "mark": { "type": "line", "strokeWidth": 0.8, "opacity": 0.7 },
+      "encoding": {
+        "detail": { "field": "year" },
+        "color": {
+          "field": "year",
+          "type": "quantitative",
+          "title": "Year",
+          "scale": { "range": ["#c9dcee", "#2b5c94"] },
+          "legend": { "format": "d" }
+        }
+      }
+    },
+    {
+      "transform": [{ "filter": "datum.year == 2012" }],
+      "mark": { "type": "line", "strokeWidth": 2, "color": "#e07b39" }
+    },
+    {
+      "transform": [{ "filter": "datum.year == 2026" }],
+      "mark": { "type": "line", "strokeWidth": 2.6, "color": "#b2182b" }
+    },
+    {
+      "mark": { "type": "text", "fontSize": 12, "fontWeight": "bold", "dy": 18 },
+      "transform": [{ "filter": "datum.label != ''" }],
+      "encoding": { "text": { "field": "label" } }
+    }
+  ]
+}

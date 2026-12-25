@@ -1,0 +1,69 @@
+{
+  "title": {
+    "text": "A year of weather in Central Park",
+    "subtitle": "Red: each day of 2026. Dark band: the usual range. Pale band: the records of 1996 to 2025, with a dot where 2026 broke one. Source: NOAA"
+  },
+  "vconcat": [
+    {
+      "width": 860,
+      "height": 320,
+      "encoding": {
+        "x": {
+          "field": "day",
+          "type": "temporal",
+          "title": null,
+          "axis": { "format": "%b", "tickCount": "month", "grid": false }
+        }
+      },
+      "layer": [
+        {
+          "mark": { "type": "bar", "width": 2.4, "color": "#eceae4" },
+          "encoding": {
+            "y": { "field": "record_low", "type": "quantitative", "title": "°C" },
+            "y2": { "field": "record_high" }
+          }
+        },
+        {
+          "mark": { "type": "bar", "width": 2.4, "color": "#cfc9bb" },
+          "encoding": {
+            "y": { "field": "usual_low", "type": "quantitative" },
+            "y2": { "field": "usual_high" }
+          }
+        },
+        {
+          "mark": { "type": "bar", "width": 1.6, "color": "#a33b4a" },
+          "encoding": { "y": { "field": "low", "type": "quantitative" }, "y2": { "field": "high" } }
+        },
+        {
+          "transform": [{ "filter": "datum.is_record" }],
+          "mark": { "type": "point", "filled": true, "size": 26, "color": "#1b2230" },
+          "encoding": { "y": { "field": "record_mark", "type": "quantitative" } }
+        },
+        {
+          "transform": [{ "filter": "datum.note != ''" }],
+          "mark": { "type": "text", "dy": -9, "fontSize": 11, "fontWeight": "bold" },
+          "encoding": { "y": { "field": "high", "type": "quantitative" }, "text": { "field": "note" } }
+        }
+      ]
+    },
+    {
+      "width": 860,
+      "height": 90,
+      "mark": { "type": "area", "color": "#2f6fb5", "opacity": 0.85, "interpolate": "step-after" },
+      "encoding": {
+        "x": {
+          "field": "day",
+          "type": "temporal",
+          "title": null,
+          "axis": { "format": "%b", "tickCount": "month", "grid": false }
+        },
+        "y": {
+          "field": "rain_total",
+          "type": "quantitative",
+          "title": "Rain so far (mm)",
+          "axis": { "tickCount": 3 }
+        }
+      }
+    }
+  ]
+}

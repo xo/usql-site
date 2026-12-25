@@ -9,7 +9,7 @@ sidebar:
 
 ::cast[Draw the sales of each month as bars and as lines, and the cups of each hour as a line, and write each chart to an SVG file.]{name="chart-bar-line"}
 
-The recording draws each chart in the terminal, as usql does in a terminal that draws images, such as Ghostty or kitty. Then it writes the same chart to an SVG file with `file=`, which this page shows. The examples use the tables of a small cafe. The [gallery](/charts/gallery/#the-data) has the SQL that makes them.
+The recording draws each chart in the terminal, as usql does in a terminal that draws images, such as Ghostty or kitty. Then it writes the same chart to an SVG file with `file=`, which this page shows. The examples use the tables of a small cafe. [The data](#the-data) has the SQL that makes them.
 
 ## The columns of the result
 
@@ -82,3 +82,32 @@ select month, coffee / 30.0 as coffee_per_day from sales order by month_no
 ```
 
 To round to whole numbers, use `round` in the query.
+
+## The data
+
+The examples of the chart pages use two tables of a small cafe: the cups sold each month, and the cups sold each hour of a day. Save this SQL as `cafe.sql`:
+
+```sql
+create table sales (
+  month_no integer primary key,
+  month text not null,
+  coffee integer not null,
+  tea integer not null,
+  cocoa integer not null
+);
+insert into sales values
+  (1, 'Jan', 1240, 860, 610), (2, 'Feb', 1180, 820, 560),
+  (3, 'Mar', 1310, 790, 420), (4, 'Apr', 1360, 740, 280),
+  (5, 'May', 1420, 700, 150), (6, 'Jun', 1490, 680, 90);
+create table hours (hour integer primary key, cups integer not null);
+insert into hours values
+  (7, 38), (8, 92), (9, 71), (10, 54), (11, 47), (12, 66),
+  (13, 58), (14, 41), (15, 49), (16, 35), (17, 22);
+```
+
+Then make the SQLite file `cafe.db` from it, and open it:
+
+```sh
+usql -X -q -f cafe.sql sq:cafe.db
+usql cafe.db
+```

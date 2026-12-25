@@ -1,0 +1,56 @@
+{
+  "title": {
+    "text": "Thirty years of afternoons in New York",
+    "subtitle": "How the highest temperature of the day spreads in each month, 1996 to 2025. Source: NOAA"
+  },
+  "width": 780,
+  "height": 480,
+  "transform": [
+    {
+      "density": "high",
+      "groupby": ["month", "name", "mean"],
+      "bandwidth": 1.1,
+      "extent": [-15, 42],
+      "as": ["t", "density"]
+    },
+    { "calculate": "-datum.month", "as": "base" },
+    { "calculate": "datum.base + datum.density * 24", "as": "top" }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "area", "stroke": "#ffffff", "strokeWidth": 1.5, "fillOpacity": 0.92 },
+      "encoding": {
+        "x": {
+          "field": "t",
+          "type": "quantitative",
+          "title": "Highest temperature of the day (°C)",
+          "axis": { "grid": false },
+          "scale": { "domain": [-15, 42], "nice": false }
+        },
+        "y": {
+          "field": "top",
+          "type": "quantitative",
+          "axis": null,
+          "scale": { "domain": [-12, 1.2], "nice": false }
+        },
+        "y2": { "field": "base" },
+        "detail": { "field": "month" },
+        "color": {
+          "field": "mean",
+          "type": "quantitative",
+          "legend": null,
+          "scale": { "range": ["#2f6fb5", "#7fb8c9", "#f2c14e", "#c8443c"], "interpolate": "lab" }
+        }
+      }
+    },
+    {
+      "transform": [{ "aggregate": [], "groupby": ["name", "base"] }],
+      "mark": { "type": "text", "align": "right", "baseline": "bottom", "dx": -8 },
+      "encoding": {
+        "x": { "value": 0 },
+        "y": { "field": "base", "type": "quantitative" },
+        "text": { "field": "name" }
+      }
+    }
+  ]
+}

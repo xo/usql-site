@@ -1,0 +1,92 @@
+{
+  "title": {
+    "text": "The air holds over a third more CO₂ than in 1958",
+    "subtitle": "Mean of each month at Mauna Loa, Hawaii, and the trend without the seasons. Source: NOAA GML"
+  },
+  "vconcat": [
+    {
+      "width": 760,
+      "height": 300,
+      "encoding": { "x": { "field": "date", "type": "temporal", "title": null } },
+      "layer": [
+        {
+          "mark": { "type": "line", "strokeWidth": 1, "color": "#9db4d6" },
+          "encoding": {
+            "y": {
+              "field": "co2",
+              "type": "quantitative",
+              "title": "CO₂ (parts per million)",
+              "scale": { "zero": false }
+            }
+          }
+        },
+        {
+          "mark": { "type": "line", "strokeWidth": 2.5, "color": "#1f4e8c" },
+          "encoding": { "y": { "field": "trend", "type": "quantitative" } }
+        },
+        {
+          "data": { "values": [{ "level": 400, "text": "400 ppm" }] },
+          "mark": { "type": "rule", "strokeDash": [4, 4], "color": "#c8443c" },
+          "encoding": { "x": null, "y": { "field": "level", "type": "quantitative" } }
+        },
+        {
+          "data": { "values": [{ "level": 400, "text": "400 ppm" }] },
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dy": -8,
+            "color": "#c8443c",
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": { "value": 6 },
+            "y": { "field": "level", "type": "quantitative" },
+            "text": { "field": "text" }
+          }
+        }
+      ]
+    },
+    {
+      "width": 760,
+      "height": 120,
+      "title": {
+        "text": "CO₂ falls each summer, while the plants of the north grow",
+        "anchor": "start",
+        "fontSize": 13
+      },
+      "mark": { "type": "bar" },
+      "encoding": {
+        "x": {
+          "field": "month",
+          "type": "ordinal",
+          "sort": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "title": null,
+          "axis": { "labelAngle": 0 }
+        },
+        "y": {
+          "aggregate": "mean",
+          "field": "season",
+          "type": "quantitative",
+          "title": "Difference from the trend (ppm)"
+        },
+        "color": {
+          "condition": { "test": "datum.mean_season > 0", "value": "#d9622b" },
+          "value": "#1f6fb2"
+        }
+      }
+    }
+  ]
+}

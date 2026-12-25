@@ -1,0 +1,136 @@
+{
+  "title": {
+    "text": "Daily prices, with the volume below",
+    "subtitle": "Hollow: up. Filled: down. The line is the mean of 20 sessions. Source: Alpha Vantage"
+  },
+  "spacing": 6,
+  "vconcat": [
+    {
+      "width": 860,
+      "height": 330,
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labels": false,
+            "ticks": false,
+            "grid": false,
+            "labelAngle": 0,
+            "labelOverlap": "greedy",
+            "labelSeparation": 26,
+            "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+          },
+          "scale": { "paddingInner": 0.3 }
+        },
+        "color": {
+          "field": "move",
+          "type": "nominal",
+          "legend": null,
+          "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+        }
+      },
+      "layer": [
+        {
+          "transform": [{ "aggregate": [], "groupby": ["symbol"] }],
+          "mark": { "type": "text", "align": "left", "baseline": "top", "fontSize": 22, "fontWeight": "bold" },
+          "encoding": {
+            "x": { "value": 8 },
+            "y": { "value": 8 },
+            "color": { "value": "#5f6b7d" },
+            "text": { "field": "symbol" }
+          }
+        },
+        {
+          "mark": { "type": "rule", "strokeWidth": 1.2 },
+          "encoding": {
+            "y": {
+              "type": "quantitative",
+              "scale": { "zero": false },
+              "field": "low",
+              "title": "US dollars",
+              "axis": { "orient": "right" }
+            },
+            "y2": { "field": "high" }
+          }
+        },
+        {
+          "transform": [{ "filter": "datum.move == 'up'" }],
+          "mark": {
+            "type": "bar",
+            "fill": "#ffffff",
+            "strokeWidth": 1.4,
+            "cornerRadius": 0,
+            "minBandSize": 3
+          },
+          "encoding": {
+            "y": { "type": "quantitative", "scale": { "zero": false }, "field": "open" },
+            "y2": { "field": "close" },
+            "stroke": {
+              "field": "move",
+              "type": "nominal",
+              "legend": null,
+              "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+            }
+          }
+        },
+        {
+          "transform": [{ "filter": "datum.move == 'down'" }],
+          "mark": { "type": "bar", "strokeWidth": 1.4, "cornerRadius": 0 },
+          "encoding": {
+            "y": { "type": "quantitative", "scale": { "zero": false }, "field": "open" },
+            "y2": { "field": "close" },
+            "stroke": {
+              "field": "move",
+              "type": "nominal",
+              "legend": null,
+              "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+            }
+          }
+        },
+        {
+          "mark": { "type": "line", "strokeWidth": 2, "color": "#414a5b", "interpolate": "linear" },
+          "encoding": {
+            "y": { "type": "quantitative", "scale": { "zero": false }, "field": "average" },
+            "color": { "value": "#414a5b" }
+          }
+        }
+      ]
+    },
+    {
+      "width": 860,
+      "height": 80,
+      "mark": { "type": "bar", "cornerRadius": 0 },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labels": true,
+            "ticks": true,
+            "grid": false,
+            "labelAngle": 0,
+            "labelOverlap": "greedy",
+            "labelSeparation": 26,
+            "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+          },
+          "scale": { "paddingInner": 0.3 }
+        },
+        "y": {
+          "field": "volume",
+          "type": "quantitative",
+          "title": "Volume",
+          "axis": { "orient": "right", "format": "~s", "tickCount": 2 }
+        },
+        "color": {
+          "field": "move",
+          "type": "nominal",
+          "legend": null,
+          "scale": { "domain": ["up", "down"], "range": ["#1f6fb2", "#d9622b"] }
+        }
+      }
+    }
+  ]
+}

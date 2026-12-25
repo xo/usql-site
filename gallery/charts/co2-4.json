@@ -1,0 +1,40 @@
+{
+  "encoding": { "x": { "field": "date", "type": "temporal", "title": null } },
+  "layer": [
+    {
+      "mark": { "type": "line", "strokeWidth": 1, "color": "#9db4d6" },
+      "encoding": {
+        "y": {
+          "field": "co2",
+          "type": "quantitative",
+          "title": "CO₂ (parts per million)",
+          "scale": { "zero": false }
+        }
+      }
+    },
+    {
+      "mark": { "type": "line", "strokeWidth": 2.5, "color": "#1f4e8c" },
+      "encoding": { "y": { "field": "trend", "type": "quantitative" } }
+    },
+    {
+      "data": { "values": [{ "level": 400, "text": "400 ppm" }] },
+      "mark": { "type": "rule", "strokeDash": [4, 4], "color": "#c8443c" },
+      "encoding": { "x": null, "y": { "field": "level", "type": "quantitative" } }
+    },
+    {
+      "data": { "values": [{ "level": 400, "text": "400 ppm" }] },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dy": -8,
+        "color": "#c8443c",
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": { "value": 6 },
+        "y": { "field": "level", "type": "quantitative" },
+        "text": { "field": "text" }
+      }
+    }
+  ]
+}

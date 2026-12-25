@@ -1,0 +1,31 @@
+{
+  "title": {
+    "text": "When New York takes a taxi",
+    "subtitle": "Yellow taxi trips that start in each hour, mean of the days of January 2024. Source: NYC Taxi and Limousine Commission"
+  },
+  "width": 860,
+  "height": 300,
+  "mark": { "type": "rect", "cornerRadius": 3 },
+  "encoding": {
+    "x": {
+      "field": "hour",
+      "type": "ordinal",
+      "title": "Hour of the day",
+      "axis": { "labelAngle": 0 },
+      "scale": { "paddingInner": 0.06 }
+    },
+    "y": {
+      "field": "day",
+      "type": "ordinal",
+      "sort": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "title": null,
+      "scale": { "paddingInner": 0.08 }
+    },
+    "color": {
+      "field": "trips",
+      "type": "quantitative",
+      "title": "Trips an hour",
+      "scale": { "range": ["#eef4fb", "#7fb0e6", "#1f5fb0", "#0b2a55"] }
+    }
+  }
+}

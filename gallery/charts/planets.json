@@ -1,0 +1,65 @@
+{
+  "title": {
+    "text": "How you look decides what you find",
+    "subtitle": "Planets of other stars, by the method that found them. Source: NASA Exoplanet Archive"
+  },
+  "facet": {
+    "field": "method",
+    "type": "nominal",
+    "title": null,
+    "sort": ["Transit", "Radial velocity", "Microlensing", "Imaging"],
+    "header": { "labelFontSize": 13, "labelFontWeight": "bold" }
+  },
+  "columns": 2,
+  "spacing": 24,
+  "spec": {
+    "width": 410,
+    "height": 230,
+    "encoding": {
+      "x": {
+        "field": "distance",
+        "type": "quantitative",
+        "scale": { "type": "log", "domain": [0.005, 10000] },
+        "title": "Distance from the star (Earth = 1)",
+        "axis": { "format": "~r", "tickCount": 6 }
+      },
+      "y": {
+        "field": "mass",
+        "type": "quantitative",
+        "scale": { "type": "log", "domain": [0.1, 10000] },
+        "title": "Mass (Earth = 1)",
+        "axis": { "format": "~r", "tickCount": 5 }
+      }
+    },
+    "layer": [
+      {
+        "mark": { "type": "circle", "size": 14, "opacity": 0.35, "color": "#2f6fb5", "clip": true }
+      },
+      {
+        "data": {
+          "values": [
+            { "distance": 1, "mass": 1, "n": "Earth" },
+            { "distance": 5.2, "mass": 318, "n": "Jupiter" }
+          ]
+        },
+        "mark": {
+          "type": "point",
+          "shape": "cross",
+          "filled": true,
+          "size": 70,
+          "color": "#1b2230"
+        }
+      },
+      {
+        "data": {
+          "values": [
+            { "distance": 1, "mass": 1, "n": "Earth" },
+            { "distance": 5.2, "mass": 318, "n": "Jupiter" }
+          ]
+        },
+        "mark": { "type": "text", "dx": 9, "align": "left", "fontWeight": "bold" },
+        "encoding": { "text": { "field": "n" } }
+      }
+    ]
+  }
+}
