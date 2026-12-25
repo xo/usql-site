@@ -2,7 +2,7 @@
 title: Gallery
 description: Charts of real data that usql reads from the web and draws with one script, each with its query and its Vega-Lite file.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Each chart on this page is one SQL script and one [Vega-Lite file](/charts/vega-lite/). usql reads the data from the web, with DuckDB in memory, and draws the chart itself. There is no server, no browser and no other program.

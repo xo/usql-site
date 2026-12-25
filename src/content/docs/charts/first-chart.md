@@ -24,7 +24,8 @@ order by sales.month
 | --- | --- |
 | `title` | the title of the chart |
 | `subtitle` | the subtitle |
-| `type` | `bar` or `line` |
+| `type` | [the kind of the chart](/charts/kinds/), such as `bar`, `line` or `scatter` |
+| `x`, `y`, `color` | the columns to draw |
 | `size` | the size in pixels, as `WIDTHxHEIGHT`. The default is `800x600` |
 | `bg` | the color of the background, such as `black` or `'#f0f0f0'` |
 | `prec` | the number of decimal places of the values |

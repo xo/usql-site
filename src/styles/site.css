@@ -697,6 +697,7 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
 }
 
 .usql-terminal__screen {
+  position: relative;
   height: 32rem;
   padding: 0.5rem;
   background: #282c34;
@@ -704,6 +705,23 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
 }
 
 .usql-terminal__screen[hidden] {
+  display: none;
+}
+
+/* The images of the terminal, such as the charts of usql. src/scripts/images.ts
+   puts the layer over the canvas and each image on its line. */
+.usql-terminal__images {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.usql-terminal__images img {
+  position: absolute;
+  max-width: none;
+}
+
+.usql-terminal__images img[hidden] {
   display: none;
 }
 

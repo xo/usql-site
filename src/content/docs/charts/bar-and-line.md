@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-`\chart` draws the result of a query as a bar chart or a line chart. The columns of the result give the labels and the series of the chart. The option `type` chooses bars or lines.
+With no other option, `\chart` draws the result of a query as a bar chart or a line chart. The columns of the result give the labels and the series of the chart. The option `type` chooses bars or lines, or one of [the other kinds](/charts/kinds/).
 
 ::cast[Draw the sales of each month as bars and as lines, and the cups of each hour as a line, and write each chart to an SVG file.]{name="chart-bar-line"}
 
@@ -27,6 +27,8 @@ select month, coffee, tea, cocoa from sales order by month_no;
 ```
 
 ![A bar chart of the cups of coffee, tea and cocoa sold each month from January to June. Each month has three bars side by side.](/charts/chart-bar-line/sales-bar.svg)
+
+To draw only some columns, name them, as in `x=month y=coffee,tea`.
 
 A result with a column of labels gives a bar chart. Each label has one bar for each series, side by side.
 
@@ -57,9 +59,11 @@ To draw this result as bars, add `type=bar`.
 
 ## The labels
 
-The labels of the x axis are in the order of the rows. To change the order, use `order by` in the query.
+The labels of the x axis are in the order of the rows. To change the order, use `order by` in the query. When there is no room for every label, usql leaves some out.
 
-The title of the x axis is the name of the column of labels. The title of the y axis is `value`, and the title of the legend is `series`. No option changes them. To change the name of a series, change the name of its column with `as`. [Size, colors and titles](/charts/size-colors-titles/#the-names-of-the-series) shows it.
+A line chart whose first column holds dates in order has an axis of time.
+
+The title of the x axis is the name of the column of labels. A chart of one series has the name of its column on the y axis. To change the name of a series, change the name of its column with `as`. [Size, colors and titles](/charts/size-colors-titles/#the-names-of-the-series) shows it.
 
 ## A NULL value
 

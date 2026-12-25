@@ -71,6 +71,8 @@ A pattern is a pattern of SQL `LIKE`: `%` matches any text. You can give `-table
 \dump -data-only -exclude-table 'log%' data.sql
 ```
 
+With `-table`, the script has no `CREATE SCHEMA`, as with `pg_dump`. If the schema does not exist where you run the script, create it first.
+
 `\?` shows every option of `\dump`, and the [options of a dump](/reference/options/#options-of-a-dump) in the reference describe them. `--dump` takes the same options, with two dashes.
 
 ## Dump for another database

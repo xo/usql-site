@@ -29,10 +29,10 @@ import (
 	"github.com/xo/sqlite3wasm"
 )
 
-// data holds the databases, which go run ./cmd/mkdata makes, and the files
-// that the shell starts with.
+// data holds the databases and the charts of the gallery, which go run
+// ./cmd/mkdata makes, and the files that the shell starts with.
 //
-//go:embed data/*.db home
+//go:embed data/*.db data/charts home
 var data embed.FS
 
 // home is the home directory of the shell, /home/user, as a name in the
@@ -110,6 +110,31 @@ func load() (*vfs.Mem, error) {
 			return nil, err
 		}
 		if err := writeFile(user, path.Join(home, path.Base(name)), buf); err != nil {
+			return nil, err
+		}
+	}
+	// the scripts of the gallery go to charts/, and their Vega-Lite files to
+	// the directory that usql reads the files of \chart spec= from
+	specs := path.Join(home, ".config/usql/charts")
+	for _, dir := range []string{"charts", ".config", ".config/usql", ".config/usql/charts"} {
+		if err := user.Mkdir(path.Join(home, dir), 0o755); err != nil {
+			return nil, err
+		}
+	}
+	charts, err := fs.ReadDir(data, "data/charts")
+	if err != nil {
+		return nil, err
+	}
+	for _, d := range charts {
+		buf, err := data.ReadFile(path.Join("data/charts", d.Name()))
+		if err != nil {
+			return nil, err
+		}
+		dir := path.Join(home, "charts")
+		if path.Ext(d.Name()) == ".json" {
+			dir = specs
+		}
+		if err := writeFile(user, path.Join(dir, d.Name()), buf); err != nil {
 			return nil, err
 		}
 	}

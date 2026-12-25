@@ -470,8 +470,8 @@ and reads the file again with `sq:`.
 
 What is left:
 
-1. The history file of usql and its pager use the process, so the history
-   stays in memory and the pager does not start (usql's W94).
+1. The history file of usql uses the process, so the history stays in memory
+   (usql's W94). The pager works since W22.
 2. A dump of `northwind.db` to DuckDB needs `-allow-lossy -allow-text`.
    The data of the file decides this, so no release of dbmeta removes it.
 
@@ -525,7 +525,45 @@ stock prices.
 
 CONTENT.md says how the pictures are made.
 
-Left to do: draw the pictures again with the usql of the release, after
-zuzu fixes the labels of an axis. With zuzu v0.14.3, an axis with the ticks
--0.6, 0.4 and 1.4 has the labels -1, 0 and 1. `gallery/charts/warming.json`
-gives its own `format` and `values`, so its labels are right.
+Left to do: draw the pictures again with the usql of the release. zuzu v0.14.5
+fixed the labels of an axis whose ticks are not round, such as -0.6, 0.4 and
+1.4.
+
+## W22. Charts, live data and the pager in the demo
+
+The maintainer asked on 2026-12-26 that the DuckDB examples and the charts work
+in the browser, and that `less` is the pager of the demo.
+
+Done:
+
+- `less` is the pager. `demo/session.json` sets `PAGER`, and usql runs the pager
+  with the runner of the shell (usql's W105).
+- `\chart` draws in the terminal of `/start/try/`. ghostty-web 0.4.0 draws no
+  image, so `src/lib/kitty.mjs` takes the images of the Kitty protocol out of the
+  output, and `src/scripts/images.ts` draws them over the terminal. The page
+  sets `USQL_TERM_GRAPHICS=kitty`. The packer's page at `/demo/` does not, and
+  `\chart` says there that the terminal has no graphics.
+- The shell has `charts.sql`, which draws a chart of each kind from Northwind,
+  and `charts/` with the scripts of the gallery whose data a page can read.
+  `demo/cmd/mkdata` copies them from `gallery/`.
+- The demo has the chart renderer of usql, so its module grew from 60.2 MB to
+  87.1 MB, or from 13.9 MB to 20.4 MB with gzip. GitHub Pages takes no file over
+  100 MB.
+
+- DuckDB reads a URL with a request of the browser. duckdbwasm added this for
+  the demo. On 2026-12-26, the six scripts of `charts/` drew their charts in
+  Chrome.
+
+A browser refuses the data of a server that sends no
+`Access-Control-Allow-Origin`. The servers of `ice`, `planets`, `taxi` and `yield`
+send none, and the server of `warming` did not answer on that day, so the demo
+leaves these scripts out.
+
+## W23. A page for the kinds of charts: Done
+
+usql draws eight kinds of charts (usql's W104). `charts/kinds.md` shows them with
+the code of `demo/home/charts.sql`, and `scripts/gallery.sh` draws its pictures.
+A test checks that the page and the script are the same.
+
+The candlesticks of `gallery/charts/stock.json` and `yield.json` had labels one
+day early west of UTC. They now use `utcFormat`.

@@ -25,6 +25,7 @@
 // runs.
 
 import type { Terminal } from "ghostty-web";
+import { TerminalImages } from "./images";
 
 declare global {
   interface Window {
@@ -104,6 +105,15 @@ function withZone(env: string[]): string[] {
   }
   if (zone === "" || env.some((v) => v.startsWith("TZ="))) return env;
   return env.concat(`TZ=${zone}`);
+}
+
+/**
+ * withGraphics tells usql that the terminal draws the images of Kitty, which
+ * TerminalImages does. The packer's own page at /demo/ draws none, so
+ * session.json does not say it.
+ */
+function withGraphics(env: string[]): string[] {
+  return env.concat("USQL_TERM_GRAPHICS=kitty");
 }
 
 /** readJSON fetches a file of the demo, and returns undefined when it fails. */
@@ -208,6 +218,7 @@ async function start(figure: HTMLElement, view: { state: string; term?: Terminal
   fit.fit();
   fit.observeResize();
   view.term = term;
+  const images = new TerminalImages(term, screen);
 
   const worker = new Worker(base + "worker.js");
   let running = false;
@@ -219,8 +230,8 @@ async function start(figure: HTMLElement, view: { state: string; term?: Terminal
       module: base + "main.wasm",
       options: {
         ...session?.options,
-        env: withZone(
-          Array.isArray(session?.options?.env) ? (session?.options?.env as string[]) : []
+        env: withGraphics(
+          withZone(Array.isArray(session?.options?.env) ? (session?.options?.env as string[]) : [])
         ),
         cols: term.cols,
         rows: term.rows,
@@ -234,7 +245,7 @@ async function start(figure: HTMLElement, view: { state: string; term?: Terminal
         say("");
         view.state = "running";
         // ghostty-web 0.4.0 throws a RangeError on an empty write.
-        if (msg.data.length > 0) term.write(msg.data);
+        if (msg.data.length > 0) images.write(msg.data);
         break;
       case "exit":
         running = false;

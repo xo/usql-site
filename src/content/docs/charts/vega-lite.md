@@ -2,7 +2,7 @@
 title: Charts from a Vega-Lite file
 description: Draw any chart that a Vega-Lite file describes, such as a donut or a line for each group, with the rows of a query as its data.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 `\chart spec=NAME` draws the chart that a [Vega-Lite](https://vega.github.io/vega-lite/) file describes, with the rows of the query as its data. Use it for a chart that the other options of `\chart` cannot make, such as a donut, or a line for each value of a column. The [tutorial](/charts/tutorial/) teaches Vega-Lite from the start, and the [gallery](/charts/gallery/) has larger examples.
@@ -94,7 +94,9 @@ These options of `\chart` work with `spec`:
 | `bg` | the color of the background, used only when the file gives no `background` |
 | `prec` | the number of decimal places of the values |
 
-`title`, `subtitle` and `type` are an error with `spec`, because the file says how to draw the chart. Put the title in the file.
+`title`, `type`, `x` and the other options that describe a chart are an error with `spec`, because the file says how to draw the chart. Put the title in the file.
+
+To start from a chart that usql makes, print its file with [`\chart source`](/charts/kinds/#change-more-than-the-options-do).
 
 ## What usql draws
 

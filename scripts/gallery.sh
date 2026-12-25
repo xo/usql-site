@@ -4,7 +4,7 @@
 # public/downloads/gallery/. Run it in the repository root, with the usql that
 # the site documents on the PATH:
 #
-#   bash scripts/gallery.sh            every chart
+#   bash scripts/gallery.sh            every chart, and public/charts/kinds/
 #   bash scripts/gallery.sh ice power  the charts of these scripts
 
 set -uo pipefail
@@ -38,8 +38,24 @@ draw() {
   echo "$n: $(cd "$dir" && ls ./*.svg | tr '\n' ' ')"
 }
 
+# The page of the kinds of charts shows the charts of the demo's charts.sql,
+# from the Northwind database that demo/cmd/mkdata makes.
+kinds() {
+  local dir="$tmp/kinds"
+  mkdir -p "$dir" public/charts/kinds
+  cp demo/data/northwind.db "$dir/"
+  awk 'BEGIN { split("bar line share scatter histogram heatmap boxplot", n) }
+    /^\\chart/ { $0 = $0 " file=" n[++i] ".svg" } { print }' demo/home/charts.sql >"$dir/charts.sql"
+  (cd "$dir" && HOME=$dir XDG_CONFIG_HOME=$dir/.config usql -X --uset on_error_stop=true -f charts.sql sq:northwind.db) || return 1
+  cp "$dir"/*.svg public/charts/kinds/
+}
+
 # Every chart has its own source, so all of them draw at the same time.
 pids=()
+if [ $# -eq 0 ]; then
+  kinds &
+  pids+=($!)
+fi
 for n in "${names[@]}"; do
   draw "$n" &
   pids+=($!)

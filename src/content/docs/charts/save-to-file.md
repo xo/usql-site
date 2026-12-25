@@ -2,7 +2,7 @@
 title: Save a chart to a file
 description: Write a chart to an SVG file with \chart file=, to open it in a browser or to put it in a document.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 `file=NAME` writes the chart to an SVG file, and usql draws nothing in the terminal. A browser opens the file, and a page or a document can show it.

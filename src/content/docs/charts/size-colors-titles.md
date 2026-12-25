@@ -2,7 +2,7 @@
 title: Size, colors and titles
 description: Give a chart a title and a subtitle, name its series, and set its size in pixels.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 The options of `\chart` set the title, the subtitle and the size of a chart. The names of the columns of the query name the series.

@@ -17,6 +17,21 @@ Try these:
 
   usql examples.db -c 'select * from books'
 
+Draw charts from Northwind. \chart help lists the kinds:
+
+  usql northwind.db
+  \i charts.sql
+
+Draw charts from live data. DuckDB gets it from the server that has it:
+
+  usql duckdb:
+  \i charts/stock.sql
+  \i charts/weather.sql
+
+  ls charts
+
+Output that does not fit on the terminal opens in less. Press q to leave it.
+
 Dump a SQLite database into a new DuckDB file:
 
   usql examples.db

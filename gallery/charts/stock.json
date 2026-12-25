@@ -20,7 +20,7 @@
             "labelAngle": 0,
             "labelOverlap": "greedy",
             "labelSeparation": 26,
-            "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+            "labelExpr": "utcFormat(toDate(datum.value), '%b %d')"
           },
           "scale": { "paddingInner": 0.3 }
         },
@@ -114,7 +114,7 @@
             "labelAngle": 0,
             "labelOverlap": "greedy",
             "labelSeparation": 26,
-            "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+            "labelExpr": "utcFormat(toDate(datum.value), '%b %d')"
           },
           "scale": { "paddingInner": 0.3 }
         },

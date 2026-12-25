@@ -89,6 +89,9 @@ func testDemo(p *tab) {
 	n = p.typeLine(`\dt`)
 	p.waitDemo(`\dt`, 30*time.Second, n, regexp.MustCompile(`(?m)^\(17 rows\)$`))
 
+	p.checkPager()
+	p.checkCharts()
+
 	n = p.typeLine(`\q`)
 	n = p.waitDemo(`\q`, 30*time.Second, n, shellPrompt)
 
@@ -143,6 +146,54 @@ func testDemo(p *tab) {
 		}
 	}
 	p.checkClean()
+}
+
+// checkPager runs a query whose result is taller than the terminal. It opens in
+// less, on the alternate screen, and q goes back to the prompt.
+func (p *tab) checkPager() {
+	p.t.Helper()
+	p.typeLine("select order_id from orders;")
+	p.waitDemo("less", 30*time.Second, 0, regexp.MustCompile(`(?m)^\s+order_id\s*\n[^$]*\n:$`))
+	if err := chromedp.Do(p.ctx, chromedp.KeyEvent("q")); err != nil {
+		p.t.Fatalf("typing q: %v", err)
+	}
+	p.waitDemo("the prompt after less", 30*time.Second, 0, regexp.MustCompile(`from orders;\nsq:/home/user/northwind\.db=>$`))
+}
+
+// chartsJS returns the number of the images of the terminal, and the number of
+// those that the terminal shows.
+const chartsJS = `(() => {
+	const all = [...document.querySelectorAll(".usql-terminal__images img")];
+	return [all.length, all.filter((i) => !i.hidden && i.naturalWidth > 0).length];
+})()`
+
+// checkCharts runs charts.sql, whose seven charts the page draws over the
+// terminal. An image goes away when a command clears the screen.
+func (p *tab) checkCharts() {
+	p.t.Helper()
+	wait := func(what string, ok func(all, shown int) bool) {
+		p.t.Helper()
+		var n []int
+		for end := time.Now().Add(60 * time.Second); time.Now().Before(end); time.Sleep(100 * time.Millisecond) {
+			var err error
+			if n, err = chromedp.Run(p.ctx, chromedp.Evaluate[[]int](chartsJS)); err != nil {
+				p.t.Fatalf("reading the images: %v", err)
+			}
+			if ok(n[0], n[1]) {
+				return
+			}
+		}
+		p.t.Fatalf("%s: the terminal has %v images, all and shown. It shows:\n%s", what, n, tail(p.demoText(), 40))
+	}
+	n := p.typeLine(`\i charts.sql`)
+	wait(`\i charts.sql`, func(all, shown int) bool { return all == 7 && shown > 0 })
+	p.waitDemo("the prompt after the charts", 30*time.Second, n, northwindPrompt)
+	if text := p.demoText(); strings.Contains(text, "error:") {
+		p.t.Errorf("charts.sql printed an error:\n%s", tail(text, 60))
+	}
+	p.typeLine(`\! clear`)
+	wait("clear", func(_, shown int) bool { return shown == 0 })
+	p.waitDemo("the prompt after clear", 30*time.Second, 0, northwindPrompt)
 }
 
 // testFullWindow opens the packer's page of the demo at /demo/, which shows

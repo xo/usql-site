@@ -2,7 +2,7 @@
 title: Live prices
 description: Read the prices of a stock from the web in a query, and draw them as candlesticks with the volume and a moving average.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 A candlestick shows the prices of one period. The thin line goes from the lowest price to the highest. The body goes from the first price to the last. usql can read the prices from the web and draw them with one script, and no other program.
@@ -79,7 +79,7 @@ select content from read_text('https://www.alphavantage.co/query?function=TIME_S
             "labelAngle": 0,
             "labelOverlap": "greedy",
             "labelSeparation": 26,
-            "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+            "labelExpr": "utcFormat(toDate(datum.value), '%b %d')"
           },
           "scale": { "paddingInner": 0.3 }
         },
@@ -173,7 +173,7 @@ select content from read_text('https://www.alphavantage.co/query?function=TIME_S
             "labelAngle": 0,
             "labelOverlap": "greedy",
             "labelSeparation": 26,
-            "labelExpr": "timeFormat(toDate(datum.value), '%b %d')"
+            "labelExpr": "utcFormat(toDate(datum.value), '%b %d')"
           },
           "scale": { "paddingInner": 0.3 }
         },

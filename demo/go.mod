@@ -3,10 +3,10 @@ module github.com/xo/usql-site/demo
 go 1.27.4
 
 require (
-	github.com/xo/duckdbwasm v0.3.2
-	github.com/xo/hail v0.2.0
+	github.com/xo/duckdbwasm v0.4.0
+	github.com/xo/hail v0.2.1
 	github.com/xo/sqlite3wasm v0.2.1
-	github.com/xo/usql v0.19.13-0.20261225165929-d74d74307a44
+	github.com/xo/usql v0.19.13-0.20261225215709-63e1a1bac831
 )
 
 require (
@@ -61,13 +61,13 @@ require (
 	github.com/itchyny/timefmt-go v0.1.9 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
-	github.com/jackc/pgx/v5 v5.13.0 // indirect
+	github.com/jackc/pgx/v5 v5.14.0 // indirect
 	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade // indirect
 	github.com/jonboulle/clockwork v0.5.0 // indirect
 	github.com/kardianos/osext v0.0.0-20190222173326-2bc1f35cddc0 // indirect
 	github.com/kenshaw/colors v0.2.4 // indirect
-	github.com/kenshaw/rasterm v0.3.1 // indirect
+	github.com/kenshaw/rasterm v0.4.0 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
@@ -88,7 +88,7 @@ require (
 	github.com/mithrandie/ternary v1.1.1 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/nakagami/chacha20 v0.1.0 // indirect
-	github.com/nakagami/firebirdsql v0.9.25 // indirect
+	github.com/nakagami/firebirdsql v0.9.26 // indirect
 	github.com/ncruces/go-strftime v1.2.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pierrec/lz4/v4 v4.2.0 // indirect
@@ -106,10 +106,10 @@ require (
 	github.com/tetratelabs/wazero v1.12.0 // indirect
 	github.com/ulikunitz/xz v0.5.18 // indirect
 	github.com/vertica/vertica-sql-go v1.4.0 // indirect
-	github.com/xo/cassandra v0.3.0 // indirect
+	github.com/xo/cassandra v0.3.1 // indirect
 	github.com/xo/dbfwd v0.4.0 // indirect
-	github.com/xo/dbimp v0.28.0 // indirect
-	github.com/xo/dbmeta v0.55.14 // indirect
+	github.com/xo/dbimp v0.29.0 // indirect
+	github.com/xo/dbmeta v0.55.15 // indirect
 	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
@@ -117,12 +117,12 @@ require (
 	github.com/xo/magic/compress/xz v0.10.1 // indirect
 	github.com/xo/magic/compress/zstd v0.6.0 // indirect
 	github.com/xo/odbc v0.4.3 // indirect
-	github.com/xo/okage v0.27.0 // indirect
-	github.com/xo/oracle v0.4.6 // indirect
-	github.com/xo/ox v0.10.2 // indirect
+	github.com/xo/okage v0.27.1 // indirect
+	github.com/xo/oracle v0.4.8 // indirect
+	github.com/xo/ox v0.10.4 // indirect
 	github.com/xo/ox/yaml v0.2.0 // indirect
 	github.com/xo/rline v0.19.6 // indirect
-	github.com/xo/rline/config v0.3.0 // indirect
+	github.com/xo/rline/config v0.3.1 // indirect
 	github.com/xo/tblfmt v0.26.1 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
 	github.com/xo/transit v0.14.1 // indirect
@@ -142,9 +142,9 @@ require (
 	github.com/xo/transit/grammars/usql v0.14.1 // indirect
 	github.com/xo/transit/grammars/ydb v0.14.1 // indirect
 	github.com/xo/transit/styles v0.14.1 // indirect
-	github.com/xo/zuzu v0.14.2 // indirect
+	github.com/xo/zuzu v0.14.5 // indirect
 	github.com/ydb-platform/ydb-go-genproto v0.0.0-20261203151458-31e18c080d07 // indirect
-	github.com/ydb-platform/ydb-go-sdk/v3 v3.160.2 // indirect
+	github.com/ydb-platform/ydb-go-sdk/v3 v3.161.0 // indirect
 	github.com/yookoala/realpath v1.0.0 // indirect
 	github.com/zeebo/xxh3 v1.2.1 // indirect
 	gitlab.com/nyarla/go-crypt v0.0.0-20160106005555-d9a5dc2b789b // indirect

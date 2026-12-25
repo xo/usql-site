@@ -2,7 +2,7 @@
 title: Entity relationship diagrams
 description: Draw the tables of a schema and the foreign keys between them with \erd, and write the diagram to a PNG or SVG file.
 sidebar:
-  order: 7
+  order: 11
 ---
 
 `\erd` draws an entity relationship diagram of the tables of a schema. Each table is a box with its columns, their types and their keys. Each foreign key is a line between two tables. usql draws the diagram with the same renderer as `\chart`.

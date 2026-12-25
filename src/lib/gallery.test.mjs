@@ -54,3 +54,13 @@ test("the downloads are the files of the gallery", () => {
     assert.equal(read(`public/downloads/gallery/${f}`), read(`gallery/charts/${f}`));
   }
 });
+
+test("the page of the kinds shows the script of the demo", () => {
+  const shown = blocks(page("kinds"), "sql");
+  const parts = read("demo/home/charts.sql").split("\n\n").slice(1);
+  assert.equal(parts.length, 7);
+  for (const part of parts) {
+    const sql = part.trimEnd().replace(/^--.*\n/, "") + "\n";
+    assert.ok(shown.includes(sql), `the page does not show:\n${sql}`);
+  }
+});

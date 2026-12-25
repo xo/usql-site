@@ -10,7 +10,8 @@
             "PATH=/bin",
             "TERM=xterm-256color",
             "COLORTERM=truecolor",
-            "LANG=C.UTF-8"
+            "LANG=C.UTF-8",
+            "PAGER=less"
         ],
         "dir": "/home/user"
     }

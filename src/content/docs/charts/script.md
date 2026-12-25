@@ -2,7 +2,7 @@
 title: Charts in a script
 description: Run a script of charts with \i at the prompt or with -f, and why -f draws no chart in the terminal.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 A script can hold `\chart` as it holds any other meta command. Run the script with `\i` at the prompt, and usql draws each chart. A script that runs with `-f` writes a chart to a file, and draws no chart in the terminal.

@@ -2,7 +2,7 @@
 title: "Tutorial: draw your own chart"
 description: Go from a query to a finished Vega-Lite chart in five steps, with the CO₂ in the air since 1958 as the data.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 This tutorial makes the chart below. It starts with four lines of JSON, and each step adds one idea. You need usql, and no database server.

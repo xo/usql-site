@@ -107,11 +107,11 @@ console.log(
 
 // The demo: the hail shell with usql, in the browser (W19). The packer builds
 // the module with Go, with the tags of GOFLAGS: only the drivers sqlite3wasm
-// and duckdbwasm of usql, and every applet of hail. GitHub Pages takes no
-// file over 100 MB. -vendor writes the files of ghostty-web beside the page,
-// so that it loads nothing from another host (D6). The module of each
-// driver, SQLite and DuckDB, goes beside the page too, from the Go module of
-// the driver. The driver fetches it when usql first opens a database of it,
+// and duckdbwasm of usql, its chart renderer, and every applet of hail. GitHub
+// Pages takes no file over 100 MB. -vendor writes the files of ghostty-web
+// beside the page, so that it loads nothing from another host (D6). The module
+// of each driver, SQLite and DuckDB, goes beside the page too, from the Go
+// module of the driver. The driver fetches it when usql first opens a database of it,
 // and checks it against the SHA-256 that the driver holds.
 if (process.env.USQL_SITE_NO_DEMO === "1") {
   console.log("demo: skipped, because USQL_SITE_NO_DEMO is 1");
@@ -138,7 +138,7 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
       join(root, "public", "demo"),
     ],
     {
-      GOFLAGS: "-tags=no_drivers,sqlite3wasm,duckdbwasm,applets",
+      GOFLAGS: "-tags=no_drivers,sqlite3wasm,duckdbwasm,applets,charts",
     }
   );
   const modules = [
