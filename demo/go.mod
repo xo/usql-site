@@ -6,7 +6,7 @@ require (
 	github.com/xo/duckdbwasm v0.3.2
 	github.com/xo/hail v0.2.0
 	github.com/xo/sqlite3wasm v0.2.1
-	github.com/xo/usql v0.19.13-0.20261225120905-94842e862f79
+	github.com/xo/usql v0.19.13-0.20261225165929-d74d74307a44
 )
 
 require (
@@ -109,7 +109,7 @@ require (
 	github.com/xo/cassandra v0.3.0 // indirect
 	github.com/xo/dbfwd v0.4.0 // indirect
 	github.com/xo/dbimp v0.28.0 // indirect
-	github.com/xo/dbmeta v0.55.12 // indirect
+	github.com/xo/dbmeta v0.55.14 // indirect
 	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
@@ -121,7 +121,7 @@ require (
 	github.com/xo/oracle v0.4.6 // indirect
 	github.com/xo/ox v0.10.2 // indirect
 	github.com/xo/ox/yaml v0.2.0 // indirect
-	github.com/xo/rline v0.19.0 // indirect
+	github.com/xo/rline v0.19.6 // indirect
 	github.com/xo/rline/config v0.3.0 // indirect
 	github.com/xo/tblfmt v0.26.1 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
