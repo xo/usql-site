@@ -2,10 +2,28 @@ package main
 
 import (
 	"context"
+	"runtime/debug"
+	"strings"
 
 	"github.com/xo/hail/applet"
 	"github.com/xo/usql/cli"
+	"github.com/xo/usql/text"
 )
+
+// init gives usql the version of its own module. Without it, usql takes the
+// version of the main module, which is this demo.
+func init() {
+	info, ok := debug.ReadBuildInfo()
+	if !ok {
+		return
+	}
+	for _, dep := range info.Deps {
+		if dep.Path == "github.com/xo/usql" {
+			text.CommandVersion = strings.TrimPrefix(dep.Version, "v")
+			return
+		}
+	}
+}
 
 // usqlCommand is usql as a command of the hail shell. The shell runs it in
 // its own process in the browser, so usql takes its command line, its

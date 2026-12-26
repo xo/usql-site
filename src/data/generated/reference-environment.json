@@ -1,5 +1,5 @@
 {
-    "usql": "v0.19.13-0.20261224185447-daed1a28afef",
+    "usql": "v0.22.1",
     "variables": [
         {
             "id": "USQL_CONFIG",

@@ -5,6 +5,7 @@ with prices as (
   select "timestamp" as day, open, high, low, close, volume
   from read_csv('https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol='
     || :'symbol' || '&apikey=' || :'key' || '&datatype=csv')
+  where volume > 0
 ), sessions as (
   select *, avg(close) over (order by day rows 19 preceding) as mean,
     row_number() over (order by day) as session

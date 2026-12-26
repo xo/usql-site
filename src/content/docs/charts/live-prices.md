@@ -9,9 +9,9 @@ A candlestick shows the prices of one period. The thin line goes from the lowest
 
 ## The prices of a stock
 
-![Candlesticks of the daily prices of IBM for 100 sessions, with a line for the mean of 20 sessions and bars for the volume below.](/charts/gallery/stock.svg)
+![Candlesticks of the daily prices of IBM from August to December, with a line for the mean of 20 sessions and bars for the volume below.](/charts/gallery/stock.svg)
 
-[Alpha Vantage](https://www.alphavantage.co/documentation/#daily) gives the daily prices of a stock as CSV. This script reads them, and draws the last 100 sessions with the volume and the mean of 20 sessions:
+[Alpha Vantage](https://www.alphavantage.co/documentation/#daily) gives the daily prices of a stock as CSV. This script reads them, and draws up to 100 sessions with the volume and the mean of 20 sessions:
 
 ```sql
 \set symbol IBM
@@ -21,6 +21,7 @@ with prices as (
   select "timestamp" as day, open, high, low, close, volume
   from read_csv('https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol='
     || :'symbol' || '&apikey=' || :'key' || '&datatype=csv')
+  where volume > 0
 ), sessions as (
   select *, avg(close) over (order by day rows 19 preceding) as mean,
     row_number() over (order by day) as session
@@ -45,6 +46,8 @@ The picture shows the data of 26 December 2026. Your chart has the data of today
 For another stock, [get a free key](https://www.alphavantage.co/support/#api-key), and change `symbol` and `key` in the script. Do not share a script that has your key in it. The [terms of Alpha Vantage](https://www.alphavantage.co/terms_of_service/) say how you can use its data.
 
 In a terminal that draws images, remove `file=stock.svg` from the script and run it at the prompt with `\i stock.sql`.
+
+The service can send a row for a holiday, with a volume of 0. `where volume > 0` leaves it out.
 
 `set force_download = true` makes DuckDB read the file with one request. Without it, DuckDB sends several requests, and a service with a limit can refuse them.
 

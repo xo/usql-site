@@ -6,7 +6,7 @@ require (
 	github.com/xo/duckdbwasm v0.4.0
 	github.com/xo/hail v0.2.1
 	github.com/xo/sqlite3wasm v0.2.1
-	github.com/xo/usql v0.19.13-0.20261225215709-63e1a1bac831
+	github.com/xo/usql v0.22.1
 )
 
 require (

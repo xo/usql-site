@@ -374,8 +374,8 @@ github.com/xo/transit/grammars/ydb v0.14.1 h1:UOZdLkQRpTb9MrVCoasDl/bAhTYHh4wPC4
 github.com/xo/transit/grammars/ydb v0.14.1/go.mod h1:fUSXsNebM4HU1Jh/3u0LsCsryFPaOg95OPv6H52+QsU=
 github.com/xo/transit/styles v0.14.1 h1:7OmkHa2ZDzj2nJWueRxCeKmZtb8HbzC88t4IXzvoFhE=
 github.com/xo/transit/styles v0.14.1/go.mod h1:VSvOlIHSFF048RVnU7zEGYO5TbgPt4d4IwGYqTa0C6g=
-github.com/xo/usql v0.19.13-0.20261225215709-63e1a1bac831 h1:Jb2WonAGsRi6PZCUUP1lpJkwcnTvKkh50LWFLBBmJ20=
-github.com/xo/usql v0.19.13-0.20261225215709-63e1a1bac831/go.mod h1:Rvkywb5dFmBloieck0gDDjPRQi5xFu5aZwJ98z84o38=
+github.com/xo/usql v0.22.1 h1:5y2lLx+58di2pOmAfpujjhYh8oMn5BOSPkQ9FplfRkE=
+github.com/xo/usql v0.22.1/go.mod h1:1OXmbOY5UnZbMtVAfJj3QRvT+QBBds4oTpRu0Z7doQ8=
 github.com/xo/zuzu v0.14.5 h1:OSbP2dsyU7bzlQ8/FoPfWO0Ab1jG6HsyK5Nk+xsr2uQ=
 github.com/xo/zuzu v0.14.5/go.mod h1:S6lUIsqU8YPXgp8+FhnWBg1azANKHvJB3NBwADmZs1c=
 github.com/ydb-platform/ydb-go-genproto v0.0.0-20261203151458-31e18c080d07 h1:N6WIT09bqvXuKj7cqcGCIBQRtzeTzpTM3SJWXXCA0Sk=
