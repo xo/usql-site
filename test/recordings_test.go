@@ -121,14 +121,17 @@ func TestRecordings(t *testing.T) {
 			}
 			t.Run(name, func(t *testing.T) {
 				t.Parallel()
-				testPage(t, openTab(t, browser, base), sp)
+				testPage(t, browser, base, sp)
 			})
 		}
 	})
 }
 
-// testPage checks the recordings of one page.
-func testPage(t *testing.T, p *tab, sp sitePage) {
+// testPage checks the recordings of one page. When the page has more than
+// one, each recording plays in a tab of its own, at the same time and at
+// twice the speed.
+func testPage(t *testing.T, browser context.Context, base string, sp sitePage) {
+	p := openTab(t, browser, base)
 	p.load("dark", sp.path)
 	names, err := chromedp.Run(p.ctx, chromedp.Evaluate[[]string](
 		`[...document.querySelectorAll("figure.usql-cast")].map((f) => f.dataset.cast)`))
@@ -170,8 +173,19 @@ func testPage(t *testing.T, p *tab, sp sitePage) {
 		t.Errorf("the controls have the background %s in both themes", dark.Controls)
 	}
 
-	for i, name := range sp.casts {
-		p.checkPlay(i, name, posters[i])
+	if len(sp.casts) == 1 {
+		p.checkPlay(0, sp.casts[0], posters[0])
+	} else {
+		for i, name := range sp.casts {
+			t.Run(name, func(t *testing.T) {
+				t.Parallel()
+				p := openTab(t, browser, base)
+				p.load("light", sp.path)
+				p.setSpeed(i, "2")
+				p.checkPlay(i, name, posters[i])
+				p.checkClean()
+			})
+		}
 	}
 	// The page must request the recordings and the player, or the check of
 	// the requests sees nothing.
@@ -255,6 +269,23 @@ func (p *tab) checkPlay(i int, name, poster string) {
 	time.Sleep(500 * time.Millisecond)
 	if now := p.number(i, "time"); now != at {
 		p.t.Errorf("%s: the time moves from %v to %v while it is paused", name, at, now)
+	}
+}
+
+// setSpeed picks a speed in the list of player i, as a reader does.
+func (p *tab) setSpeed(i int, speed string) {
+	p.t.Helper()
+	got, err := chromedp.Run(p.ctx, chromedp.Evaluate[string](fmt.Sprintf(`(() => {
+		const list = document.querySelectorAll("figure.usql-cast")[%d].querySelector(".usql-cast__speed");
+		list.value = %q;
+		list.dispatchEvent(new Event("change"));
+		return list.value;
+	})()`, i, speed)))
+	if err != nil {
+		p.t.Fatal(err)
+	}
+	if got != speed {
+		p.t.Fatalf("the list of speeds has the value %q, want %q", got, speed)
 	}
 }
 

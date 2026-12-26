@@ -63,6 +63,7 @@ steps:
 | `size`      | the size of the terminal, as `COLSxROWS`. The default is `100x26`                                                                                                         |
 | `needs`     | the variables of the environment that the script needs                                                                                                                    |
 | `files`     | files to write into the home directory before the recording. `${NAME}` is the value of the variable `NAME` of `needs`                                                     |
+| `sources`   | files of `recordings/` to copy into the home directory before the recording, each as `NAME: PATH`. Nothing in them is replaced                                            |
 | `setup`     | commands to run with `sh -c` before the recording. They are not recorded                                                                                                  |
 | `steps`     | what to type, in order                                                                                                                                                    |
 | `keep`      | files of the home directory to copy to `public/charts/<name>/` after the recording, such as the SVG file of a chart                                                       |
@@ -154,6 +155,34 @@ pointed at the database of the northwind fixture:
 | `USQL_SITE_MY`            | MySQL                                             |
 | `USQL_SITE_PG_NOPASSWORD` | PostgreSQL 18, with no password in the URL        |
 | `USQL_SITE_PG_PASSWORD`   | the password of that user, for the `secret:` step |
+
+The seven database pages with recordings, from PostgreSQL to ClickHouse, use
+the same sample shop. Its scripts are in `recordings/shop/`, one for each
+database, and each page has four recordings: `NAME-describe`, `NAME-query`,
+`NAME-data` and `NAME-more`. When you change one, make the same change for
+the other databases, so that the pages stay alike. SQLite and DuckDB need no
+server. For the others, set these variables to the URL that `dbrun dsn`
+prints:
+
+| Variable       | What it holds |
+| -------------- | ------------- |
+| `USQL_SITE_PG` | PostgreSQL 18 |
+| `USQL_SITE_MY` | MySQL         |
+| `USQL_SITE_MS` | SQL Server    |
+| `USQL_SITE_OR` | Oracle        |
+| `USQL_SITE_CH` | ClickHouse    |
+
+Then load the shop. The script drops the database `shop` of each server, or
+the user `shop` of Oracle, and makes it again. It prints the variables
+`USQL_SITE_SHOP_*` that the recordings need. Load the shop again before each
+time that you record, because some recordings change it:
+
+```bash
+eval "$(bash scripts/shop.sh)"
+```
+
+Oracle takes many seconds for a describe command on a new server, so the
+setup of `oracle-describe` runs one first.
 
 Read the owner that `dbrun` reports. If another owner started the container,
 do not load, change or drop anything in it. Stop the containers that you

@@ -1,0 +1,48 @@
+# What is special about DuckDB, on the page databases/duckdb.
+title: Features of DuckDB
+size: 100x40
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: dk:shop.duckdb
+sources:
+  shop.sql: shop/duckdb.sql
+setup:
+  - usql -X -q --uset on_error_stop=true shop -f shop.sql
+  - usql -X -q sq:books.db -c 'create table books (id integer primary key, title text)' -c "insert into books (title) values ('Solaris'), ('Kindred')"
+steps:
+  - type: usql shop
+  - wait: "=> "
+  - sleep: 1s
+  - type: copy (from sales) to 'sales.parquet';
+  - wait: "=> "
+  - sleep: 500ms
+  - type: select * from 'sales.parquet' order by month limit 3;
+  - wait: "=> "
+  - sleep: 2s
+  - type: pivot sales on category using sum(revenue) order by month;
+  - wait: "=> "
+  - sleep: 2s
+  - type: summarize select category, price from products;
+  - wait: "=> "
+  - sleep: 2s
+  - type: select details.stars, feeling, tags[1] as first_tag from reviews;
+  - wait: "=> "
+  - sleep: 2s
+  - type: select order_total(3) as total;
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: attach 'books.db' as books (type sqlite);
+  - wait: "=> "
+  - sleep: 500ms
+  - type: select * from books.books;
+  - wait: "=> "
+  - sleep: 2s
+  - type: \dx sq*
+  - wait: "=> "
+  - sleep: 2s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms

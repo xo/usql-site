@@ -567,3 +567,24 @@ A test checks that the page and the script are the same.
 
 The candlesticks of `gallery/charts/stock.json` and `yield.json` had labels one
 day early west of UTC. They now use `utcFormat`.
+
+## W24. The database pages are alike and show more of usql: Done
+
+The maintainer asked on 2026-12-26 that the pages of PostgreSQL, MySQL, SQLite,
+SQL Server, Oracle, DuckDB and ClickHouse be alike, with recordings of the
+describe commands and of what is special about each database. Before, only
+PostgreSQL and MySQL had a recording.
+
+- Each page has the same sections: connect, the sample database, describe the
+  database, run queries, move data, features, and schemes and aliases.
+- Each page has four recordings on the same sample shop. `recordings/shop/`
+  holds its script for each database, `scripts/shop.sh` loads it into the
+  servers, and a reader can download it. The recorder has the key `sources`,
+  which copies a file of `recordings/` into the home directory.
+- Every command on a page ran in usql 0.22.1 first. The pages leave out what did
+  not work: `\sf` and `\dm` on Oracle, `\sf` on MySQL and DuckDB, the output of
+  `dbms_output` on Oracle, and that of `print` on SQL Server.
+- `guides/configure.md` showed `-U pager=off`, which names a pager program with
+  the name `off`. It now shows `-P pager=off`.
+- On a page with more than one recording, the browser test plays each one in a
+  tab of its own, at twice the speed.

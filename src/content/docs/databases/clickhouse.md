@@ -1,8 +1,8 @@
 ---
 title: ClickHouse
-description: Connect usql to ClickHouse, and the URL schemes and aliases that open it.
+description: Connect usql to ClickHouse, describe the database, run queries, draw a chart, copy and dump data, and use the features of ClickHouse.
 sidebar:
-  order: 8
+  order: 7
 ---
 
 ## Connect
@@ -12,6 +12,111 @@ usql ch://user:pass@host/dbname
 ```
 
 The driver connects to the HTTP interface of ClickHouse, on port 8123. With `tls=true`, it uses HTTPS on port 8443.
+
+## The sample database
+
+The recordings on this page use a small shop, with customers, products, orders and a view of the sales. The page of each database in this section uses the same shop. To follow along, download [shop.sql](/downloads/clickhouse-describe/shop.sql), and load it:
+
+```sh
+usql ch://user:pass@host/default -c 'create database shop'
+usql ch://user:pass@host/shop -f shop.sql
+```
+
+The recordings open it with the [named connection](/guides/named-connections/) `shop`.
+
+## Describe the database
+
+::cast[List the tables, describe one, list the sizes and the indexes, show the statement of a view, list the schemas, and draw a diagram.]{name="clickhouse-describe"}
+
+| Command | What it shows |
+| --- | --- |
+| `\d` | the tables, the views and the other relations |
+| `\d products` | the columns of one table |
+| `\dt+` | the tables, with the engine, the size and the comment |
+| `\dv` | the views |
+| `\di` | the indexes, each with its table |
+| `\dn` | the schemas |
+| `\sv sales` | the statement of a view |
+| `\dm` | the materialized views |
+| `\dP` | the partitioned tables |
+| `\dT` | the types of ClickHouse |
+| `\du` | the users and the roles |
+| `\l` | the databases |
+| `\dconfig max_thr*` | the settings whose names match |
+| `\erd` | a diagram of the tables |
+
+A name can be a pattern, such as `\dt prod*`. When usql has no metadata for a command on ClickHouse, it prints an error. [Describe a database](/guides/describe/) has more about these commands.
+
+## Run queries
+
+::cast[Run a query over three lines, print one row and a crosstab, use a variable and a parameter, save a result in variables, time a query, and draw a chart.]{name="clickhouse-query"}
+
+`\gx` prints each row on lines of its own, and `\crosstab` turns the values of a column into columns:
+
+```sql
+select * from customers where id = 1 \gx
+select month, category, revenue from sales order by month \crosstab
+```
+
+`:'kind'` puts the value of a [variable](/guides/variables/) into a query as a string. `\bind` sends a value apart from the query. The mark for the value on ClickHouse is `?`:
+
+```sql
+\set kind coffee
+select name, price from products where category = :'kind';
+select name, price from products where price > ? \bind 5 \g
+```
+
+`\gset` saves the columns of one row in variables, and `\timing` prints how long each query takes:
+
+```sql
+select count(*) as n, min(ordered) as first_day from orders \gset
+\echo :n orders since :first_day
+\timing on
+```
+
+[`\chart`](/charts/first-chart/) draws the result as a chart in the terminal:
+
+```sql
+select month, category, revenue from sales order by month
+\chart type=bar stack=on title='Revenue of each month'
+```
+
+## Move data
+
+::cast[Copy a CSV file into the shop, copy a query to SQLite, delete rows, dump a table, and write a CSV file.]{name="clickhouse-data"}
+
+[`\copy`](/guides/copy/) copies the result of a query from one database to a table of another. The first command reads a CSV file through DuckDB. The second command writes to a SQLite file that has a table `sales`:
+
+```sql
+\copy dk: shop 'from ''new.csv''' customers
+\copy shop sq:report.db 'select month, category, revenue from sales' sales
+```
+
+ClickHouse has no transactions, so `\begin` prints an error. `delete` removes rows at once.
+
+[`\dump`](/guides/dump/) writes the database, or some of its tables, as a script.
+
+```sql
+\dump -data-only -table products products.sql
+```
+
+To write a result as CSV, use `--csv` and `-o`:
+
+```sh
+usql shop --csv -c 'select * from sales order by month' -o sales.csv
+```
+
+## Features of ClickHouse
+
+::cast[List the tables with their engines, query a materialized view, list the partitions of a table, draw bars in a column, find the most frequent products, and print the settings and a query plan.]{name="clickhouse-more"}
+
+These features of ClickHouse work in usql too:
+
+- `\dt+` prints the engine of each table, such as `MergeTree`.
+- A materialized view adds up the rows of each insert. `\dm` lists the materialized views.
+- `\dP` lists the partitioned tables, and `system.parts` holds the parts of each one.
+- `bar` draws a bar in a column, and `topK` returns the most frequent values.
+- `explain` prints the plan of a query.
 
 ## Schemes and aliases
 

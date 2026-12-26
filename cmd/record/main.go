@@ -152,6 +152,10 @@ type Script struct {
 	// Files are written to the home directory before the recording, with
 	// ${NAME} replaced by the variable NAME of Needs.
 	Files map[string]string `yaml:"files"`
+	// Sources are files to copy to the home directory before the recording,
+	// each by its path in the directory of the script. No variable is
+	// replaced in them.
+	Sources map[string]string `yaml:"sources"`
 	// Setup runs in the home directory before the recording, one command at
 	// a time, with sh -c. It is not recorded.
 	Setup []string `yaml:"setup"`
@@ -227,6 +231,15 @@ func record(ctx context.Context, file, out, keep, downloads string) error {
 	env := environ(home)
 	for name, content := range s.Files {
 		if err := writeFile(home, name, content, vars); err != nil {
+			return err
+		}
+	}
+	for name, source := range s.Sources {
+		buf, err := os.ReadFile(filepath.Join(filepath.Dir(file), filepath.FromSlash(source)))
+		if err != nil {
+			return fmt.Errorf("reading the source %s: %w", source, err)
+		}
+		if err := writeRaw(home, name, buf); err != nil {
 			return err
 		}
 	}
@@ -369,10 +382,6 @@ func environ(home string) []string {
 // writeFile writes content to name under home, with ${NAME} replaced by the
 // variable NAME.
 func writeFile(home, name, content string, vars map[string]string) error {
-	path := filepath.Join(home, filepath.FromSlash(name))
-	if !strings.HasPrefix(path, home+string(filepath.Separator)) {
-		return fmt.Errorf("the file %s is outside the home directory", name)
-	}
 	var missing []string
 	content = os.Expand(content, func(key string) string {
 		v, ok := vars[key]
@@ -384,10 +393,19 @@ func writeFile(home, name, content string, vars map[string]string) error {
 	if len(missing) != 0 {
 		return fmt.Errorf("the file %s names %s, which is not in needs", name, strings.Join(missing, ", "))
 	}
+	return writeRaw(home, name, []byte(content))
+}
+
+// writeRaw writes content to the file name in home, as it is.
+func writeRaw(home, name string, content []byte) error {
+	path := filepath.Join(home, filepath.FromSlash(name))
+	if !strings.HasPrefix(path, home+string(filepath.Separator)) {
+		return fmt.Errorf("the file %s is outside the home directory", name)
+	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return fmt.Errorf("making the directory of %s: %w", name, err)
 	}
-	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+	if err := os.WriteFile(path, content, 0o600); err != nil {
 		return fmt.Errorf("writing %s: %w", name, err)
 	}
 	return nil

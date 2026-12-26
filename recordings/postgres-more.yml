@@ -1,0 +1,53 @@
+# What is special about PostgreSQL, on the page databases/postgres.
+# It needs the PostgreSQL server of docs/RECORDING.md, with the shop.
+title: Features of PostgreSQL
+size: 100x40
+needs: [USQL_SITE_SHOP_PG]
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: ${USQL_SITE_SHOP_PG}
+steps:
+  - type: usql shop
+  - wait: "=# "
+  - sleep: 1s
+  - type: \dT+ mood
+  - wait: "=# "
+  - sleep: 2s
+  - type: select product_id, feeling, tags, details
+  - wait: "-# "
+  - type: 'from reviews where details @> ''{"from": "web"}'';'
+  - wait: "=# "
+  - sleep: 3s
+  - type: \dP
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: \dm
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: refresh materialized view best_sellers;
+  - wait: "=# "
+  - sleep: 500ms
+  - type: select * from best_sellers order by sold desc limit 3;
+  - wait: "=# "
+  - sleep: 2s
+  - type: \sf order_total
+  - wait: "=# "
+  - sleep: 2s
+  - type: \dconfig work_mem
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: do $$ begin raise notice 'Hello from the server'; end $$;
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: listen shop;
+  - wait: "=# "
+  - sleep: 500ms
+  - type: notify shop, 'order 25';
+  - wait: "=# "
+  - sleep: 2s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms

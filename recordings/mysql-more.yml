@@ -1,0 +1,49 @@
+# What is special about MySQL, on the page databases/mysql.
+# It needs the MySQL server of docs/RECORDING.md, with the shop.
+title: Features of MySQL
+size: 100x40
+needs: [USQL_SITE_SHOP_MY]
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: ${USQL_SITE_SHOP_MY}
+steps:
+  - type: usql shop
+  - wait: "=# "
+  - sleep: 1s
+  - type: select product_id, feeling, stars, details from reviews;
+  - wait: "=# "
+  - sleep: 2s
+  - type: select body from reviews
+  - wait: "-# "
+  - type: where match(body) against ('coffee milk');
+  - wait: "=# "
+  - sleep: 2s
+  - type: show create table visits;
+  - wait: "=# "
+  - sleep: 2.5s
+  - type: \dP
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: explain format=tree
+  - wait: "-# "
+  - type: select * from orders where customer_id = 3;
+  - wait: "=# "
+  - sleep: 2s
+  - type: \dconfig innodb_buffer_pool_size
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: \du
+  - wait: "=# "
+  - sleep: 2s
+  - type: select price_in_euros from products;
+  - wait: "=# "
+  - sleep: 1s
+  - type: show warnings;
+  - wait: "=# "
+  - sleep: 2s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms

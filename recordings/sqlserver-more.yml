@@ -1,0 +1,47 @@
+# What is special about SQL Server, on the page databases/sqlserver.
+# It needs the SQL Server server of docs/RECORDING.md, with the shop.
+title: Features of SQL Server
+size: 100x40
+needs: [USQL_SITE_SHOP_MS]
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: ${USQL_SITE_SHOP_MS}
+steps:
+  - type: usql shop
+  - wait: "=# "
+  - sleep: 1s
+  - type: exec restock 3, 10;
+  - wait: "=# "
+  - sleep: 2.5s
+  - type: insert into prices (product_id, price) values (1, 3.75);
+  - wait: "=# "
+  - sleep: 300ms
+  - type: update prices set price = 3.95 where product_id = 1;
+  - wait: "=# "
+  - sleep: 300ms
+  - type: select product_id, price, valid_from
+  - wait: "-# "
+  - type: from prices for system_time all order by valid_from;
+  - wait: "=# "
+  - sleep: 2.5s
+  - type: \ds audit.*
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: select next value for audit.ticket as ticket;
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: select top 2 id, name from goods for json path;
+  - wait: "=# "
+  - sleep: 2s
+  - type: \sf order_total
+  - wait: "=# "
+  - sleep: 2s
+  - type: \du
+  - wait: "=# "
+  - sleep: 2s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms

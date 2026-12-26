@@ -1,0 +1,52 @@
+# What is special about Oracle, on the page databases/oracle.
+# It needs the Oracle server of docs/RECORDING.md, with the shop.
+title: Features of Oracle
+size: 100x40
+needs: [USQL_SITE_SHOP_OR]
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: ${USQL_SITE_SHOP_OR}
+steps:
+  - type: usql shop
+  - wait: "=> "
+  - sleep: 1s
+  - type: begin
+  - wait: "-> "
+  - type: "  for n in 1 .. 2 loop"
+  - wait: "-> "
+  - type: "    insert into products values (6 + n, 'Sample ' || n, 'tea', n);"
+  - wait: "-> "
+  - type: "  end loop;"
+  - wait: "-> "
+  - type: end;
+  - wait: "=> "
+  - sleep: 1s
+  - type: select id, name, price, shop_api.vat(price) as with_vat
+  - wait: "-> "
+  - type: from products where id > 4;
+  - wait: "=> "
+  - sleep: 2.5s
+  - type: delete from products where id > 6;
+  - wait: "=> "
+  - sleep: 500ms
+  - type: \ds
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: select tickets.nextval as ticket from dual;
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: select * from best_sellers order by sold desc fetch first 3 rows only;
+  - wait: "=> "
+  - sleep: 2s
+  - type: select json_object(id, name, price) as doc from goods where id < 3;
+  - wait: "=> "
+  - sleep: 2s
+  - type: select order_total(3) as total from dual;
+  - wait: "=> "
+  - sleep: 2s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms

@@ -1,0 +1,44 @@
+# The describe commands, on the page databases/clickhouse.
+# It needs the ClickHouse server of docs/RECORDING.md, with the shop.
+title: The describe commands on ClickHouse
+size: 120x40
+needs: [USQL_SITE_SHOP_CH]
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: ${USQL_SITE_SHOP_CH}
+sources:
+  shop.sql: shop/clickhouse.sql
+steps:
+  - type: usql shop
+  - wait: "=> "
+  - sleep: 1s
+  - type: \d
+  - wait: "=> "
+  - sleep: 2s
+  - type: \d products
+  - wait: "=> "
+  - sleep: 3s
+  - type: \dt+
+  - wait: "=> "
+  - sleep: 2.5s
+  - type: \di
+  - wait: "=> "
+  - sleep: 2s
+  - type: \sv sales
+  - wait: "=> "
+  - sleep: 2s
+  - type: \dn
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: \erd
+  - wait: "=> "
+  - sleep: 3s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms
+# The file of the example, which a reader can download from the page.
+downloads:
+  - shop.sql

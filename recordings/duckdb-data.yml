@@ -1,0 +1,66 @@
+# A copy from a CSV file and to SQLite, a transaction, a dump and a CSV file, on the page databases/duckdb.
+title: Moving data in and out of DuckDB
+size: 100x40
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: dk:shop.duckdb
+  new.csv: |
+    id,name,city,country
+    7,Gita Rao,Pune,India
+    8,Hugo Marin,Quito,Ecuador
+sources:
+  shop.sql: shop/duckdb.sql
+setup:
+  - usql -X -q --uset on_error_stop=true shop -f shop.sql
+  - usql -X -q sq:report.db -c 'create table sales (month text, category text, revenue numeric)'
+steps:
+  - type: cat new.csv
+  - wait: "$ "
+  - sleep: 1.5s
+  - type: usql shop
+  - wait: "=> "
+  - sleep: 1s
+  - type: '\copy dk: shop ''from ''''new.csv'''''' customers'
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: select id, name, city from customers where id > 5;
+  - wait: "=> "
+  - sleep: 2s
+  - type: \copy shop sq:report.db 'select month, category, revenue from sales' sales
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: delete from customers where id > 6;
+  - wait: "=> "
+  - sleep: 500ms
+  - type: \begin
+  - wait: "=> "
+  - sleep: 500ms
+  - type: update products set price = 0;
+  - wait: "=> "
+  - sleep: 500ms
+  - type: \rollback
+  - wait: "=> "
+  - sleep: 500ms
+  - type: select name, price from products where id < 4;
+  - wait: "=> "
+  - sleep: 2s
+  - type: \dump -data-only -table products products.sql
+  - wait: "=> "
+  - sleep: 1s
+  - type: \q
+  - wait: "$ "
+  - type: grep INSERT products.sql
+  - wait: "$ "
+  - sleep: 2s
+  - type: usql report.db -c 'select category, sum(revenue) from sales group by category'
+  - wait: "$ "
+  - sleep: 2s
+  - type: usql shop --csv -c 'select * from sales order by month' -o sales.csv
+  - wait: "$ "
+  - sleep: 500ms
+  - type: head -4 sales.csv
+  - wait: "$ "
+  - sleep: 2s

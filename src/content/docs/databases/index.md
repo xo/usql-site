@@ -2,7 +2,7 @@
 title: Databases
 description: Every database that usql connects to, with the URL schemes and aliases that open it.
 sidebar:
-  order: 1
+  order: 100
   label: All databases
 ---
 

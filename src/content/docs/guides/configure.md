@@ -101,7 +101,7 @@ These options set a value for one run of usql. Each takes `NAME=VALUE`:
 | `-O` (`--option`) | any setting, by its full name | `\config` |
 
 ```sh
-usql -U pager=off -P null='(null)' books.db
+usql -P pager=off -P null='(null)' books.db
 usql -O print.border=2 books.db
 usql -N books=sq:books.db books
 ```

@@ -1,0 +1,60 @@
+# Queries, variables and a chart, on the page databases/mysql.
+# It needs the MySQL server of docs/RECORDING.md, with the shop.
+title: Queries, variables and charts on MySQL
+size: 100x40
+needs: [USQL_SITE_SHOP_MY]
+files:
+  .config/usql/config.yaml: |
+    print:
+      pager: 'off'
+    connections:
+      shop: ${USQL_SITE_SHOP_MY}
+steps:
+  - type: usql shop
+  - wait: "=# "
+  - sleep: 1s
+  - type: select name, category, price
+  - wait: "-# "
+  - type: from products
+  - wait: "-# "
+  - type: order by price desc;
+  - wait: "=# "
+  - sleep: 2s
+  - type: select * from customers where id = 1 \gx
+  - wait: "=# "
+  - sleep: 2s
+  - type: select month, category, revenue from sales order by month \crosstab
+  - wait: "=# "
+  - sleep: 2.5s
+  - type: \set kind coffee
+  - wait: "=# "
+  - sleep: 300ms
+  - type: select name, price from products where category = :'kind';
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: select name, price from products where price > ? \bind 5 \g
+  - wait: "=# "
+  - sleep: 2s
+  - type: select count(*) as n, min(ordered) as first_day from orders \gset
+  - wait: "=# "
+  - sleep: 500ms
+  - type: \echo :n orders since :first_day
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: \timing on
+  - wait: "=# "
+  - sleep: 300ms
+  - type: select max(revenue) as best from sales;
+  - wait: "=# "
+  - sleep: 1.5s
+  - type: \timing off
+  - wait: "=# "
+  - sleep: 300ms
+  - type: select month, category, revenue from sales order by month
+  - wait: "-# "
+  - type: \chart type=bar stack=on title='Revenue of each month'
+  - wait: "=# "
+  - sleep: 4s
+  - type: \q
+  - wait: "$ "
+  - sleep: 500ms

@@ -72,6 +72,24 @@ func TestWriteFile(t *testing.T) {
 	}
 }
 
+func TestWriteRaw(t *testing.T) {
+	home := t.TempDir()
+	const text = "as $$ select '$.stars' $$ -- ${NAME}\n"
+	if err := writeRaw(home, "sql/shop.sql", []byte(text)); err != nil {
+		t.Fatalf("writing the file: %v", err)
+	}
+	buf, err := os.ReadFile(filepath.Join(home, "sql", "shop.sql"))
+	if err != nil {
+		t.Fatalf("reading the file: %v", err)
+	}
+	if string(buf) != text {
+		t.Errorf("got %q, want %q", buf, text)
+	}
+	if err := writeRaw(home, "../shop.sql", []byte(text)); err == nil {
+		t.Error("a file outside the home directory: got no error")
+	}
+}
+
 func TestCompareVersion(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
