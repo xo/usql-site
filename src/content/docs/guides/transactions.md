@@ -9,18 +9,50 @@ A transaction groups statements, so that the database keeps all of their changes
 
 ## Start and end a transaction
 
-`\begin` starts a transaction. The statements after it run in the transaction:
+`\begin` starts a transaction, and the statements after it run in the transaction. `\commit` keeps the changes of the transaction. `\rollback` drops them, so the second query of this example prints the old prices:
 
 ```sql
 \begin
 update products set price = price + 1;
 select name, price from products;
+\rollback
+select name, price from products;
 ```
 
-`\commit` keeps the changes of the transaction. `\rollback` drops them:
+```output recording="run-queries"
+UPDATE 3
+     name     | price
+--------------+-------
+ Green tea    |  4.75
+ Coffee beans | 13.25
+ Cocoa        |  6.25
+(3 rows)
+
+     name     | price
+--------------+-------
+ Green tea    |  3.75
+ Coffee beans | 12.25
+ Cocoa        |  5.25
+(3 rows)
+```
+
+With `\commit`, the new prices stay:
 
 ```sql
-\rollback
+\begin
+update products set price = price + 1;
+\commit
+select name, price from products;
+```
+
+```output recording="run-queries"
+UPDATE 3
+     name     | price
+--------------+-------
+ Green tea    |  4.75
+ Coffee beans | 13.25
+ Cocoa        |  6.25
+(3 rows)
 ```
 
 While a transaction is open, the prompt ends with `=~` in place of `=>`.
@@ -39,14 +71,41 @@ While a transaction is open, the prompt ends with `=~` in place of `=>`.
 \begin -read-only serializable
 ```
 
-The driver of the database must support it. If it does not, `\begin -read-only` prints an error and starts no transaction. Neither SQLite nor DuckDB supports it. On SQLite, usql prints `error: sqlite3: read-only transaction not supported by driver`.
+The driver of the database must support it. If it does not, `\begin -read-only` prints an error and starts no transaction. Neither SQLite nor DuckDB supports it. On SQLite, usql prints this error:
+
+```sql
+\begin -read-only
+```
+
+```output recording="run-queries"
+error: sqlite3: read-only transaction not supported by driver
+```
 
 ## Run a script in one transaction
 
-`-1` (`--single-transaction`) starts a transaction before the first `-c` or `-f`, and commits it after the last one:
+`-1` (`--single-transaction`) starts a transaction before the first `-c` or `-f`, and commits it after the last one. The second statement of this script fails, because the table `customers` does not exist:
+
+```sql title="migrate.sql"
+update products set price = price + 1;
+update customers set active = true;
+```
 
 ```sh
 usql -1 -U on_error_stop=on -f migrate.sql shop.db
+echo "status $?"
+usql -c 'select name, price from products' shop.db
+```
+
+```output recording="run-queries"
+UPDATE 3
+error: sqlite3: 1: no such table: customers
+status 3
+     name     | price
+--------------+-------
+ Green tea    |  3.75
+ Coffee beans | 12.25
+ Cocoa        |  5.25
+(3 rows)
 ```
 
 Give `-1` together with `-U on_error_stop=on`. Then the first statement that fails stops the script, usql rolls the transaction back, and the database keeps none of the changes. usql exits with the status 3.

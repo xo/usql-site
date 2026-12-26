@@ -31,10 +31,15 @@ usql does not show a password that it knows. `\conninfo` and `\cset` show it as 
 
 If the server refuses the login, usql prints the error and asks for the password:
 
-```txt
-$ usql pg://app@localhost/app
+```sh
+usql pg://app@localhost/app
+```
+
+```output static
 error: postgres: 28P01: password authentication failed for user "app"
 Enter password:
+Connected with driver postgres (PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5))
+Type "help" for help.
 ```
 
 The prompt does not show what you type. usql connects again with the password that you typed. `\c` asks in the same way.
@@ -51,6 +56,12 @@ usql asks only when all of these are true:
 
 ```sh
 usql -W pg://app@localhost/app
+```
+
+```output static
+Enter password:
+Connected with driver postgres (PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5))
+Type "help" for help.
 ```
 
 `-W` also works with a URL in `USQL_DSN`:
@@ -75,6 +86,10 @@ A URL of a [database in Kubernetes](/guides/kubernetes/) holds no password, beca
 
 ```sh
 usql -w pg://app@localhost/app -f report.sql
+```
+
+```output static
+error: postgres: 28P01: password authentication failed for user "app"
 ```
 
 ## The USQL_DSN environment variable

@@ -33,8 +33,10 @@ usql, do these steps:
 1. Put the new release first on your `PATH`.
 2. Write its version to `recordings/usql-version`.
 3. Run `bash scripts/record.sh -all`.
-4. Review the changes to the recordings and to `public/charts/` before you
-   stage them.
+4. Run `node scripts/outputs.mjs`, which compares the output on the pages with
+   what the release prints. [CONTENT.md](CONTENT.md#code-blocks) explains it.
+5. Review the changes to the recordings, to `public/charts/` and to the pages
+   before you stage them.
 
 ## Write a script
 

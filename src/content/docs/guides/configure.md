@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-usql reads two files when it starts. `config.yaml` holds settings, print options and named connections. `init.sql` holds commands that usql runs before the first prompt. Both are in the configuration directory of usql.
+usql reads two files when it starts. `config.yaml` holds settings, print options and named connections. `init.sql` holds commands that usql runs before the first prompt. Both are in the configuration directory of usql. The examples on this page use the files of the recording, and each shows its output below it.
 
 ::cast[A config.yaml file sets the prompt, the text of NULL and a named connection, and init.sql sets a variable.]{name="configure"}
 
@@ -60,6 +60,20 @@ usql prints nothing when it reads the file. If usql cannot use a value, it print
 \set since 1965
 ```
 
+A session or a `-c` can then use the variable:
+
+```sh
+usql -c 'select title, subtitle from books where published >= :since' books.db
+```
+
+```output
+    title     |           subtitle
+--------------+-------------------------------
+ The Cyberiad | Fables for the Cybernetic Age
+ Kindred      | (none)
+(2 rows)
+```
+
 A SQL statement in `init.sql` runs on the database of the command line. If you start usql with no database, the statement fails with `error: not connected`. If you sometimes start usql with no database, keep SQL out of `init.sql`.
 
 To start usql without `init.sql`, give `-X`:
@@ -78,10 +92,18 @@ A setting changes how usql works, such as the pager, the editor or the prompt. `
 \uset on_error_stop on
 ```
 
+```output
+on_error_stop is on
+```
+
 `\config` shows and sets every kind of setting by its full name, as in `usql.prompt1` or `print.null`:
 
 ```sql
 \config print.null
+```
+
+```output
+print.null "(none)"
 ```
 
 usql does not save a change that `\uset`, `\pset` or `\config` makes. To keep a change, put it in `config.yaml` or in `init.sql`.
@@ -101,14 +123,41 @@ These options set a value for one run of usql. Each takes `NAME=VALUE`:
 | `-O` (`--option`) | any setting, by its full name | `\config` |
 
 ```sh
-usql -P pager=off -P null='(null)' books.db
-usql -O print.border=2 books.db
-usql -N books=sq:books.db books
+usql -P pager=off -P null='(null)' -c 'select title, subtitle from books' books.db
+usql -O print.border=2 -c 'select title from books' books.db
+usql -N library=sq:books.db -c 'select count(*) from books' library
+```
+
+```output
+    title     |           subtitle
+--------------+-------------------------------
+ Solaris      | (null)
+ The Cyberiad | Fables for the Cybernetic Age
+ Kindred      | (null)
+(3 rows)
+
++--------------+
+|    title     |
++--------------+
+| Solaris      |
+| The Cyberiad |
+| Kindred      |
++--------------+
+(3 rows)
+
+ count(*)
+----------
+        3
+(1 row)
 ```
 
 usql applies these options in the order that you give them. If you give the same name twice, the last value wins. If usql cannot set a value, it prints an error that names the option, and stops:
 
-```txt
+```sh
+usql -U bogus=1 books.db
+```
+
+```output
 error: usql.bogus=1: unknown setting: bogus
 ```
 
@@ -140,10 +189,16 @@ A `%` and a letter in the prompt is an escape. usql puts a value in its place. T
 | `%R` | `=` for a new statement, and `-` while a statement continues |
 | `%#` | `>`, or `~` in a transaction |
 
-`%033` puts the character with the octal code 033 in the prompt. That character is Escape, which starts a color code for the terminal. This prompt shows the database name in bold green:
+`%033` puts the character with the octal code 033 in the prompt. That character is Escape, which starts a color code for the terminal. This prompt shows the database name in bold green, with no driver:
 
 ```sql
 \uset prompt1 '%033[1;32m%/%033[0m%R%# '
+```
+
+```output static
+sq:books.db=> \uset prompt1 '%033[1;32m%/%033[0m%R%# '
+prompt1 is "%033[1;32m%/%033[0m%R%# "
+books.db=>
 ```
 
 ## The history
@@ -184,4 +239,18 @@ With no `history.control`, every line goes into the history, also a line that re
 \config history.control ignorespace
 ```
 
-`\s` prints the history. `\hist 10` prints the last 10 entries, with their numbers. [Line editing and completion](/guides/line-editing/) shows how to search the history.
+`\s` prints the history. `\hist 10` prints the last 10 entries, with their numbers:
+
+```sql
+select count(*) from books;
+select title from books where published < 1970;
+\hist 10
+```
+
+```output static
+    1  select count(*) from books;
+    2  select title from books where published < 1970;
+    3  \hist 10
+```
+
+[Line editing and completion](/guides/line-editing/) shows how to search the history.

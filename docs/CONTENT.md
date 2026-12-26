@@ -87,6 +87,34 @@ select * from orders where id = :id;
 ```
 ````
 
+To show what usql prints, write a block of the language `output` directly
+below a block of `sql` or `sh`. It has the label "Output" and no copy button.
+Do not write the text by hand. Leave the block empty, and let
+`scripts/outputs.mjs` run the example and write the text, with the usql of
+`recordings/usql-version` on the `PATH`:
+
+```sh
+node scripts/outputs.mjs --write guides/copy
+```
+
+Without `--write`, the script compares the pages with what usql prints. Run it
+for every page when the site moves to a new release of usql:
+
+```sh
+node scripts/outputs.mjs
+```
+
+Each example runs alone, in a new directory with the files of the first
+recording of the page, so an example does not see what the one above it did. A
+block of `sql` runs on the database that the recording opens.
+
+| Block                          | What it does                                                             |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| ` ```output `                  | shows the output of the example above it                                 |
+| ` ```output recording="copy" ` | uses the files of `recordings/copy.yml`                                  |
+| ` ```output static `           | is not run. Use it for a server or a prompt, and copy it from a real run |
+| ` ```sql title="report.sql" `  | is a file that the examples below it can read                            |
+
 A block with more after the language, such as `title="query.sql"`, stays
 with Expressive Code, which reads the rest of the line. The other languages,
 such as `yaml`, `md` and `txt`, also stay with Expressive Code, because

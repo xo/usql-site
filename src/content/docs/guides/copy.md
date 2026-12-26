@@ -11,6 +11,8 @@ sidebar:
 
 ::cast[Copy a table from a SQLite file into a DuckDB file, import a CSV file into the DuckDB file, and query the result.]{name="copy"}
 
+The examples on this page read the files of the recording, which you can download below it. The output of each example is below it. At the prompt, `\c` also prints the database that it opened, such as `Connected with driver sqlite3 (SQLite 3.55.0)`.
+
 ## Copy rows
 
 `\copy` takes four parameters:
@@ -30,13 +32,21 @@ This command copies the products of a SQLite file into a DuckDB file:
 
 ```sql
 \copy sq:shop.db dk:warehouse.duckdb 'select id, name, price from products' products
+\c dk:warehouse.duckdb
+select * from products;
 ```
 
-usql prints `COPY` and the number of rows that it wrote:
-
-```txt
+```output
 COPY 3
+ id |     name     | price
+----+--------------+-------
+  1 | Green tea    |  3.75
+  2 | Coffee beans | 12.25
+  3 | Cocoa        |  5.25
+(3 rows)
 ```
+
+usql prints `COPY` and the number of rows that it wrote.
 
 `\copy` opens its own connections to the two databases. You do not have to connect to a database first, and `\copy` does not change the connection that is open. [Connect to a database](/guides/connect/) explains the URLs.
 
@@ -47,6 +57,18 @@ COPY 3
 
   ```sql
   \copy sq:shop.db dk:warehouse.duckdb 'select name, price from products' 'products(name, price)'
+  \c dk:warehouse.duckdb
+  select * from products;
+  ```
+
+  ```output
+  COPY 3
+   id |     name     | price
+  ----+--------------+-------
+      | Green tea    |  3.75
+      | Coffee beans | 12.25
+      | Cocoa        |  5.25
+  (3 rows)
   ```
 
 - Put quotes around the query, and around a table with a list of columns, because they hold spaces.
@@ -62,6 +84,10 @@ COPY 3
 \copy shop warehouse 'select id, name, price from products' products
 ```
 
+```output
+COPY 3
+```
+
 A name can also hold [a driver and its parameters](/guides/named-connections/#a-driver-and-its-parameters).
 
 ## Keep the URLs in variables
@@ -74,6 +100,10 @@ To copy more than one table, keep the URLs in variables. `\copy` puts the values
 \copy :src :dst 'select id, name, price from products' products
 ```
 
+```output
+COPY 3
+```
+
 [Variables and conditionals](/guides/variables/) explains the variables.
 
 ## Import a CSV file
@@ -82,6 +112,18 @@ To import a CSV file, use a source database that can read the file as a table. D
 
 ```sql
 \copy dk: dk:warehouse.duckdb "select * from read_csv('customers.csv')" customers
+\c dk:warehouse.duckdb
+select * from customers;
+```
+
+```output
+COPY 3
+ id |    name    |  city
+----+------------+--------
+  1 | Ana Silva  | Lisbon
+  2 | Ben Okafor | Lagos
+  3 | Chen Wei   | Taipei
+(3 rows)
 ```
 
 The destination does not have to be DuckDB. The same command writes into a SQLite file when `DST` is `sq:shop.db`.

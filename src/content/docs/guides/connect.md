@@ -34,9 +34,16 @@ name
 Every driver has a short name of two letters, which is usually the start of its name. For example, `pg` is PostgreSQL, `my` is MySQL, `ms` is SQL Server, `or` is Oracle and `sq` is SQLite:
 
 ```sh
-usql pg://postgres@localhost/postgres
+usql pg://app@localhost/app
 usql my://root@localhost/mysql
 usql sq:books.db
+```
+
+When usql opens a database at a terminal, it prints the driver and the version of the server. This is the output of the first command:
+
+```output static
+Connected with driver postgres (PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5))
+Type "help" for help.
 ```
 
 ## Paths on disk
@@ -45,24 +52,50 @@ If a URL has no driver, usql reads it as a path. usql opens a Unix domain socket
 
 A path with no driver must exist. If it does not, usql prints an error that names the driver to use:
 
-```txt
-error: books.db does not exist: to create it, name its driver, as in sq:books.db
+```sh
+usql library.db
 ```
 
-To make a new SQLite file, give the driver, as in `sq:books.db`. For a new DuckDB file, give `dk:` or `duckdb:`.
+```output recording="named-connections"
+error: library.db does not exist: to create it, name its driver, as in sq:library.db
+```
+
+To make a new SQLite file, give the driver, as in `sq:library.db`. For a new DuckDB file, give `dk:` or `duckdb:`:
+
+```sh
+usql -c 'create table rooms (id integer)' -c '\dt' sq:library.db
+```
+
+```output recording="named-connections"
+CREATE TABLE
+     List of tables
+ Schema | Name  | Type
+--------+-------+-------
+ main   | rooms | table
+(1 row)
+```
 
 ## A driver and its parameters
 
-`\c` also takes the name of a driver, then the parameters of that driver. usql joins the parameters with spaces, and gives them to the driver as its own connection string. The URL rules of usql do not apply to them:
+`\c` also takes the name of a driver, then the parameters of that driver. usql joins the parameters with spaces, and gives them to the driver as its own connection string. The URL rules of usql do not apply to them. This example opens a SQLite file that usql can only read:
 
 ```sql
-\c sqlite3 file:shop.db?mode=ro
+\c sqlite3 file:books.db?mode=ro
+delete from books;
+```
+
+```output recording="named-connections"
+error: sqlite3: 8: attempt to write a readonly database
 ```
 
 This form opens a connection string that has no URL form, such as the `key=value` form of PostgreSQL:
 
 ```sql
 \c postgres host=localhost port=5432 user=app dbname=app
+```
+
+```output static
+Connected with driver postgres (PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5))
 ```
 
 The driver is the name of a scheme or one of its aliases, such as `sqlite3`, `sq` or `postgres`. `\cset` takes the same form, as `\cset NAME DRIVER PARAMS`. [Named connections](/guides/named-connections/#a-driver-and-its-parameters) shows it.

@@ -154,8 +154,22 @@ export function codeHTML(language, text) {
 }
 
 /**
+ * outputHTML returns a block of the language output: what usql prints for the
+ * block above it. It has the label Output and no copy button, so that a reader
+ * does not take it for something to run.
+ */
+export function outputHTML(text) {
+  return (
+    `<figure class="usql-code usql-code--output not-content">` +
+    `<figcaption class="usql-code__label">Output</figcaption>` +
+    `<pre class="usql-code__pre" tabindex="0"><code>${escape(normalize(text))}</code></pre>` +
+    `</figure>`
+  );
+}
+
+/**
  * The Satteri plugin that shows a code block with the colors of transit
- * (D9). A block that highlight.json does not hold stays with Expressive Code,
+ * (D9), and a block of the language output with outputHTML. A block that highlight.json does not hold stays with Expressive Code,
  * and so does a block with more than a language after its fence, such as
  * title="query.sql", because Expressive Code reads it.
  *
@@ -165,6 +179,8 @@ export function highlight() {
   return {
     name: "usql-highlight",
     code(node) {
+      // The words after output are for scripts/outputs.mjs.
+      if (node.lang === "output") return { type: "html", value: outputHTML(node.value) };
       if (!node.lang || node.meta) return;
       const html = codeHTML(node.lang, node.value);
       if (html) return { type: "html", value: html };

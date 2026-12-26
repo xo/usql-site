@@ -23,7 +23,7 @@ The URL holds the name of the database in the cluster, a dot, and its namespace:
 usql k://pg.shop/
 ```
 
-```txt
+```output static
 Connected with driver postgres (PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5))
 Forwarded to Service pg in context kind-usql-site, namespace shop
 Type "help" for help.
@@ -74,7 +74,11 @@ This form reads the key `password` of the Secret `pg`. A user part with no colon
 
 `-W` gives an error for such a URL, because the password comes from the cluster:
 
-```txt
+```sh
+usql -W k://pg.shop/
+```
+
+```output static
 error: a forwarded connection reads its password where the database runs, so -W does not apply
 ```
 
@@ -82,8 +86,11 @@ error: a forwarded connection reads its password where the database runs, so -W 
 
 `\conninfo` shows what the forward reached, the URL that you typed, and the local URL with the password hidden. This is part of its output:
 
-```txt
-=> \conninfo
+```sql
+\conninfo
+```
+
+```output static
                         Connection Information
    Parameter    |                        Value
 ----------------+------------------------------------------------------
@@ -104,8 +111,11 @@ usql stops the forward when it connects to another database with `\c`, and when 
 
 `\k` lists the databases that usql can reach, each with the URL that `\c` opens:
 
-```txt
-=> \k -A
+```sql
+\k -A
+```
+
+```output static
 List of Kubernetes databases in context kind-usql-site, every namespace
  Namespace | Name |   Type   |    Kind    | Operator |     URL
 -----------+------+----------+------------+----------+--------------

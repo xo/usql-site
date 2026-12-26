@@ -45,8 +45,11 @@ If both variables are set, `USQL_TERM_GRAPHICS` wins over `TERM_GRAPHICS`.
 
 The setting `term_graphics` holds the protocol of the session. `\uset term_graphics` shows it:
 
-```txt
-(not connected)=> \uset term_graphics
+```sql
+\uset term_graphics
+```
+
+```output static
 term_graphics is kitty
 ```
 
@@ -54,6 +57,10 @@ term_graphics is kitty
 
 ```sql
 \uset term_graphics sixel
+```
+
+```output
+term_graphics is sixel
 ```
 
 usql uses no images when the setting holds a name that is not a protocol.

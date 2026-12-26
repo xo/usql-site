@@ -11,10 +11,15 @@ usql colors the SQL and the meta commands as you type them. It reads each statem
 
 ## Choose a style
 
-`\? styles` lists the names of the styles, and names the style in use. `\config editor.style` changes the style at once:
+`\? styles` lists the names of the styles, and names the style in use. `\config editor.style` with a name changes the style at once and prints nothing. With no name, it prints the style:
 
 ```sql
 \config editor.style dracula
+\config editor.style
+```
+
+```output
+editor.style "dracula"
 ```
 
 To keep a style, put it in the `editor` section of `config.yaml`:
@@ -42,6 +47,11 @@ A value is a color and the words `bold`, `italic` and `underline`. An empty valu
 
 ```sql
 \config editor.styles.keyword 'bold #ff0000'
+\config editor.styles.keyword
+```
+
+```output
+editor.styles.keyword "bold #ff0000"
 ```
 
 ## Code in a string
@@ -72,6 +82,11 @@ The terminal decides how many colors usql draws. `\p`, `\sv` and `\sf` print in 
 
 ```sql
 \config editor.color off
+\config editor.color
+```
+
+```output
+editor.color false
 ```
 
 The `NO_COLOR` environment variable also turns the colors off.

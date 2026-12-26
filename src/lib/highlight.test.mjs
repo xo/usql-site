@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { codeHTML, collect, heroCode, key, write } from "./highlight.mjs";
+import { codeHTML, collect, heroCode, highlight, key, outputHTML, write } from "./highlight.mjs";
 
 /** text returns the text of a block of HTML, as the copy button copies it. */
 function text(html) {
@@ -64,4 +64,19 @@ test("collect holds the code at the top of the home page", () => {
   assert.ok(keys.includes(key("sql", code)));
   assert.equal(heroCode("---\ntitle: A page\n---\n\nText.\n"), undefined);
   assert.equal(heroCode("No front matter.\n"), undefined);
+});
+
+test("a block of output has its label, its text and no copy button", () => {
+  const out = ' a | "b" \n---+-----\n 1 | <2> \n';
+  const html = outputHTML(out);
+  assert.match(html, /<figcaption[^>]*>Output<\/figcaption>/);
+  assert.doesNotMatch(html, /<button/);
+  assert.equal(text(html.replaceAll("&quot;", '"')), out.trimEnd() + " ");
+});
+
+test("a block of output with more after the language is a block of output too", () => {
+  const { code } = highlight();
+  const want = { type: "html", value: outputHTML("a") };
+  assert.deepEqual(code({ type: "code", lang: "output", meta: "static", value: "a" }), want);
+  assert.deepEqual(code({ type: "code", lang: "output", value: "a" }), want);
 });

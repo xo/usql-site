@@ -563,6 +563,32 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
   border-top: none;
 }
 
+/* A block of the language output: what usql prints for the block above it. It
+   joins that block, has the background of a recording, and has a label in
+   place of a copy button. */
+.usql-code--output {
+  --usql-code-bg: #1b1d23;
+}
+
+.sl-markdown-content .usql-code + .usql-code--output {
+  margin-top: 0;
+}
+
+.usql-code__label {
+  padding: 0.35rem 1rem 0;
+  border: 1px solid var(--usql-code-border);
+  border-block: none;
+  background: var(--usql-code-bg);
+  color: #9da5b4;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.usql-code--output .usql-code__pre {
+  padding-top: 0.25rem;
+  border-top: none;
+}
+
 .usql-code__pre:focus-visible {
   outline: 3px solid #3e4452;
   outline-offset: -3px;

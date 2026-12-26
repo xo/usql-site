@@ -600,3 +600,17 @@ no click was lost.
 
 The browser test had tried a lost click again, which hid the fault. It now holds
 the button as a person does, and fails when a click is lost.
+
+## W26. The guides show the output of their examples: Done
+
+The maintainer asked on 2026-12-26 that the guides show what usql prints for
+each example, with no recording. A block of the language `output` shows it below
+the example, with a label and no copy button. `scripts/outputs.mjs` runs the
+examples with the usql that the site documents, and writes or checks the text.
+The output of a server or a prompt is a copy of a real run.
+
+The examples of a page now run on the files of its recording, so some of them
+changed. The page Format the output had two errors, and both are correct now. It
+said that a time prints in the RFC3339Nano format by default, but usql prints it
+as `psql` does. It did not say that `\pset timezone` changes only a value that has
+a time zone.
