@@ -702,6 +702,10 @@ usql-tabs .tablist-wrapper ~ [role="tabpanel"] {
   padding: 0.5rem;
   background: #282c34;
   border-radius: 0.5rem;
+  /* ghostty-web makes this element editable, so that it gets the keys. The
+     terminal draws its own cursor, and Firefox also draws the text cursor of
+     the browser at the top left. */
+  caret-color: transparent;
 }
 
 .usql-terminal__screen[hidden] {
