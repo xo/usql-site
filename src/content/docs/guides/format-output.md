@@ -337,7 +337,7 @@ Time display is "2006-01-02 15:04" ("2006-01-02 15:04").
 
 The format is a layout of the Go programming language. You write the reference time, Monday, January 2, 2006 at 15:04:05, in the form that you want to see. For example, `'Jan 2, 2006'` prints `Nov 2, 2026`.
 
-`\pset time` also takes the name of a format of Go, such as `RFC1123` or `Kitchen`. The [README of usql](https://github.com/xo/usql#time-constants) lists the names:
+`\pset time` also takes the name of a format of Go, such as `RFC1123` or `Kitchen`. `\pset time` prints the layout of the name:
 
 ```sql
 \pset time Kitchen
@@ -353,6 +353,33 @@ Time display is "Kitchen" ("3:04PM").
   3 | 8:05AM
   4 | 4:30PM
 (4 rows)
+```
+
+These are all of the names. This loop of the shell prints the same time in each of them:
+
+```sh
+for name in ANSIC UnixDate RubyDate RFC822 RFC822Z RFC850 RFC1123 RFC1123Z \
+  RFC3339 RFC3339Nano Kitchen Stamp StampMilli StampMicro StampNano; do
+  usql -A -t -P time=$name -c "select '$name', placed_at from orders where id = 1" shop.duckdb
+done
+```
+
+```output
+ANSIC|Mon Nov  2 09:15:00 2026
+UnixDate|Mon Nov  2 09:15:00 UTC 2026
+RubyDate|Mon Nov 02 09:15:00 +0000 2026
+RFC822|02 Nov 26 09:15 UTC
+RFC822Z|02 Nov 26 09:15 +0000
+RFC850|Monday, 02-Nov-26 09:15:00 UTC
+RFC1123|Mon, 02 Nov 2026 09:15:00 UTC
+RFC1123Z|Mon, 02 Nov 2026 09:15:00 +0000
+RFC3339|2026-11-02T09:15:00Z
+RFC3339Nano|2026-11-02T09:15:00Z
+Kitchen|9:15AM
+Stamp|Nov  2 09:15:00
+StampMilli|Nov  2 09:15:00.000
+StampMicro|Nov  2 09:15:00.000000
+StampNano|Nov  2 09:15:00.000000000
 ```
 
 `\pset timezone` sets the time zone that usql prints a time in, such as `UTC` or `Europe/Berlin`. It changes only a value that has a time zone, such as a `timestamptz`:
@@ -431,4 +458,4 @@ usql -P border=2 -c 'select item, qty from orders' shop.duckdb
 
 ## Set the print options at each start
 
-To use the same print options in each session, put the `\pset` commands in the startup script `init.sql`. The [README of usql](https://github.com/xo/usql#startup-script) says where the file is.
+To use the same print options in each session, put the `\pset` commands in the startup script `init.sql`. [Configure usql](/guides/configure/#where-the-files-are) says where the file is.

@@ -128,7 +128,7 @@ COPY 3
 
 The destination does not have to be DuckDB. The same command writes into a SQLite file when `DST` is `sq:shop.db`.
 
-The README of usql shows another way, with the `csvq` driver, which reads each CSV file of a directory as a table. See [Importing Data from CSV](https://github.com/xo/usql#importing-data-from-csv).
+The `csvq` driver is another way. It reads each CSV file of a directory as a table. [Import a CSV file](/recipes/import-csv/#with-the-csvq-driver) shows it.
 
 ## Large tables
 
