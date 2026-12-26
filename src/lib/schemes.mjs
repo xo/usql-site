@@ -9,8 +9,9 @@
 // ::schemes is the table of the schemes and aliases of one database. Its
 // name is the dialect of the database in dburl, which is also the file name
 // of the page of the database in src/content/docs/databases/. ::databases is
-// the table of every database, with a link to each page that exists. A name
-// that dburl does not know stops the build.
+// the table of every database, with a link to each page that exists. The
+// databases that have a page come first, and PostgreSQL is the first of them.
+// A name that dburl does not know stops the build.
 
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -126,14 +127,30 @@ function schemesTable(db) {
   );
 }
 
+/** hasPage reports whether the database has a page of its own. */
+function hasPage(db) {
+  return existsSync(new URL(`${db.name}.md`, pagesDir));
+}
+
+/**
+ * mainFirst returns the databases with PostgreSQL first, then the others that
+ * isMain reports, and then the rest. Each group keeps its order.
+ *
+ * @param {Database[]} all
+ * @param {(db: Database) => boolean} isMain
+ */
+export function mainFirst(all, isMain) {
+  const rank = (db) => (db.name === "postgres" ? 0 : isMain(db) ? 1 : 2);
+  return all.toSorted((a, b) => rank(a) - rank(b));
+}
+
 /** databasesTable returns the table of every database. */
 function databasesTable(all) {
   return table(
     ["Database", "Schemes and aliases", "Runs as"],
-    [...all.values()].map((db) => {
-      const page = existsSync(new URL(`${db.name}.md`, pagesDir));
+    mainFirst([...all.values()], hasPage).map((db) => {
       return [
-        page ? `<a href="/databases/${db.name}/">${escape(db.title)}</a>` : escape(db.title),
+        hasPage(db) ? `<a href="/databases/${db.name}/">${escape(db.title)}</a>` : escape(db.title),
         code(db.schemes.flatMap((s) => [s.name, ...s.aliases])),
         runsAs(db),
       ];
