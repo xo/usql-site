@@ -165,6 +165,9 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
   const links = [
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
     ...modules.map(([, file]) => `<link rel="prefetch" href="${file}">`),
+    // Firefox draws its own text cursor in the terminal, which is editable.
+    // The packer hides it from hail v0.4.0, and then this line can go.
+    "<style>#terminal { caret-color: transparent; }</style>",
   ];
   await writeFile(page, html.replace("</head>", links.join("\n") + "\n</head>"));
   console.log("demo: wrote public/demo/");
