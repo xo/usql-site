@@ -2,7 +2,7 @@
 title: MySQL
 description: Connect usql to MySQL and MariaDB, describe the database, run queries, draw a chart, copy and dump data, and use the features of MySQL.
 sidebar:
-  order: 5
+  order: 4
 ---
 
 ## Connect

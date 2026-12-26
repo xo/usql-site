@@ -2,7 +2,7 @@
 title: SQL Server
 description: Connect usql to Microsoft SQL Server, describe the database, run queries, draw a chart, copy and dump data, and use the features of SQL Server.
 sidebar:
-  order: 4
+  order: 6
 ---
 
 ## Connect

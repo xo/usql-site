@@ -2,7 +2,7 @@
 title: Oracle
 description: Connect usql to Oracle Database, describe the database, run queries, draw a chart, copy and dump data, and use the features of Oracle.
 sidebar:
-  order: 6
+  order: 5
 ---
 
 ## Connect

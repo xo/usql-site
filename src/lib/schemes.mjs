@@ -54,8 +54,10 @@ function table(head, rows) {
 
 /**
  * databases returns the databases of schemes.json, by dialect, sorted by
- * title. A scheme with no dialect, such as file, is not a database. The
- * scheme whose name is the dialect comes first in each database.
+ * title. The title is that of the page of the database, or the name in dburl
+ * when it has no page. A scheme with no dialect, such as file, is not a
+ * database. The scheme whose name is the dialect comes first in each
+ * database.
  *
  * @returns {Map<string, Database>}
  */
@@ -73,6 +75,10 @@ function databases() {
   for (const db of byName.values()) {
     db.schemes.sort((a, b) => (a.name === db.name ? -1 : b.name === db.name ? 1 : 0));
     db.title = db.schemes[0].desc;
+    // the table shows the name that the sidebar shows, and sorts by it
+    if (hasPage(db)) {
+      db.title = pageTitle(readFileSync(new URL(`${db.name}.md`, pagesDir), "utf8")) ?? db.title;
+    }
   }
   const sorted = [...byName.values()].sort((a, b) =>
     a.title.localeCompare(b.title, "en", { sensitivity: "base" })
@@ -130,6 +136,16 @@ function schemesTable(db) {
 /** hasPage reports whether the database has a page of its own. */
 function hasPage(db) {
   return existsSync(new URL(`${db.name}.md`, pagesDir));
+}
+
+/**
+ * pageTitle returns the title in the front matter of the Markdown text of a
+ * page, or undefined when it has none.
+ *
+ * @param {string} text
+ */
+export function pageTitle(text) {
+  return text.match(/^---\n(?:.*\n)*?title: *(.+?) *\n/)?.[1].replace(/^(["'])(.*)\1$/, "$2");
 }
 
 /**
