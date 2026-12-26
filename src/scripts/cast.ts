@@ -578,17 +578,20 @@ class Player {
   private setState(state: State): void {
     this.state = state;
     this.figure.dataset.state = state;
-    this.update();
-  }
-
-  // update shows the state, the position and the time in the controls.
-  private update(): void {
+    // The icon changes only here, and not in update, which runs many times
+    // each second. A browser drops a click when the element under the pointer
+    // goes away between the press and the release of the button.
     if (this.toggleButton !== undefined) {
-      const playing = this.state === "playing";
+      const playing = state === "playing";
       this.toggleButton.replaceChildren(icon(playing ? "pause" : "play"));
       this.toggleButton.setAttribute("aria-label", playing ? "Pause" : "Play");
       this.toggleButton.title = playing ? "Pause" : "Play";
     }
+    this.update();
+  }
+
+  // update shows the position and the time in the controls.
+  private update(): void {
     if (this.progress !== undefined) {
       this.progress.max = String(this.cast.duration);
       this.progress.value = String(this.time);

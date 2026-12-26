@@ -588,3 +588,15 @@ PostgreSQL and MySQL had a recording.
   the name `off`. It now shows `-P pager=off`.
 - On a page with more than one recording, the browser test plays each one in a
   tab of its own, at twice the speed.
+
+## W25. The pause button of a recording works while it plays: Done
+
+On 2026-12-26 the maintainer found that Firefox on macOS did not pause a
+recording that plays. The player put a new icon into the button on every step,
+many times each second. A browser drops a click when the element under the
+pointer goes away between the press and the release. In Firefox 162, 6 of 10
+clicks were lost. The icon now changes only when the player starts or stops, and
+no click was lost.
+
+The browser test had tried a lost click again, which hid the fault. It now holds
+the button as a person does, and fails when a click is lost.

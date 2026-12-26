@@ -257,9 +257,8 @@ func (p *tab) checkPlay(i int, name, poster string) {
 	}
 
 	// On a busy machine, a short recording can end before the click on
-	// pause lands, and a click on an ended recording plays it again. On a
-	// runner of CI, the click can also be lost, and the recording plays on.
-	// The check then plays from the start and clicks again.
+	// pause lands, and a click on an ended recording plays it again. The
+	// check then plays from the start and clicks again.
 	for try := 1; !p.pauses(i, name); try++ {
 		if try == 3 {
 			p.t.Fatalf("%s: the recording did not pause after %d clicks. The states are %q", name, try, p.states())
@@ -291,15 +290,15 @@ func (p *tab) setSpeed(i int, speed string) {
 
 // pauses plays player i from the start, and clicks pause. It reports false
 // when the recording ended before the click, so that the click played it
-// again, and when the player still plays 5 seconds after the click, because
-// the click was lost.
+// again. The test fails when the player still plays 5 seconds after the click,
+// because the click was lost.
 func (p *tab) pauses(i int, name string) bool {
 	p.t.Helper()
 	p.click(i, ".usql-cast__restart")
 	p.waitFor(name+" plays from the start", 5*time.Second, fmt.Sprintf(
 		`usqlCasts.players[%d].state === "playing" && usqlCasts.players[%d].time < 5`, i, i))
 	before := p.number(i, "time")
-	p.click(i, ".usql-cast__toggle")
+	p.press(i, ".usql-cast__toggle")
 	js := fmt.Sprintf(`(() => {
 		const pl = usqlCasts.players[%d];
 		if (pl.state === "paused") return "paused";
@@ -318,7 +317,7 @@ func (p *tab) pauses(i int, name string) bool {
 			return false
 		}
 	}
-	p.t.Logf("%s pauses: it did not happen in 5s, so the click is tried again. The states are %q", name, p.states())
+	p.t.Fatalf("%s: the click on pause was lost. The states are %q", name, p.states())
 	return false
 }
 
@@ -699,6 +698,31 @@ func (p *tab) click(i int, sel string) {
 	js := fmt.Sprintf(`document.querySelectorAll("figure.usql-cast")[%d].querySelector(%q)`, i, sel)
 	if err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(js))); err != nil {
 		p.t.Fatalf("clicking %s: %v", sel, err)
+	}
+}
+
+// press clicks an element of figure i as a person does, who holds the button of
+// the mouse for a moment. A browser drops the click when the page replaces the
+// element under the pointer in that time.
+func (p *tab) press(i int, sel string) {
+	p.t.Helper()
+	at, err := chromedp.Run(p.ctx, chromedp.Evaluate[[]float64](fmt.Sprintf(`(() => {
+		const el = document.querySelectorAll("figure.usql-cast")[%d].querySelector(%q);
+		el.scrollIntoView({ block: "center", behavior: "instant" });
+		const r = el.getBoundingClientRect();
+		return [r.x + r.width / 2, r.y + r.height / 2];
+	})()`, i, sel)))
+	if err != nil {
+		p.t.Fatalf("finding %s: %v", sel, err)
+	}
+	err = chromedp.Do(p.ctx,
+		chromedp.MouseEvent(chromedp.MouseMoved, at[0], at[1]),
+		chromedp.MouseEvent(chromedp.MousePressed, at[0], at[1], chromedp.ButtonLeft, chromedp.ClickCount(1)),
+		chromedp.Sleep(150*time.Millisecond),
+		chromedp.MouseEvent(chromedp.MouseReleased, at[0], at[1], chromedp.ButtonLeft, chromedp.ClickCount(1)),
+	)
+	if err != nil {
+		p.t.Fatalf("pressing %s: %v", sel, err)
 	}
 }
 
