@@ -2,7 +2,7 @@
 title: SQLite
 description: Connect usql to SQLite, describe the database, run queries, draw a chart, copy and dump data, and use the features of SQLite.
 sidebar:
-  order: 3
+  order: 7
 ---
 
 ## Connect

@@ -2,7 +2,7 @@
 title: DuckDB
 description: Connect usql to DuckDB, describe the database, run queries, draw a chart, copy and dump data, and use the features of DuckDB.
 sidebar:
-  order: 6
+  order: 3
 ---
 
 ## Connect

@@ -2,7 +2,7 @@
 title: ClickHouse
 description: Connect usql to ClickHouse, describe the database, run queries, draw a chart, copy and dump data, and use the features of ClickHouse.
 sidebar:
-  order: 7
+  order: 2
 ---
 
 ## Connect
