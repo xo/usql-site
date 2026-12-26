@@ -78,6 +78,10 @@ build colors it with a grammar of transit:
 | `sh` or `bash` | `bash`. The block has the frame of a terminal window, as Expressive Code draws a shell |
 | `json`         | `json`                                                                                 |
 
+The body of a function in PL/pgSQL or SQL has the colors of its own language, as
+in usql. `highlight/go.mod` must have the version of transit that the usql of
+`demo/go.mod` has, and a test compares the two.
+
 Write the block with the language and nothing after it:
 
 ````md

@@ -614,3 +614,13 @@ changed. The page Format the output had two errors, and both are correct now. It
 said that a time prints in the RFC3339Nano format by default, but usql prints it
 as `psql` does. It did not say that `\pset timezone` changes only a value that has
 a time zone.
+
+## W27. The code in a string has its own colors on the site: Done
+
+On 2026-12-26 the maintainer found that the example of "Code in a string" on the
+page Syntax highlighting had the color of a string in the body of its function.
+`highlight/` had transit v0.13.1, and usql 0.22.1 has v0.14.1. It also had no
+grammar for PL/pgSQL and did not read the injection query of PostgreSQL, so the
+new version alone changed nothing. `highlight/` now colors a body as usql does. No
+other block of the pages changed. A test compares the version of transit with the
+one of the demo.

@@ -30,6 +30,13 @@ test("the key of a block is the key of highlight/main.go", () => {
   assert.notEqual(key("sh", "select 1;"), key("sql", "select 1;"));
 });
 
+test("the pages have the colors of the transit that usql has", () => {
+  // demo/ builds usql, so its go.mod names the version that usql needs.
+  const version = (file) => /github\.com\/xo\/transit (v\S+)/.exec(readFileSync(file, "utf8"))?.[1];
+  assert.ok(version("demo/go.mod"));
+  assert.equal(version("highlight/go.mod"), version("demo/go.mod"));
+});
+
 test("every block of sql, sh and json is colored, and keeps its text", () => {
   write();
   for (const language of ["sql", "sh", "json"]) {

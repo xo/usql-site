@@ -12,6 +12,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
@@ -20,11 +21,13 @@ import (
 	"html"
 	"io/fs"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/xo/transit"
 	"github.com/xo/transit/grammars/bash"
 	jsongrammar "github.com/xo/transit/grammars/json"
+	"github.com/xo/transit/grammars/postgres/plpgsql"
 	"github.com/xo/transit/grammars/postgres/postgres"
 	"github.com/xo/transit/grammars/usql"
 	"github.com/xo/transit/inject"
@@ -117,9 +120,6 @@ func Key(language, text string) string {
 
 // grammar is a grammar of transit, with its queries.
 type grammar struct {
-	// name is the name of the language, which an injection query gives, and
-	// which the style reads after a capture name, as in keyword.sql.
-	name string
 	// config holds the language and its injection query.
 	config *inject.Config
 	// query is the highlight query.
@@ -147,12 +147,14 @@ func newGrammar(name string, language *transit.Language, queries fs.FS, injectio
 	if err != nil {
 		return nil, fmt.Errorf("making the configuration of %s: %w", name, err)
 	}
-	return &grammar{name: name, config: config, query: query}, nil
+	return &grammar{config: config, query: query}, nil
 }
 
 // highlighter holds the grammars, the parser and the style, which cost more
 // to make than to use.
 type highlighter struct {
+	// grammars holds each grammar by the name that a code fence or an
+	// injection query gives.
 	grammars map[string]*grammar
 	parser   *transit.Parser
 	cursor   *transit.QueryCursor
@@ -174,7 +176,9 @@ func newHighlighter() (*highlighter, error) {
 	// commands. Its injection query gives a statement to the language sql
 	// and a shell command to the language bash. With no connection, usql
 	// parses SQL with the grammar of PostgreSQL, as psql does, and so does
-	// the site.
+	// the site. The injection query of PostgreSQL gives the body of a function
+	// to the language plpgsql or postgres, and the one of PL/pgSQL gives its
+	// statements to postgres.
 	for _, g := range []struct {
 		name       string
 		language   *transit.Language
@@ -182,7 +186,8 @@ func newHighlighter() (*highlighter, error) {
 		injections bool
 	}{
 		{"usql", usql.Language(), usql.Queries, true},
-		{"sql", postgres.Language(), postgres.Queries, false},
+		{"postgres", postgres.Language(), postgres.Queries, true},
+		{"plpgsql", plpgsql.Language(), plpgsql.Queries, true},
 		{"bash", bash.Language(), bash.Queries, false},
 		{"json", jsongrammar.Language(), jsongrammar.Queries, false},
 	} {
@@ -192,6 +197,7 @@ func newHighlighter() (*highlighter, error) {
 		}
 		h.grammars[g.name] = gr
 	}
+	h.grammars["sql"] = h.grammars["postgres"]
 	return h, nil
 }
 
@@ -213,17 +219,28 @@ func (h *highlighter) lines(ctx context.Context, language string, src []byte) ([
 	if !ok {
 		return nil, fmt.Errorf("no grammar colors the language %q", language)
 	}
-	layers, err := g.config.Layers(ctx, h.parser, src, h.lookup, inject.WithReplacer(placeholder))
+	layers, err := g.config.Layers(ctx, h.parser, src, h.lookup, inject.WithReplacer(placeholder), inject.WithOffset())
 	if err != nil {
 		return nil, fmt.Errorf("parsing a block of %s: %w", language, err)
 	}
 	css := make([]string, len(src))
-	// The root layer comes first, so the layers of the statements paint over
-	// it.
+	// A layer paints over the layer that holds it, as in usql.
+	slices.SortStableFunc(layers, func(a, b inject.Layer) int {
+		return cmp.Compare(a.Depth, b.Depth)
+	})
 	for _, l := range layers {
-		if lg, ok := h.grammars[l.Name]; ok {
-			h.paint(ctx, lg, l.Tree.RootNode(), l.Text, css)
+		lg, ok := h.grammars[l.Name]
+		if !ok {
+			continue
 		}
+		if l.Depth > 1 {
+			// The code in a string of SQL loses the color of the string, and
+			// the quotes keep it.
+			for _, r := range l.Ranges {
+				clear(css[min(r.StartByte, len(css)):min(r.EndByte, len(css))])
+			}
+		}
+		h.paint(ctx, lg, l.Tree.RootNode(), l.Text, css)
 	}
 	return split(src, css), nil
 }
@@ -235,6 +252,7 @@ func (h *highlighter) lines(ctx context.Context, language string, src []byte) ([
 // is not a highlight.
 func (h *highlighter) paint(ctx context.Context, g *grammar, root transit.Node, src []byte, css []string) {
 	names := g.query.CaptureNames()
+	language := root.Language().Name()
 	h.cursor.SetByteRange(root.StartByte(), root.EndByte())
 	for m, i := range h.cursor.Captures(ctx, g.query, root, src) {
 		c := m.Captures[i]
@@ -242,7 +260,7 @@ func (h *highlighter) paint(ctx context.Context, g *grammar, root transit.Node, 
 		if strings.HasPrefix(name, "_") {
 			continue
 		}
-		s := h.css(name, g.name)
+		s := h.css(name, language)
 		for b := c.Node.StartByte(); b < c.Node.EndByte() && b < len(css); b++ {
 			css[b] = s
 		}

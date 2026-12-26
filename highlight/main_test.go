@@ -2,7 +2,9 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -47,6 +49,40 @@ func TestLinesOfShellAndJSON(t *testing.T) {
 		}
 		if want := []string{test.want}; !slices.Equal(got, want) {
 			t.Errorf("%s %q: got\n%q\nwant\n%q", test.language, test.src, got, want)
+		}
+	}
+}
+
+// TestLinesOfCodeInAString checks that the body of a function has the colors
+// of its own language, and that the quotes keep the color of a string. The
+// guide on syntax highlighting says so and shows it.
+func TestLinesOfCodeInAString(t *testing.T) {
+	h, err := newHighlighter()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const (
+		keyword = `<span style="color:#61afef">%s</span>`
+		str     = `<span style="color:#98c379">%s</span>`
+	)
+	begin := fmt.Sprintf(keyword, "begin") + " " + fmt.Sprintf(keyword, "return") +
+		` <span style="color:#d19a66">1</span>; ` + fmt.Sprintf(keyword, "end")
+	sel := `<span style="color:#c678dd">select</span> <span style="color:#d19a66">1</span>`
+	for _, test := range []struct {
+		src  string
+		want string
+	}{
+		{"do $$begin return 1; end$$", fmt.Sprintf(str, "$$") + begin + fmt.Sprintf(str, "$$")},
+		{"do 'begin return 1; end'", fmt.Sprintf(str, "&#39;") + begin + fmt.Sprintf(str, "&#39;")},
+		{"create function f() returns int language sql as $$select 1$$", fmt.Sprintf(str, "$$") + sel + fmt.Sprintf(str, "$$")},
+		{"create function f() returns int language plpython3u as $$return 1$$", fmt.Sprintf(str, "$$return 1$$")},
+	} {
+		got, err := h.lines(context.Background(), "sql", []byte(test.src))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(got) != 1 || !strings.HasSuffix(got[0], test.want) {
+			t.Errorf("%s: got\n%q\nwant an end of\n%q", test.src, got, test.want)
 		}
 	}
 }
