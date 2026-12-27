@@ -624,3 +624,18 @@ grammar for PL/pgSQL and did not read the injection query of PostgreSQL, so the
 new version alone changed nothing. `highlight/` now colors a body as usql does. No
 other block of the pages changed. A test compares the version of transit with the
 one of the demo.
+
+## W28. The packages of the site are updated: Done
+
+On 2026-12-27 the maintainer asked to update every dependency. pnpm, Sveltia CMS,
+libghostty and Go 1.27.5 are the new versions. The new libghostty made the
+recording `sqlite3-query` again with the same screens. These stay behind:
+
+- hail v0.2.1. With v0.3.1, `main.wasm` grew from 87 MB to 99 MB, and GitHub Pages
+  takes no file over 100 MB. The demo moves with hail v0.4.0, which can also
+  leave out the applets that a browser cannot use.
+- The three font packages, because Sveltia CMS 5.24.0 names their versions
+  5.3.x. Version 6 has other names for the files of the icons.
+- TypeScript 6, because `@astrojs/check` 0.9.12 does not take version 7.
+- transit v0.14.1 in `highlight/`, which follows the usql of the demo. Both move
+  with usql v0.22.2.

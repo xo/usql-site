@@ -1,6 +1,6 @@
 module github.com/xo/usql-site/demo
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/xo/duckdbwasm v0.4.0

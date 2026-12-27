@@ -4,7 +4,7 @@
 
 You need Node.js 22.23.4 or later, pnpm, and Go for the build, the local
 check, the recordings and `cmd/gen`. Any pnpm works: it downloads and runs
-pnpm 12.30.1, the version that `package.json` pins. The Go version is the
+pnpm 12.31.0, the version that `package.json` pins. The Go version is the
 one that `go.mod` names. The build runs the Go module `highlight/`, which
 colors the code blocks with transit (D9). The recordings also need CMake,
 Zig and a C compiler, because `scripts/record.sh` builds libghostty-vt for
