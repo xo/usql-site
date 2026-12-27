@@ -39,6 +39,8 @@ The recordings open it with the [named connection](/guides/named-connections/) `
 | `\dn` | the schemas |
 | `\df` | the functions |
 | `\sv sales` | the statement of a view |
+| `\sf order_total` | the source of a function |
+| `\dm` | the materialized views |
 | `\ds` | the sequences |
 | `\dp` | the privileges |
 | `\erd` | a diagram of the tables and their foreign keys |
@@ -112,15 +114,17 @@ usql shop --csv -c 'select * from sales order by month' -o sales.csv
 
 ## Features of Oracle
 
-::cast[Run a PL/SQL block over five lines, call a function of a package, list and read a sequence, and query a materialized view, JSON and a function.]{name="oracle-more"}
+::cast[Run a PL/SQL block over five lines, call a function of a package, print a message, list and read a sequence, list and query a materialized view, return JSON, and call a function and print its source.]{name="oracle-more"}
 
 These features of Oracle work in usql too:
 
 - usql reads a PL/SQL block to its last `end;`, over as many lines as you type. You do not need a `/` after it.
 - A query can call a function of a package, such as `shop_api.vat`.
+- usql prints the messages of `dbms_output`, such as the one of `shop_api.greet`.
 - `tickets.nextval` reads a sequence.
-- A query reads a materialized view or a synonym as it reads a table.
+- A query reads a materialized view or a synonym as it reads a table. `\dm` lists the materialized views.
 - `json_object` returns a row as JSON.
+- `\sf` prints the source of a function or a procedure.
 
 ## Schemes and aliases
 

@@ -639,3 +639,16 @@ recording `sqlite3-query` again with the same screens. These stay behind:
 - TypeScript 6, because `@astrojs/check` 0.9.12 does not take version 7.
 - transit v0.14.1 in `highlight/`, which follows the usql of the demo. Both move
   with usql v0.22.2.
+
+## W29. The site documents usql v0.22.2: Done
+
+usql v0.22.2 is out since 2026-12-27. The demo, the reference pages, the release
+notes and every recording use it, and `highlight/` colors with transit v0.15.1.
+The pages show what the release adds:
+
+- `\sf` on MySQL, Oracle and DuckDB, and `\dm` on Oracle.
+- The messages of `print` on SQL Server and of `dbms_output` on Oracle.
+- `-allow-lossy` for a dump of SQL Server for DuckDB.
+- `zero=on` of `\chart`.
+
+hail stays at v0.2.1 until v0.4.0 (W28).

@@ -43,6 +43,7 @@ The recordings open it with the [named connection](/guides/named-connections/) `
 | `\dn` | the schemas |
 | `\df` | the functions |
 | `\sv sales` | the statement of a view |
+| `\sf order_total` | the source of a macro |
 | `\ds` | the sequences |
 | `\dT` | the types that you made, such as an enum type |
 | `\dx` | the extensions |
@@ -119,14 +120,14 @@ usql shop --csv -c 'select * from sales order by month' -o sales.csv
 
 ## Features of DuckDB
 
-::cast[Write and read a Parquet file, pivot and summarize a table, read a struct and a list, call a macro, attach a SQLite file, and list an extension.]{name="duckdb-more"}
+::cast[Write and read a Parquet file, pivot and summarize a table, read a struct and a list, call a macro and print its source, attach a SQLite file, and list an extension.]{name="duckdb-more"}
 
 These features of DuckDB work in usql too:
 
 - `copy` writes a Parquet file, and a query reads a Parquet, CSV or JSON file by its name.
 - `pivot` turns the values of a column into columns, and `summarize` prints statistics of each column.
 - A query reads a field of a struct and an item of a list.
-- `order_total` of the sample database is a macro, which DuckDB lists as a function.
+- `order_total` of the sample database is a macro, which DuckDB lists as a function. `\sf` prints its source.
 - `attach` opens a SQLite file, and its tables work in the same query as the tables of DuckDB. DuckDB downloads the extension for this the first time.
 
 ## Schemes and aliases

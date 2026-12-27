@@ -32,10 +32,16 @@ steps:
   - type: delete from products where id > 6;
   - wait: "=> "
   - sleep: 500ms
+  - type: begin shop_api.greet('Ana'); end;
+  - wait: "=> "
+  - sleep: 1.5s
   - type: \ds
   - wait: "=> "
   - sleep: 1.5s
   - type: select tickets.nextval as ticket from dual;
+  - wait: "=> "
+  - sleep: 1.5s
+  - type: \dm
   - wait: "=> "
   - sleep: 1.5s
   - type: select * from best_sellers order by sold desc fetch first 3 rows only;
@@ -45,6 +51,9 @@ steps:
   - wait: "=> "
   - sleep: 2s
   - type: select order_total(3) as total from dual;
+  - wait: "=> "
+  - sleep: 2s
+  - type: \sf order_total
   - wait: "=> "
   - sleep: 2s
   - type: \q

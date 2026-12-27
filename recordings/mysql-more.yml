@@ -32,6 +32,9 @@ steps:
   - type: select * from orders where customer_id = 3;
   - wait: "=# "
   - sleep: 2s
+  - type: \sf order_total
+  - wait: "=# "
+  - sleep: 2s
   - type: \dconfig innodb_buffer_pool_size
   - wait: "=# "
   - sleep: 1.5s

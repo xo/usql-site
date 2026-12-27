@@ -24,7 +24,7 @@ The examples on this page read the files of the recording, which you can downloa
 --
 -- usql dump
 --
--- Dumped by usql 0.22.1
+-- Dumped by usql 0.22.2
 -- Source dialect: sqlite3
 -- Source version: SQLite 3.55.0
 -- Target dialect: sqlite3
@@ -66,7 +66,7 @@ usql -D --schema-only --table 'prod%' shop.db
 --
 -- usql dump
 --
--- Dumped by usql 0.22.1
+-- Dumped by usql 0.22.2
 -- Source dialect: sqlite3
 -- Source version: SQLite 3.55.0
 -- Target dialect: sqlite3
@@ -137,7 +137,7 @@ A pattern is a pattern of SQL `LIKE`: `%` matches any text. You can give `-table
 --
 -- usql dump
 --
--- Dumped by usql 0.22.1
+-- Dumped by usql 0.22.2
 -- Source dialect: sqlite3
 -- Source version: SQLite 3.55.0
 -- Target dialect: sqlite3
@@ -163,7 +163,7 @@ PRAGMA foreign_key_check;
 \unrestrict TCaDt6mtOFYRAxUyZ7VCP4Cr5BN2MSdC
 ```
 
-With `-table`, the script has no `CREATE SCHEMA`, as with `pg_dump`. If the schema does not exist where you run the script, create it first.
+With `-table`, the script also holds the types, the sequences and the functions that the table uses. It has no `CREATE SCHEMA`, as with `pg_dump`. If the schema does not exist where you run the script, create it first.
 
 `\?` shows every option of `\dump`, and the [options of a dump](/reference/options/#options-of-a-dump) in the reference describe them. `--dump` takes the same options, with two dashes.
 
@@ -179,7 +179,7 @@ With `-table`, the script has no `CREATE SCHEMA`, as with `pg_dump`. If the sche
 --
 -- usql dump
 --
--- Dumped by usql 0.22.1
+-- Dumped by usql 0.22.2
 -- Source dialect: sqlite3
 -- Source version: SQLite 3.55.0
 -- Target dialect: duckdb
@@ -234,6 +234,8 @@ INSERT 4
 The target is the name of a driver, or one of its aliases, such as `duckdb`, `sqlite3`, `postgres` or `mysql`.
 
 usql cannot change every statement. If it cannot change one, such as the text of a view, it prints a warning, and the dump holds the statement as a comment. Read the warnings, and make those objects by hand.
+
+If a column of the target cannot hold every value of the source, usql stops before it writes a row and names the column. `-allow-lossy` writes the dump, and the values lose what does not fit. [SQL Server](/databases/sqlserver/#move-data) has an example.
 
 ## A dump that agrees with itself
 

@@ -6,7 +6,7 @@ require (
 	github.com/xo/duckdbwasm v0.4.0
 	github.com/xo/hail v0.2.1
 	github.com/xo/sqlite3wasm v0.2.1
-	github.com/xo/usql v0.22.1
+	github.com/xo/usql v0.22.2
 )
 
 require (
@@ -61,7 +61,7 @@ require (
 	github.com/itchyny/timefmt-go v0.1.9 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
-	github.com/jackc/pgx/v5 v5.14.0 // indirect
+	github.com/jackc/pgx/v5 v5.14.1 // indirect
 	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade // indirect
 	github.com/jonboulle/clockwork v0.5.0 // indirect
@@ -109,7 +109,7 @@ require (
 	github.com/xo/cassandra v0.3.1 // indirect
 	github.com/xo/dbfwd v0.4.0 // indirect
 	github.com/xo/dbimp v0.29.0 // indirect
-	github.com/xo/dbmeta v0.55.15 // indirect
+	github.com/xo/dbmeta v0.57.0 // indirect
 	github.com/xo/dburl v0.61.0 // indirect
 	github.com/xo/hail/pattern v0.1.0 // indirect
 	github.com/xo/inputrc v0.11.6 // indirect
@@ -117,34 +117,34 @@ require (
 	github.com/xo/magic/compress/xz v0.10.1 // indirect
 	github.com/xo/magic/compress/zstd v0.6.0 // indirect
 	github.com/xo/odbc v0.4.3 // indirect
-	github.com/xo/okage v0.27.1 // indirect
+	github.com/xo/okage v0.28.0 // indirect
 	github.com/xo/oracle v0.4.8 // indirect
 	github.com/xo/ox v0.10.4 // indirect
 	github.com/xo/ox/yaml v0.2.0 // indirect
 	github.com/xo/rline v0.19.6 // indirect
 	github.com/xo/rline/config v0.3.1 // indirect
 	github.com/xo/tblfmt v0.26.1 // indirect
-	github.com/xo/terminfo v1.3.1 // indirect
-	github.com/xo/transit v0.14.1 // indirect
+	github.com/xo/terminfo v1.3.2 // indirect
+	github.com/xo/transit v0.15.1 // indirect
 	github.com/xo/transit/grammars/bash v0.9.0 // indirect
-	github.com/xo/transit/grammars/clickhouse v0.14.1 // indirect
-	github.com/xo/transit/grammars/cql v0.14.1 // indirect
-	github.com/xo/transit/grammars/duckdb v0.14.1 // indirect
-	github.com/xo/transit/grammars/mysql v0.14.1 // indirect
-	github.com/xo/transit/grammars/neo4j v0.14.1 // indirect
-	github.com/xo/transit/grammars/oracle v0.14.1 // indirect
-	github.com/xo/transit/grammars/postgres v0.14.1 // indirect
-	github.com/xo/transit/grammars/sql v0.14.1 // indirect
-	github.com/xo/transit/grammars/sqlite3 v0.14.1 // indirect
-	github.com/xo/transit/grammars/sqlserver v0.14.1 // indirect
-	github.com/xo/transit/grammars/surrealdb v0.14.1 // indirect
-	github.com/xo/transit/grammars/trino v0.14.1 // indirect
-	github.com/xo/transit/grammars/usql v0.14.1 // indirect
-	github.com/xo/transit/grammars/ydb v0.14.1 // indirect
-	github.com/xo/transit/styles v0.14.1 // indirect
-	github.com/xo/zuzu v0.14.5 // indirect
+	github.com/xo/transit/grammars/clickhouse v0.15.1 // indirect
+	github.com/xo/transit/grammars/cql v0.15.1 // indirect
+	github.com/xo/transit/grammars/duckdb v0.15.1 // indirect
+	github.com/xo/transit/grammars/mysql v0.15.1 // indirect
+	github.com/xo/transit/grammars/neo4j v0.15.1 // indirect
+	github.com/xo/transit/grammars/oracle v0.15.1 // indirect
+	github.com/xo/transit/grammars/postgres v0.15.1 // indirect
+	github.com/xo/transit/grammars/sql v0.15.1 // indirect
+	github.com/xo/transit/grammars/sqlite3 v0.15.1 // indirect
+	github.com/xo/transit/grammars/sqlserver v0.15.1 // indirect
+	github.com/xo/transit/grammars/surrealdb v0.15.1 // indirect
+	github.com/xo/transit/grammars/trino v0.15.1 // indirect
+	github.com/xo/transit/grammars/usql v0.15.1 // indirect
+	github.com/xo/transit/grammars/ydb v0.15.1 // indirect
+	github.com/xo/transit/styles v0.15.1 // indirect
+	github.com/xo/zuzu v0.14.9 // indirect
 	github.com/ydb-platform/ydb-go-genproto v0.0.0-20261203151458-31e18c080d07 // indirect
-	github.com/ydb-platform/ydb-go-sdk/v3 v3.161.0 // indirect
+	github.com/ydb-platform/ydb-go-sdk/v3 v3.161.1 // indirect
 	github.com/yookoala/realpath v1.0.0 // indirect
 	github.com/zeebo/xxh3 v1.2.1 // indirect
 	gitlab.com/nyarla/go-crypt v0.0.0-20160106005555-d9a5dc2b789b // indirect

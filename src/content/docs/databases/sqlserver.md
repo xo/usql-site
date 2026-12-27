@@ -112,6 +112,12 @@ update products set price = 0;
 \dump -data-only -table products products.sql
 ```
 
+A dump for DuckDB can need `-allow-lossy`. A `datetime2` column of SQL Server keeps seven digits of a second by default, and DuckDB keeps six. Without the option, usql writes no dump and names the columns:
+
+```sql
+\dump -target duckdb -allow-lossy shop-duckdb.sql
+```
+
 To write a result as CSV, use `--csv` and `-o`:
 
 ```sh
@@ -120,11 +126,11 @@ usql shop --csv -c 'select * from sales order by month' -o sales.csv
 
 ## Features of SQL Server
 
-::cast[Run a procedure that returns two results, read the history of a temporal table, list and read a sequence, return JSON, show the source of a function, and list the users.]{name="sqlserver-more"}
+::cast[Run a procedure that prints a message and returns two results, read the history of a temporal table, list and read a sequence, return JSON, show the source of a function, and list the users.]{name="sqlserver-more"}
 
 These features of SQL Server work in usql too:
 
-- `exec` runs a procedure, and usql prints every result that the procedure returns.
+- `exec` runs a procedure, and usql prints every result that the procedure returns, and the messages of its `print` statements.
 - `for system_time all` reads the history of a temporal table, which is a table that keeps its old rows.
 - `next value for` reads a sequence.
 - `for json path` returns a result as JSON.

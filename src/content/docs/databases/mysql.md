@@ -42,6 +42,7 @@ The recordings open it with the [named connection](/guides/named-connections/) `
 | `\dn` | the schemas |
 | `\df` | the functions |
 | `\sv sales` | the statement of a view |
+| `\sf order_total` | the source of a function |
 | `\dP` | the partitioned tables |
 | `\dA` | the storage engines |
 | `\dx` | the plugins of the server |
@@ -119,7 +120,7 @@ usql shop --csv -c 'select * from sales order by month' -o sales.csv
 
 ## Features of MySQL
 
-::cast[Query a generated column and a full-text index, show the statement and the partitions of a table, print a query plan, a system variable and the users, and show the warnings after an error.]{name="mysql-more"}
+::cast[Query a generated column and a full-text index, show the statement and the partitions of a table, print a query plan, the source of a function, a system variable and the users, and show the warnings after an error.]{name="mysql-more"}
 
 These features of MySQL work in usql too:
 
@@ -127,6 +128,7 @@ These features of MySQL work in usql too:
 - `match ... against` searches a full-text index.
 - `show create table` prints the statement that makes a table, and usql keeps its lines.
 - `explain format=tree` prints the plan of a query.
+- `\sf` prints the source of a function or a procedure.
 - After an error, `show warnings` prints what the server recorded.
 
 ## Schemes and aliases

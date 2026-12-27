@@ -34,6 +34,9 @@ steps:
   - type: select order_total(3) as total;
   - wait: "=> "
   - sleep: 1.5s
+  - type: \sf order_total
+  - wait: "=> "
+  - sleep: 2s
   - type: attach 'books.db' as books (type sqlite);
   - wait: "=> "
   - sleep: 500ms

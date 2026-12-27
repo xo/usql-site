@@ -39,6 +39,14 @@ The legend shows the name of each column. To change a name, rename the column in
 
 With an empty query buffer, `\chart` draws the last query again, so this line draws the query of the first chart in a new size.
 
+## The label of zero
+
+An axis that goes below zero can have labels on each side of zero and none at zero, such as -0.6 and 0.4. `zero=on` adds the label:
+
+```sql
+\chart type=line zero=on
+```
+
 ## The colors
 
 usql chooses the color of each series. No option changes the colors of the series.
