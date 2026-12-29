@@ -652,3 +652,12 @@ The pages show what the release adds:
 - `zero=on` of `\chart`.
 
 hail stays at v0.2.1 until v0.4.0 (W28).
+
+## W30. The demo runs hail v0.4.0: Done
+
+hail v0.4.0 came out on 2026-12-27. Its page hides the second cursor of Firefox,
+so `scripts/prepare.mjs` no longer adds a style for it. hail holds every applet
+with no tag now, and the module of the demo had 103 MB. GitHub Pages takes no file
+over 100 MB, so the tags leave out `rar`, `unrar`, `7z` and `gpgv`, which an SQL
+demo does not need. `scripts/prepare.mjs` stops when `main.wasm` has more than
+99 MB.

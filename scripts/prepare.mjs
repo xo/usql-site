@@ -20,7 +20,7 @@
 //
 //   node scripts/prepare.mjs
 
-import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
@@ -107,11 +107,12 @@ console.log(
 
 // The demo: the hail shell with usql, in the browser (W19). The packer builds
 // the module with Go, with the tags of GOFLAGS: only the drivers sqlite3wasm
-// and duckdbwasm of usql, its chart renderer, and every applet of hail. GitHub
-// Pages takes no file over 100 MB. -vendor writes the files of ghostty-web
-// beside the page, so that it loads nothing from another host (D6). The module
-// of each driver, SQLite and DuckDB, goes beside the page too, from the Go
-// module of the driver. The driver fetches it when usql first opens a database of it,
+// and duckdbwasm of usql, its chart renderer, and the applets of hail. GitHub
+// Pages takes no file over 100 MB, so the tags leave out large applets that
+// the demo does not need. -vendor writes the files of ghostty-web beside the
+// page, so that it loads nothing from another host (D6). The module of each
+// driver, SQLite and DuckDB, goes beside the page too, from the Go module of
+// the driver. The driver fetches it when usql first opens a database of it,
 // and checks it against the SHA-256 that the driver holds.
 if (process.env.USQL_SITE_NO_DEMO === "1") {
   console.log("demo: skipped, because USQL_SITE_NO_DEMO is 1");
@@ -138,9 +139,17 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
       join(root, "public", "demo"),
     ],
     {
-      GOFLAGS: "-tags=no_drivers,sqlite3wasm,duckdbwasm,applets,charts",
+      GOFLAGS:
+        "-tags=no_drivers,sqlite3wasm,duckdbwasm,charts," +
+        "no_applet_rar,no_applet_unrar,no_applet_7z,no_applet_gpgv",
     }
   );
+  const { size } = await stat(join(root, "public", "demo", "main.wasm"));
+  if (size > 99_000_000) {
+    throw new Error(
+      `demo: main.wasm has ${size} bytes, and GitHub Pages takes no file over 100 MB`
+    );
+  }
   const modules = [
     ["github.com/xo/sqlite3wasm", "sqlite3.wasm"],
     ["github.com/xo/duckdbwasm", "duckdb.wasm"],
@@ -165,9 +174,6 @@ if (process.env.USQL_SITE_NO_DEMO === "1") {
   const links = [
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
     ...modules.map(([, file]) => `<link rel="prefetch" href="${file}">`),
-    // Firefox draws its own text cursor in the terminal, which is editable.
-    // The packer hides it from hail v0.4.0, and then this line can go.
-    "<style>#terminal { caret-color: transparent; }</style>",
   ];
   await writeFile(page, html.replace("</head>", links.join("\n") + "\n</head>"));
   console.log("demo: wrote public/demo/");
